@@ -66,7 +66,7 @@
     const a = Math.abs(n)
     if (a >= 1e9) return nf2.format(n / 1e9) + ' tỷ'
     if (a >= 1e6) return nf1.format(n / 1e6) + ' tr'
-    if (a >= 1e4) return nf0.format(n / 1e3) + 'K'
+    if (a >= 1e4) return nf0.format(n / 1e3) + ' nghìn'
     return nf0.format(n)
   }
   const full = n => (n == null || isNaN(n)) ? '—' : nf0.format(n)
@@ -157,8 +157,8 @@
   function status(actualPct, expPct) {
     if (!expPct) return 'good'
     const r = actualPct / expPct
-    if (r >= 1) return 'good'
-    if (r >= 0.85) return 'warn'
+    if (r >= 0.9) return 'good'
+    if (r >= 0.7) return 'warn'
     return 'bad'
   }
   const statusText = { good: 'Đúng tiến độ', warn: 'Hơi chậm', bad: 'Chậm tiến độ' }
@@ -275,7 +275,8 @@
 
   function bar(p, exp, st, opts) {
     opts = opts || {}
-    return '<div class="bar' + (opts.lg ? ' bar--lg' : '') + '"><div class="bar__track"><div class="bar__fill bar__fill--' + st + '" style="width:' + Math.min(p, 100).toFixed(1) + '%"></div>' +
+    const fillCls = st === 'primary' ? 'primary' : 'primary'
+    return '<div class="bar' + (opts.lg ? ' bar--lg' : '') + '"><div class="bar__track"><div class="bar__fill bar__fill--primary" style="width:' + Math.min(p, 100).toFixed(1) + '%"></div>' +
       (exp != null ? '<div class="bar__mark" style="left:' + Math.min(exp, 100).toFixed(1) + '%" title="Phải đạt ' + pctTxt(exp) + '"></div>' : '') +
       '</div>' + (opts.noPct ? '' : '<span class="bar__pct num ' + st + '">' + pctTxt(p) + '</span>') + '</div>'
   }
@@ -296,7 +297,7 @@
     const iw = W - L - R, ih = H - T - B
     const n = values.length
     const cmp = opts.cmp || null
-    const max = niceMax(Math.max(kpiM || 0, ...values.filter(v => v != null), ...(cmp || []).filter(v => v != null)) * 1.08)
+    const max = niceMax(Math.max(kpiM || 0, ...values.filter(v => v != null), ...(cmp || []).filter(v => v != null)) * 1.15)
     const x = i => L + (n === 1 ? iw / 2 : i * iw / (n - 1))
     const y = v => T + ih - (v / max) * ih
     const pts = values.map((v, i) => (v != null && i <= m && v > 0) ? [x(i), y(v)] : null)
@@ -336,7 +337,7 @@
     const W = chartW(), H = W < 640 ? 230 : 220, L = 44, R = 10, T = 12, B = 28
     const iw = W - L - R, ih = H - T - B
     const n = values.length
-    const max = niceMax(Math.max(kpiM || 0, ...values.map(v => v || 0), ...(opts.cmp || []).map(v => v || 0)) * 1.08)
+    const max = niceMax(Math.max(kpiM || 0, ...values.map(v => v || 0), ...(opts.cmp || []).map(v => v || 0)) * 1.15)
     const slot = iw / n
     const bw = Math.min(30, slot * 0.58)
     const y = v => T + ih - (v / max) * ih
@@ -553,17 +554,16 @@
       months().map((mo, i) => '<button class="chip' + (i === S.m ? ' is-active' : '') + '" data-act="month" data-i="' + i + '"' + (has.has(i) ? '' : ' disabled') + '>' + mo.label + '</button>').join('') + '</div></div>'
   }
 
+  const MEDAL = ['🥇', '🥈', '🥉']
   function podium(items) {
-    const order = [1, 0, 2].filter(i => items[i])
-    return '<div class="podium">' + order.map(i => {
-      const it = items[i]
+    return '<div class="top3">' + items.slice(0, 3).filter(Boolean).map((it, i) => {
       const rk = i + 1
-      return '<a class="podium__col podium__col--' + rk + '" href="' + it.href + '" title="' + esc(it.name) + '">' +
-        '<span class="podium__ava podium__ava--' + (it.st || 'none') + '">' + it.ava + '<span class="podium__medal">' + rk + '</span></span>' +
-        '<span class="podium__name">' + esc(it.name) + '</span>' +
-        '<span class="podium__value num">' + it.value + '</span>' +
-        (it.sub ? '<span class="podium__sub num' + (it.subCls ? ' ' + it.subCls : '') + '">' + it.sub + '</span>' : '') +
-        '<span class="podium__block"><span class="podium__rank">' + rk + '</span></span></a>'
+      return '<a class="top3__card top3__card--' + rk + '" href="' + it.href + '" title="' + esc(it.name) + '">' +
+        '<span class="top3__medal">' + MEDAL[i] + '</span>' +
+        '<span class="top3__ava' + (it.st && it.st !== 'none' ? ' top3__ava--' + it.st : '') + '">' + it.ava + '</span>' +
+        '<div class="top3__info"><div class="top3__name">' + esc(it.name) + '</div>' +
+        (it.sub ? '<div class="top3__sub num">' + it.sub + '</div>' : '') + '</div>' +
+        '<div class="top3__right"><span class="top3__value num">' + it.value + '</span></div></a>'
     }).join('') + '</div>'
   }
 
@@ -654,8 +654,14 @@
     const trend = '<section class="card span-12"><div class="card__head"><div class="card__title">' + icon('up') + 'Diễn biến 12 tháng</div><div class="card__meta">Toàn báo</div></div><div class="card__body">' + areaChart(all.monthly, all.kpiM, m, { wide: true, cmp: cc ? cc.monthly : null, cmpLabel: 'KPI ' + cy }) + '</div></section>'
 
     const alertList = alerts(m)
-    const alertSec = '<section class="span-12"><div class="sec__head"><div class="card__title">' + icon('bell') + 'Cảnh báo</div><span class="tag tag--bad">' + alertList.length + ' đơn vị</span>' + (alertList.length ? '<a class="sec__more" href="' + href('canh-bao') + '" title="Xem tất cả cảnh báo">Xem tất cả ' + icon('chevRight', 'ic--sm') + '</a>' : '') + '</div>' +
-      (alertList.length ? '<div class="cards">' + alertList.slice(0, 6).map(a => unitCard(a.u, m, { alert: true, streak: a.streak })).join('') + '</div>' : '<div class="card"><div class="empty">' + icon('check') + '<div>Tất cả đơn vị đang đúng tiến độ</div></div></div>') + '</section>'
+    const alertSec = '<section class="span-12"><div class="alert-summary card">' +
+      (alertList.length
+        ? icon('alert', 'ic--sm') + '<span>' + alertList.length + ' đơn vị chậm tiến độ: ' +
+          alertList.slice(0, 5).map(a => '<a class="alert-summary__link" href="' + href('don-vi/' + a.u.id) + '" title="' + esc(uName(a.u)) + '">' + esc(uName(a.u)) + '</a>').join(', ') +
+          (alertList.length > 5 ? ' và ' + (alertList.length - 5) + ' đơn vị khác' : '') + '</span>' +
+          '<a class="btn btn--sm btn--ghost" href="' + href('canh-bao') + '" title="Xem tất cả">Xem tất cả ' + icon('chevRight', 'ic--sm') + '</a>'
+        : icon('check', 'ic--sm') + '<span class="good">Tất cả đơn vị đang đúng tiến độ</span>') +
+      '</div></section>'
 
     return monthChips() +
       '<div class="head"><h1 class="head__title">Tất cả chuyên mục</h1><div class="head__sub">' + cms().length + ' chuyên mục · ' + vps().length + ' văn phòng · cập nhật ' + esc(dateTxt(D().updatedAt)) + '</div></div>' +
@@ -736,7 +742,7 @@
       '<div class="row__main"><div class="row__title"><span class="t">' + esc(r.name) + '</span>' + (r.type === 'ctv' ? '<span class="tag">CTV</span>' : '') + (g ? '<span class="tag tag--primary">Nhóm · ' + g + '</span>' : '') + '</div>' + (r.movedTo || r.movedFrom ? '<div class="row__sub">' + moveTags(r) + '</div>' : '') +
       '<div class="row__sub">' + (opts.showUnit ? '<span>' + esc(u ? uName(u) : '') + '</span>' : '') + '<span class="num">' + full(c.bai) + ' bài</span><span class="num">' + nf1.format(c.bai / days) + ' bài/ngày</span></div>' +
       (k != null ? bar(k, exp, status(k, exp)) : '') + '</div>' +
-      (opts.byBai ? '<div class="row__end"><div class="row__value num">' + full(repCum(r, m, false).bai) + '</div><div class="faint" style="font-size:11.5px">bài</div></div></a>' : '<div class="row__end"><div class="row__value num">' + fmt(c.total) + '</div><div class="faint" style="font-size:11.5px">pageview</div></div></a>')
+      (opts.byBai ? '<div class="row__end"><div class="row__value num">' + full(repCum(r, m, false).bai) + '</div><div class="faint" style="font-size:11.5px">bài</div></div></a>' : '<div class="row__end"><div class="row__value num">' + fmt(c.total) + '</div></div></a>')
   }
 
   function viewUnit(id) {
@@ -838,7 +844,7 @@
       '<div class="stats stats--4 span-12">' +
       '<div class="card stat"><div class="stat__label">' + icon('eye') + (mem.length ? 'Tổng PV nhóm' : 'Tổng pageview') + '</div><div class="stat__value num">' + fmt(grp.total) + '</div><div class="stat__sub">' + (rc ? 'Cùng kỳ ' + S.cmpYear + ': ' + fmt(rcCum) + ' ' + deltaTag(grp.total, rcCum) : 'lũy kế ' + (m + 1) + ' tháng') + '</div></div>' +
       '<div class="card stat"><div class="stat__label">' + icon('file') + 'Số bài</div><div class="stat__value num">' + full(own.bai) + '</div><div class="stat__sub">' + (mem.length ? 'cả nhóm ' + full(grp.bai) : 'bài đã xuất bản') + '</div></div>' +
-      '<div class="card stat"><div class="stat__label">' + icon('pen') + 'Bài TB/ngày</div><div class="stat__value num ' + (rate >= avgRate ? 'good' : 'bad') + '">' + nf2.format(rate) + '</div><div class="stat__sub">TB đơn vị ' + nf2.format(avgRate) + ' · ' + days + ' ngày</div></div>' +
+      '<div class="card stat"><div class="stat__label">' + icon('pen') + 'Bài TB/ngày</div><div class="stat__value num">' + nf2.format(rate) + '</div><div class="stat__sub">TB đơn vị ' + nf2.format(avgRate) + ' · ' + days + ' ngày</div></div>' +
       '<div class="card stat"><div class="stat__label">' + icon('video') + 'Video plays</div><div class="stat__value num">' + fmt(own.video) + '</div><div class="stat__sub">PV bài viết ' + fmt(own.pvb) + '</div></div>' +
       '</div>' +
       (r.kpi ? '<section class="card span-12"><div class="card__body" style="display:flex;gap:16px;align-items:center">' + ring(kp, exp, kst, 96, { label: 'KPI' }) + '<div style="flex:1;min-width:0"><div class="stat__label">' + icon('target') + 'KPI năm ' + fmt(r.kpi) + '</div>' + bar(kp, exp, kst, { lg: true }) + '<div class="row__sub num"><span>Phải đạt ' + fmt(r.kpi * exp / 100) + '</span><span class="' + (grp.total - r.kpi * exp / 100 >= 0 ? 'good' : 'bad') + '">' + signed(grp.total - r.kpi * exp / 100) + '</span></div></div></div></section>' : '') +
