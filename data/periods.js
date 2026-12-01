@@ -1,1 +1,1 @@
-window.KPI_PERIODS = {"available":[2026,2025]};
+window.KPI_PERIODS = {"available":[2027,2026,2025]};
