@@ -1,9 +1,72 @@
 window.KPI_DATA = {
-  "year": 2027,
   "period": {
-    "start": "2026-11",
-    "end": "2027-10",
-    "months": 12
+    "id": 2027,
+    "label": "KPI 2027",
+    "start": "2026-11-01",
+    "end": "2027-10-31",
+    "videoField": "Plays",
+    "months": [
+      {
+        "key": "2026-11",
+        "label": "T11/2026",
+        "short": "T11"
+      },
+      {
+        "key": "2026-12",
+        "label": "T12/2026",
+        "short": "T12"
+      },
+      {
+        "key": "2027-01",
+        "label": "T1/2027",
+        "short": "T1"
+      },
+      {
+        "key": "2027-02",
+        "label": "T2/2027",
+        "short": "T2"
+      },
+      {
+        "key": "2027-03",
+        "label": "T3/2027",
+        "short": "T3"
+      },
+      {
+        "key": "2027-04",
+        "label": "T4/2027",
+        "short": "T4"
+      },
+      {
+        "key": "2027-05",
+        "label": "T5/2027",
+        "short": "T5"
+      },
+      {
+        "key": "2027-06",
+        "label": "T6/2027",
+        "short": "T6"
+      },
+      {
+        "key": "2027-07",
+        "label": "T7/2027",
+        "short": "T7"
+      },
+      {
+        "key": "2027-08",
+        "label": "T8/2027",
+        "short": "T8"
+      },
+      {
+        "key": "2027-09",
+        "label": "T9/2027",
+        "short": "T9"
+      },
+      {
+        "key": "2027-10",
+        "label": "T10/2027",
+        "short": "T10"
+      }
+    ]
   },
   "units": [
     {
@@ -405,12 +468,12 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1775"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-le-thi-bich-ngoc",
@@ -418,12 +481,12 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1824"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-le-thi-nga",
@@ -431,10 +494,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-nguyen-duy-tinh",
@@ -442,12 +505,12 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1814"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-nguyen-sy-dong",
@@ -455,10 +518,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-phan-thi-thuong",
@@ -466,12 +529,12 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1813"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-tran-duy-khanh",
@@ -479,10 +542,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-nguyen-thi-uyen-nhi",
@@ -490,10 +553,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-dang-van-sinh",
@@ -501,10 +564,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-duong-quynh-trang",
@@ -512,10 +575,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-tran-minh-kha",
@@ -523,10 +586,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-pham-thuy-lieu",
@@ -534,10 +597,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-im",
@@ -545,10 +608,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "ctv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-nguyen-ni-na",
@@ -556,10 +619,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-dang-thi-hoai-nhien",
@@ -567,10 +630,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-nguyen-thi-nhu-lich",
@@ -578,10 +641,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-nguyen-tap",
@@ -589,12 +652,12 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1731"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-nguyen-quang-vien",
@@ -602,12 +665,12 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1366"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-nguyen-dinh-thien-y",
@@ -615,12 +678,12 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1884"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-nguyen-thanh-long",
@@ -628,10 +691,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-do-xuan-truong",
@@ -639,10 +702,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-le-van-binh",
@@ -650,12 +713,12 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1743"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-le-van-lam",
@@ -663,12 +726,12 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1836"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-su-duong-duc-hinh",
@@ -676,10 +739,10 @@ window.KPI_DATA = {
       "unit": "thoi-su",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "doi-song-le-thi-thanh-hang",
@@ -687,10 +750,10 @@ window.KPI_DATA = {
       "unit": "doi-song",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "doi-song-vu-thi-phuong",
@@ -698,12 +761,12 @@ window.KPI_DATA = {
       "unit": "doi-song",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1830"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "doi-song-pham-huu-hau",
@@ -711,12 +774,12 @@ window.KPI_DATA = {
       "unit": "doi-song",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1881"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "doi-song-cao-an-bien",
@@ -724,10 +787,10 @@ window.KPI_DATA = {
       "unit": "doi-song",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "doi-song-duong-thi-lan",
@@ -735,10 +798,10 @@ window.KPI_DATA = {
       "unit": "doi-song",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "doi-song-phan-thi-mong-diep",
@@ -746,12 +809,12 @@ window.KPI_DATA = {
       "unit": "doi-song",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1960"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "suc-khoe-tran-phuc-hau",
@@ -759,12 +822,12 @@ window.KPI_DATA = {
       "unit": "suc-khoe",
       "type": "ctv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1711"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "suc-khoe-le-thi-cam",
@@ -772,12 +835,12 @@ window.KPI_DATA = {
       "unit": "suc-khoe",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1925"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "suc-khoe-nguyen-thi-thien-lan",
@@ -785,10 +848,10 @@ window.KPI_DATA = {
       "unit": "suc-khoe",
       "type": "ctv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "suc-khoe-lam-ngoc-quy",
@@ -796,10 +859,10 @@ window.KPI_DATA = {
       "unit": "suc-khoe",
       "type": "ctv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "suc-khoe-do-ngo-nhu-quyen",
@@ -807,10 +870,10 @@ window.KPI_DATA = {
       "unit": "suc-khoe",
       "type": "ctv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "suc-khoe-nguyen-thi-thuy-vy",
@@ -818,10 +881,10 @@ window.KPI_DATA = {
       "unit": "suc-khoe",
       "type": "ctv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "kinh-te-bui-thi-duong",
@@ -829,12 +892,12 @@ window.KPI_DATA = {
       "unit": "kinh-te",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1317"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "kinh-te-phan-thi-thanh-xuan",
@@ -842,12 +905,12 @@ window.KPI_DATA = {
       "unit": "kinh-te",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1209"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "kinh-te-nguyen-thi-hang-nga",
@@ -855,12 +918,12 @@ window.KPI_DATA = {
       "unit": "kinh-te",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1772"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "kinh-te-nguyen-mai-ha",
@@ -868,12 +931,12 @@ window.KPI_DATA = {
       "unit": "kinh-te",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1847"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "kinh-te-nguyen-dinh-son",
@@ -881,12 +944,12 @@ window.KPI_DATA = {
       "unit": "kinh-te",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1723"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "kinh-te-truong-quang-thuan",
@@ -894,12 +957,12 @@ window.KPI_DATA = {
       "unit": "kinh-te",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1920"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "kinh-te-nguyen-chi-nhan",
@@ -907,10 +970,10 @@ window.KPI_DATA = {
       "unit": "kinh-te",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "kinh-te-vo-chi-tam",
@@ -918,10 +981,10 @@ window.KPI_DATA = {
       "unit": "kinh-te",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "kinh-te-trinh-dinh-tuyen",
@@ -929,12 +992,12 @@ window.KPI_DATA = {
       "unit": "kinh-te",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1901"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "kinh-te-le-phuong-nam",
@@ -942,10 +1005,10 @@ window.KPI_DATA = {
       "unit": "kinh-te",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "the-thao-du-nghi-thao",
@@ -953,12 +1016,12 @@ window.KPI_DATA = {
       "unit": "the-thao",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1956"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "the-thao-dau-hoang-quynh",
@@ -966,12 +1029,12 @@ window.KPI_DATA = {
       "unit": "the-thao",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1534"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "the-thao-nguyen-quoc-viet",
@@ -979,12 +1042,12 @@ window.KPI_DATA = {
       "unit": "the-thao",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1790"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "the-thao-ho-van-giang-lao",
@@ -992,12 +1055,12 @@ window.KPI_DATA = {
       "unit": "the-thao",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1405"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "the-thao-nguyen-hong-nam",
@@ -1005,10 +1068,10 @@ window.KPI_DATA = {
       "unit": "the-thao",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giai-tri-phan-thi-thu-thuy",
@@ -1016,12 +1079,12 @@ window.KPI_DATA = {
       "unit": "giai-tri",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1524"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giai-tri-ngo-thanh-long",
@@ -1029,12 +1092,12 @@ window.KPI_DATA = {
       "unit": "giai-tri",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1923"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giai-tri-tran-thi-thanh-hien",
@@ -1042,12 +1105,12 @@ window.KPI_DATA = {
       "unit": "giai-tri",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1924"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giai-tri-luc-thi-thanh-tuyen",
@@ -1055,12 +1118,12 @@ window.KPI_DATA = {
       "unit": "giai-tri",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1997"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giai-tri-tran-hoang-anh",
@@ -1068,10 +1131,10 @@ window.KPI_DATA = {
       "unit": "giai-tri",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giai-tri-ngo-thuan-phat",
@@ -1079,10 +1142,10 @@ window.KPI_DATA = {
       "unit": "giai-tri",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giai-tri-nguyen-huynh-mai-thi",
@@ -1090,10 +1153,10 @@ window.KPI_DATA = {
       "unit": "giai-tri",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-phan-cao-tung",
@@ -1101,10 +1164,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-do-anh-tuan",
@@ -1112,11 +1175,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {},
-      "isLeader": true
+      "monthly": []
     },
     {
       "id": "van-hoa-huynh-hue-binh",
@@ -1124,10 +1186,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-do-anh-tuan",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-pham-thi-ha-trang",
@@ -1135,10 +1197,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-do-anh-tuan",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-le-hong-to-tam",
@@ -1146,10 +1208,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-do-anh-tuan",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-nguyen-thanh-quang",
@@ -1157,10 +1219,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-do-anh-tuan",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-luu-phuong-hoa",
@@ -1168,10 +1230,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-do-anh-tuan",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-nguyen-bich-hanh",
@@ -1179,11 +1241,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {},
-      "isLeader": true
+      "monthly": []
     },
     {
       "id": "van-hoa-tran-dinh-ba",
@@ -1191,10 +1252,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-nguyen-bich-hanh",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-kieu-bich-hau",
@@ -1202,10 +1263,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-nguyen-bich-hanh",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-nguyen-van-hoa",
@@ -1213,10 +1274,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-nguyen-bich-hanh",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-le-van-thanh",
@@ -1224,10 +1285,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-nguyen-bich-hanh",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-ngo-duc-hanh",
@@ -1235,10 +1296,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-nguyen-bich-hanh",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-pham-thu-nga",
@@ -1246,11 +1307,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {},
-      "isLeader": true
+      "monthly": []
     },
     {
       "id": "van-hoa-kieu-mai-son",
@@ -1258,10 +1318,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-pham-thu-nga",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-pham-cong-luan",
@@ -1269,10 +1329,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-pham-thu-nga",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-ha-dinh-nguyen",
@@ -1280,10 +1340,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-pham-thu-nga",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-hoang-kim",
@@ -1291,10 +1351,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-pham-thu-nga",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-nguyen-vinh-nguyen",
@@ -1302,10 +1362,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-pham-thu-nga",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-trung-nghia",
@@ -1313,10 +1373,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-pham-thu-nga",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-tran-le-hoa-tranh",
@@ -1324,10 +1384,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-pham-thu-nga",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-nhu-dong",
@@ -1335,10 +1395,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-pham-thu-nga",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-le-hong-khanh",
@@ -1346,10 +1406,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-pham-thu-nga",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-le-cong-son",
@@ -1357,13 +1417,12 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1041"
       ],
       "aliases": [],
-      "monthly": {},
-      "isLeader": true
+      "monthly": []
     },
     {
       "id": "van-hoa-ly-doi",
@@ -1371,10 +1430,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-le-cong-son",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-van-cong-hung",
@@ -1382,10 +1441,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-le-cong-son",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-luong-chanh-tong",
@@ -1393,10 +1452,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-le-cong-son",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-vu-kim-loc",
@@ -1404,10 +1463,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-le-cong-son",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-vuong-trung-hieu",
@@ -1415,10 +1474,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-le-cong-son",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-song-minh",
@@ -1426,10 +1485,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-le-cong-son",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-le-nguyen",
@@ -1437,10 +1496,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-le-cong-son",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-tran-hoang-vu",
@@ -1448,10 +1507,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-le-cong-son",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-nguyen-quang-dieu",
@@ -1459,10 +1518,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-le-cong-son",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-vo-nguyen-van",
@@ -1470,11 +1529,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {},
-      "isLeader": true
+      "monthly": []
     },
     {
       "id": "van-hoa-phuong-trinh",
@@ -1482,10 +1540,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-vo-nguyen-van",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-son-phuoc",
@@ -1493,10 +1551,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-vo-nguyen-van",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-nguyen-huong",
@@ -1504,10 +1562,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-vo-nguyen-van",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-dong-the-sang",
@@ -1515,10 +1573,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-vo-nguyen-van",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-nguyen-le-chi",
@@ -1526,10 +1584,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-vo-nguyen-van",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-nhac-si-vo-thien-thanh",
@@ -1537,10 +1595,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-vo-nguyen-van",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-khanh-thu",
@@ -1548,10 +1606,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-vo-nguyen-van",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-tuan-duy",
@@ -1559,10 +1617,10 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "ctv",
       "leader": "van-hoa-vo-nguyen-van",
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-nguyen-thi-kieu-trinh",
@@ -1570,12 +1628,12 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1764"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-dao-thuy-trang",
@@ -1583,12 +1641,12 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1872"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "van-hoa-le-thi-thu-thuy",
@@ -1596,12 +1654,12 @@ window.KPI_DATA = {
       "unit": "van-hoa",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1945"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-trang-tre-tran-thi-le-thuy",
@@ -1609,12 +1667,12 @@ window.KPI_DATA = {
       "unit": "thoi-trang-tre",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1868"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-trang-tre-pham-thuy-dung",
@@ -1622,12 +1680,12 @@ window.KPI_DATA = {
       "unit": "thoi-trang-tre",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1869"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-trang-tre-nguyen-quang-hai",
@@ -1635,12 +1693,12 @@ window.KPI_DATA = {
       "unit": "thoi-trang-tre",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1865"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "thoi-trang-tre-nguyen-hoang-yen-tshn",
@@ -1648,10 +1706,10 @@ window.KPI_DATA = {
       "unit": "thoi-trang-tre",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "the-gioi-nguyen-bao-vinh",
@@ -1659,12 +1717,12 @@ window.KPI_DATA = {
       "unit": "the-gioi",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1843"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "the-gioi-truong-van-khoa",
@@ -1672,12 +1730,12 @@ window.KPI_DATA = {
       "unit": "the-gioi",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1438"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "the-gioi-le-minh-hung",
@@ -1685,12 +1743,12 @@ window.KPI_DATA = {
       "unit": "the-gioi",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1316"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "the-gioi-nguyen-thuy-mien",
@@ -1698,12 +1756,12 @@ window.KPI_DATA = {
       "unit": "the-gioi",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1059"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "the-gioi-tran-anh-hoang",
@@ -1711,10 +1769,10 @@ window.KPI_DATA = {
       "unit": "the-gioi",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "the-gioi-nguyen-do-minh-tri",
@@ -1722,10 +1780,10 @@ window.KPI_DATA = {
       "unit": "the-gioi",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giao-duc-nguyen-thi-my-quyen",
@@ -1733,12 +1791,12 @@ window.KPI_DATA = {
       "unit": "giao-duc",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1383"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giao-duc-nguyen-thi-thuy-hang",
@@ -1746,12 +1804,12 @@ window.KPI_DATA = {
       "unit": "giao-duc",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1811"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giao-duc-ha-thi-anh",
@@ -1759,10 +1817,10 @@ window.KPI_DATA = {
       "unit": "giao-duc",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giao-duc-nguyen-thi-bich",
@@ -1770,12 +1828,12 @@ window.KPI_DATA = {
       "unit": "giao-duc",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1214"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "giao-duc-bui-ngoc-long",
@@ -1783,12 +1841,12 @@ window.KPI_DATA = {
       "unit": "giao-duc",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1255"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "gioi-tre-nguyen-thanh-nam",
@@ -1796,10 +1854,10 @@ window.KPI_DATA = {
       "unit": "gioi-tre",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "cong-nghe-nguyen-van-khuong",
@@ -1807,12 +1865,12 @@ window.KPI_DATA = {
       "unit": "cong-nghe",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1983"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-vu-thi-tho",
@@ -1820,12 +1878,12 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 2297687,
+      "kpi": {},
       "codes": [
         "PV1157"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-nguyen-thi-kim-chung",
@@ -1833,10 +1891,10 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-truong-thi-lien-chau",
@@ -1844,12 +1902,12 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 6149943,
+      "kpi": {},
       "codes": [
         "PV1155"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-dinh-quang-huy",
@@ -1857,12 +1915,12 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 9842536,
+      "kpi": {},
       "codes": [
         "PV1943"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-nguyen-dinh-truong",
@@ -1870,12 +1928,12 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 9842536,
+      "kpi": {},
       "codes": [
         "PV1950"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-phan-van-tuyen",
@@ -1883,12 +1941,12 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 10841937,
+      "kpi": {},
       "codes": [
         "PV1949"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-mai-thi-thu",
@@ -1896,10 +1954,10 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 9842536,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-do-thi-kim-ngan",
@@ -1907,10 +1965,10 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-tran-thi-tuyet-mai",
@@ -1918,12 +1976,12 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 5180144,
+      "kpi": {},
       "codes": [
         "PV1621"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-le-thi-quy-hien",
@@ -1931,10 +1989,10 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 5180144,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-nguyen-thu-hang",
@@ -1942,12 +2000,12 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 5742574,
+      "kpi": {},
       "codes": [
         "PV1163"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-phan-van-hau",
@@ -1955,12 +2013,12 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 9842536,
+      "kpi": {},
       "codes": [
         "PV1648"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-le-van-hiep",
@@ -1968,10 +2026,10 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-tran-manh-cuong",
@@ -1979,10 +2037,10 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 10841937,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-nguyen-thi-thanh",
@@ -1990,12 +2048,12 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 9842536,
+      "kpi": {},
       "codes": [
         "PV1944"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-nguyen-khanh-hoan",
@@ -2003,10 +2061,10 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 4921268,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-pham-xuan-duc",
@@ -2014,12 +2072,12 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 4358838,
+      "kpi": {},
       "codes": [
         "PV1839"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-nguyen-van-hai",
@@ -2027,12 +2085,12 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 5742574,
+      "kpi": {},
       "codes": [
         "PV1897"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-la-nghia-hieu",
@@ -2040,10 +2098,10 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 4921268,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-dau-tien-dat",
@@ -2051,10 +2109,10 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": 2460634,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "ha-noi-nguyen-tuan-minh",
@@ -2062,10 +2120,10 @@ window.KPI_DATA = {
       "unit": "ha-noi",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "da-nang-nguyen-dang-hanh-phuc",
@@ -2073,12 +2131,12 @@ window.KPI_DATA = {
       "unit": "da-nang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1667"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "da-nang-bui-ngoc-long",
@@ -2086,12 +2144,12 @@ window.KPI_DATA = {
       "unit": "da-nang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1255"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "da-nang-le-hoang-son",
@@ -2099,12 +2157,12 @@ window.KPI_DATA = {
       "unit": "da-nang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1750"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "da-nang-nguyen-van-cuong",
@@ -2112,12 +2170,12 @@ window.KPI_DATA = {
       "unit": "da-nang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1886"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "da-nang-tran-huy-dat",
@@ -2125,12 +2183,12 @@ window.KPI_DATA = {
       "unit": "da-nang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1887"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "da-nang-nguyen-van-tu",
@@ -2138,10 +2196,10 @@ window.KPI_DATA = {
       "unit": "da-nang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "da-nang-tran-ba-cuong",
@@ -2149,10 +2207,10 @@ window.KPI_DATA = {
       "unit": "da-nang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "da-nang-le-hoai-nhan",
@@ -2160,10 +2218,10 @@ window.KPI_DATA = {
       "unit": "da-nang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "da-nang-pham-van-anh",
@@ -2171,12 +2229,12 @@ window.KPI_DATA = {
       "unit": "da-nang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1780"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "da-nang-le-van-phong",
@@ -2184,10 +2242,10 @@ window.KPI_DATA = {
       "unit": "da-nang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "can-tho-le-dinh-tuyen",
@@ -2195,12 +2253,12 @@ window.KPI_DATA = {
       "unit": "can-tho",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1745"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "can-tho-tran-thanh-phong",
@@ -2208,12 +2266,12 @@ window.KPI_DATA = {
       "unit": "can-tho",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1578"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "can-tho-nguyen-hong-diep",
@@ -2221,12 +2279,12 @@ window.KPI_DATA = {
       "unit": "can-tho",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1669"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "can-tho-nguyen-viet-phuong-em",
@@ -2234,10 +2292,10 @@ window.KPI_DATA = {
       "unit": "can-tho",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "can-tho-tran-phu-thuan",
@@ -2245,12 +2303,12 @@ window.KPI_DATA = {
       "unit": "can-tho",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1859"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "can-tho-bui-hong-nam",
@@ -2258,12 +2316,12 @@ window.KPI_DATA = {
       "unit": "can-tho",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1915"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "can-tho-nguyen-thanh-duy",
@@ -2271,12 +2329,12 @@ window.KPI_DATA = {
       "unit": "can-tho",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1976"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "can-tho-nguyen-hoang-trung",
@@ -2284,10 +2342,10 @@ window.KPI_DATA = {
       "unit": "can-tho",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "can-tho-le-quoc-trinh",
@@ -2295,10 +2353,10 @@ window.KPI_DATA = {
       "unit": "can-tho",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "can-tho-huynh-duy-tan",
@@ -2306,10 +2364,10 @@ window.KPI_DATA = {
       "unit": "can-tho",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "can-tho-nguyen-thanh-quan",
@@ -2317,10 +2375,10 @@ window.KPI_DATA = {
       "unit": "can-tho",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-ho-thanh-binh",
@@ -2328,10 +2386,10 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-tran-ngoc-quyen",
@@ -2339,10 +2397,10 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-le-huu-phuoc",
@@ -2350,12 +2408,12 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1272"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-pham-ba-duy",
@@ -2363,12 +2421,12 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1396"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-hoang-duc-khanh",
@@ -2376,10 +2434,10 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-nguyen-van-ngoc",
@@ -2387,10 +2445,10 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "ctv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-hoang-tien-thoai",
@@ -2398,10 +2456,10 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-cong-thi",
@@ -2409,10 +2467,10 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-phung-the-quang",
@@ -2420,10 +2478,10 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "ctv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-tran-quoc-hanh",
@@ -2431,12 +2489,12 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1335"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-nguyen-the-hoang-trong",
@@ -2444,12 +2502,12 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1760"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-nguyen-duc-thong",
@@ -2457,10 +2515,10 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-tran-van-hieu",
@@ -2468,12 +2526,12 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1826"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-nguyen-duc-nhat",
@@ -2481,12 +2539,12 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [
         "PV1883"
       ],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-tran-thi-bich-ngan",
@@ -2494,10 +2552,10 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-nguyen-huu-tu",
@@ -2505,10 +2563,10 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     },
     {
       "id": "nha-trang-doan-quang-duc-ky-nam",
@@ -2516,10 +2574,10 @@ window.KPI_DATA = {
       "unit": "nha-trang",
       "type": "pv",
       "leader": null,
-      "kpi": null,
+      "kpi": {},
       "codes": [],
       "aliases": [],
-      "monthly": {}
+      "monthly": []
     }
   ]
 };
