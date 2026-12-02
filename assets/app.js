@@ -1,6 +1,6 @@
 (function () {
   const DATA_DIR = 'data/'
-  const SHOW_SAVE = false
+  const SHOW_SAVE = true
   const DRAFT_PREFIX = 'kpi-draft-v2-'
   const UI_KEY = 'kpi-ui-v1'
   const GH_TOKEN_KEY = 'kpi-gh-token'
