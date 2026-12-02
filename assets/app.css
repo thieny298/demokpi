@@ -923,8 +923,9 @@ body.has-modal { overflow: hidden; }
 .yoy--none { color: var(--text-3); font-weight: 600; }
 .yoy__prev { font-size: 11.5px; color: var(--text-3); margin-right: 6px; white-space: nowrap; }
 .head__name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.head__sub--dots > * + *::before { content: '·'; margin-right: 6px; color: var(--text-3); }
+.head__sub--dots > * + *::before, .row__sub--dots > * + *::before { content: '·'; margin-right: 6px; color: var(--text-3); }
 .card__when { font-size: 13px; font-weight: 600; color: var(--text-3); margin-left: -2px; white-space: nowrap; }
 .card__head .seg { margin-left: auto; flex: none; }
 .card__head .seg__btn { height: 26px; padding: 0 10px; font-size: 12px; }
 .card__head .card__title { min-width: 0; flex-wrap: wrap; row-gap: 2px; }
+.row__sub--dots { gap: 6px; }

@@ -789,7 +789,7 @@
       (rank ? '<span class="row__rank row__rank--' + rank + '">' + rank + '</span>' : '') +
       '<div class="sidebar__avatar">' + esc(initials(r.name)) + '</div>' +
       '<div class="row__main"><div class="row__title"><span class="t">' + esc(r.name) + '</span>' + (r.type === 'ctv' ? '<span class="tag">CTV</span>' : '') + (g ? '<span class="tag tag--primary">Nhóm · ' + g + '</span>' : '') + '</div>' + (r.movedTo || r.movedFrom ? '<div class="row__sub">' + moveTags(r) + '</div>' : '') +
-      '<div class="row__sub">' + (opts.showUnit ? '<span>' + esc(u ? uName(u) : '') + '</span>' : '') + '<span class="num">' + full(c.bai) + ' bài</span></div>' +
+      '<div class="row__sub row__sub--dots">' + (opts.showUnit ? '<span>' + esc(u ? uName(u) : '') + '</span>' : '') + (opts.byBai ? '<span class="num">' + fmt(c.total) + ' pageview</span>' : '<span class="num">' + full(c.bai) + ' bài</span>') + '</div>' +
       (k != null && !opts.noBar ? bar(k, exp, status(k, exp)) : '') + '</div>' +
       (opts.byBai ? '<div class="row__end"><div class="row__value num">' +  full(val(r, m, false).bai) + '</div><div class="faint" style="font-size:11.5px">bài</div></div></a>' : '<div class="row__end"><div class="row__value num">' + fmt(c.total) + '</div></div></a>')
   }
