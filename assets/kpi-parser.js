@@ -302,6 +302,15 @@
     return report
   }
 
+  function recalcVP(data, m) {
+    data.units.filter(u => u.type === 'vp').forEach(u => {
+      const reps = data.reporters.filter(r => r.unit === u.id)
+      const has = reps.some(r => r.monthly[m])
+      if (!has) return
+      u.monthly[m] = reps.reduce((s, r) => { const v = r.monthly[m]; return s + (v ? (v[1] || 0) + (v[2] || 0) : 0) }, 0)
+    })
+  }
+
   function applyMonthly(data, report, opts) {
     const m = report.month
     data.reporters.forEach(rep => {
@@ -312,6 +321,7 @@
       if (opts.video) cur[2] = row.newVideo ?? 0
       rep.monthly[m] = cur
     })
+    recalcVP(data, m)
     data.updatedAt = new Date().toISOString()
     data.log = (data.log || []).slice(-30).concat([{ at: data.updatedAt, action: 'Cập nhật ' + data.period.months[m].label + (opts.bai ? ' · số bài' : '') + (opts.video ? ' · video' : '') }])
     return data
@@ -479,10 +489,11 @@
         unit.monthly[m] = row.newPV
       })
     }
+    recalcVP(data, m)
     data.updatedAt = new Date().toISOString()
     data.log = (data.log || []).slice(-30).concat([{ at: data.updatedAt, action: 'Cập nhật ' + data.period.months[m].label + ' · pageview PV & chuyên mục' }])
     return data
   }
 
-  root.KpiParser = { BANS, UNITS, normName, slug, makePeriod, makeSkeleton, parseMaster, parseSanLuong, parseVideo, parseAuthors, parseArticles, parseCategories, calcPageviews, matchPageviews, applyPageviews, matchMonthly, applyMonthly, seedCodes }
+  root.KpiParser = { BANS, UNITS, normName, slug, makePeriod, makeSkeleton, parseMaster, parseSanLuong, parseVideo, parseAuthors, parseArticles, parseCategories, calcPageviews, matchPageviews, applyPageviews, recalcVP, matchMonthly, applyMonthly, seedCodes }
 })(typeof window !== 'undefined' ? window : globalThis)

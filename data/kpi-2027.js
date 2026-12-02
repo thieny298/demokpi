@@ -399,7 +399,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        5745941,
         null,
         null,
         null,
@@ -422,7 +422,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        1212767,
         null,
         null,
         null,
@@ -445,7 +445,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        1668867,
         null,
         null,
         null,
@@ -468,7 +468,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        1193216,
         null,
         null,
         null,

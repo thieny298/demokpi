@@ -161,7 +161,41 @@
     if (r >= 0.7) return 'warn'
     return 'bad'
   }
-  const statusText = { good: 'Đúng tiến độ', warn: 'Hơi chậm', bad: 'Chậm tiến độ' }
+  const statusText = { good: 'Đúng tiến độ', warn: 'Hơi chậm', bad: 'Chậm tiến độ', none: 'Chưa có KPI' }
+  function late(st) { return st === 'warn' || st === 'bad' }
+  function noKpi() { return !mainUnits().some(u => u.kpi) }
+  function yoy(cur, prev) {
+    if (!cur) return '<span class="yoy yoy--none">chưa có số</span>'
+    if (!prev) return ''
+    const d = (cur / prev - 1) * 100
+    return '<span class="yoy yoy--' + (d >= 0 ? 'up' : 'down') + ' num">' + (d >= 0 ? '▲' : '▼') + ' ' + nf1.format(Math.abs(d)) + '%</span>'
+  }
+  function prevTxt(pc) { return pc ? '<span class="yoy__prev num" title="Cùng kỳ ' + S.cmpYear + '">' + S.cmpYear + ': ' + fmt(pc) + '</span>' : '' }
+  function isMonth() { return S.ui.rankMode === 'month' }
+  function unitVal(u, m) {
+    if (!isMonth()) { const s = unitStats(u, m); return { cur: s.cum, kpi: s.kpi, p: s.p, st: s.st, prev: cmpCum(u, m) } }
+    const cur = u.monthly[m] || 0
+    const kpi = u.kpi ? u.kpi / 12 : 0
+    const cu = cmpUnit(u.id)
+    const p = pct(cur, kpi)
+    return { cur, kpi, p, st: kpi ? status(p, 100) : 'none', prev: cu ? (cu.monthly[m] || 0) : 0 }
+  }
+  function repVal(r, m, withGroup) {
+    if (!isMonth()) return repCum(r, m, withGroup)
+    const list = chain(r).concat(withGroup ? members(r) : [])
+    const o = { bai: 0, pvb: 0, video: 0, total: 0 }
+    list.forEach(x => { const v = rm(x, m); o.bai += v.bai; o.pvb += v.pvb; o.video += v.video; o.total += v.total })
+    return o
+  }
+  function rankLabel(m) { return (isMonth() ? '' : 'đến ') + months()[m].label }
+  function rankToggle() {
+    const mo = isMonth()
+    return '<div class="seg" role="group" aria-label="Kiểu xếp hạng"><button class="seg__btn' + (mo ? '' : ' is-active') + '" data-act="rank-mode" data-v="cum">Lũy kế</button><button class="seg__btn' + (mo ? ' is-active' : '') + '" data-act="rank-mode" data-v="month">Tháng</button></div>'
+  }
+  function rankHead(ic, title, m) {
+    return '<div class="card__head"><div class="card__title">' + icon(ic) + title + '<span class="card__when">· ' + rankLabel(m) + '</span></div>' + rankToggle() + '</div>'
+  }
+  function cmpCum(u, m) { const cu = cmpUnit(u.id); return cu ? sumTo(cu.monthly, m) : 0 }
 
   const sumTo = (arr, m) => arr.slice(0, m + 1).reduce((s, v) => s + (v || 0), 0)
   function unitCum(u, m) { return sumTo(u.monthly, m) }
@@ -172,7 +206,7 @@
     const exp = expected(m)
     const p = pct(cum, u.kpi)
     const need = (u.kpi || 0) * exp / 100
-    return { cum, kpi: u.kpi || 0, p, exp, need, gap: cum - need, st: status(p, exp), month: u.monthly[m] || 0, kpiM: kpiMonth(u) }
+    return { cum, kpi: u.kpi || 0, p, exp, need, gap: cum - need, st: u.kpi ? status(p, exp) : 'none', month: u.monthly[m] || 0, kpiM: kpiMonth(u) }
   }
 
   function groupStats(list, m) {
@@ -184,7 +218,7 @@
     const p = pct(cum, kpi)
     const need = kpi * exp / 100
     const monthly = months().map((_, i) => list.reduce((s, u) => s + (u.monthly[i] || 0), 0))
-    return { cum, kpi, prev, month, kpiM: kpi / 12, exp, p, need, gap: cum - need, st: status(p, exp), monthly }
+    return { cum, kpi, prev, month, kpiM: kpi / 12, exp, p, need, gap: cum - need, st: kpi ? status(p, exp) : 'none', monthly }
   }
 
   function rm(r, i) {
@@ -221,7 +255,7 @@
         if ((u.monthly[i] || 0) < s.kpiM) misses.push(i); else break
       }
       return { u, s, streak: misses.length >= 2 ? misses.reverse() : [] }
-    }).filter(a => a.s.st !== 'good' || a.streak.length).sort((a, b) => (a.s.p / a.s.exp) - (b.s.p / b.s.exp))
+    }).filter(a => late(a.s.st) || (a.s.kpi && a.streak.length)).sort((a, b) => (a.s.p / a.s.exp) - (b.s.p / b.s.exp))
   }
   function cmpYears() { return S.available.filter(y => y !== S.year).sort((a, b) => b - a) }
   function C() { return S.cmpData }
@@ -247,7 +281,7 @@
     return '<span class="tag tag--' + (d >= 0 ? 'good' : 'bad') + ' num">' + (d >= 0 ? '+' : '−') + nf1.format(Math.abs(d)) + '%' + (suffix || '') + '</span>'
   }
 
-  function alertCount() { if (!hasData()) return 0; return mainUnits().filter(u => unitStats(u, S.m).st !== 'good').length }
+  function alertCount() { if (!hasData()) return 0; return alerts(S.m).length }
 
   function ring(p, exp, st, size, opts) {
     opts = opts || {}
@@ -378,7 +412,7 @@
     const v = c.values[i]
     const mo = months()[i]
     const cv = c.cmp ? c.cmp[i] : null
-    const cmpTxt = c.cmp ? '<span class="chart__ro-cmp">' + esc(c.cmpLabel) + ': <strong class="num">' + (cv ? fmt(cv) : '—') + '</strong></span>' + (v && cv ? deltaTag(v, cv) : '') : ''
+    const cmpTxt = c.cmp ? '<span class="chart__ro-cmp">' + esc(c.cmpLabel) + ': <strong class="num">' + (cv ? full(cv) : '—') + '</strong></span>' + (v && cv ? yoy(v, cv) : '') : ''
     if (!v) return '<span>' + mo.label + '</span><span class="faint">Chưa có dữ liệu</span>' + cmpTxt
     const diff = c.kpiM ? v - c.kpiM : null
     return '<span>' + mo.label + '</span><strong class="num">' + full(v) + '</strong><span>' + c.unitLabel + '</span>' +
@@ -483,8 +517,8 @@
     const lm = months()[lastDataMonth()]
     const ro = role()
     const roUnit = S.ui.roleUnit ? unit(S.ui.roleUnit) : null
-    const cmBad = !live ? 0 : cms().filter(u => unitStats(u, S.m).st !== 'good').length
-    const vpBad = !live ? 0 : vps().filter(u => unitStats(u, S.m).st !== 'good').length
+    const cmBad = !live ? 0 : cms().filter(u => late(unitStats(u, S.m).st)).length
+    const vpBad = !live ? 0 : vps().filter(u => late(unitStats(u, S.m).st)).length
     $('#sidebar').innerHTML =
       '<div class="sidebar__brand"><a class="sidebar__logo" href="' + href('') + '" title="KPI Toà soạn">' + LOGO + '<span class="sidebar__mark">TN</span></a><span class="sidebar__brand-sub">KPI Toà soạn</span><button class="sidebar__close" data-act="drawer-close" aria-label="Đóng menu">' + icon('x') + '</button></div>' +
       '<button class="sidebar__edge" data-act="collapse" title="' + (S.ui.collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên') + '" aria-label="Thu gọn hoặc mở rộng thanh bên">' + icon('panel') + '</button>' +
@@ -556,42 +590,48 @@
 
   const MEDAL = ['🥇', '🥈', '🥉']
   function podium(items) {
-    return '<div class="top3">' + items.slice(0, 3).filter(Boolean).map((it, i) => {
+    const order = [1, 0, 2].filter(i => items[i])
+    return '<div class="podium">' + order.map(i => {
+      const it = items[i]
       const rk = i + 1
-      return '<a class="top3__card top3__card--' + rk + '" href="' + it.href + '" title="' + esc(it.name) + '">' +
-        '<span class="top3__medal">' + MEDAL[i] + '</span>' +
-        '<span class="top3__ava' + (it.st && it.st !== 'none' ? ' top3__ava--' + it.st : '') + '">' + it.ava + '</span>' +
-        '<div class="top3__info"><div class="top3__name">' + esc(it.name) + '</div>' +
-        (it.sub ? '<div class="top3__sub num">' + it.sub + '</div>' : '') + '</div>' +
-        '<div class="top3__right"><span class="top3__value num">' + it.value + '</span></div></a>'
+      const top = it.ava
+        ? '<span class="podium__ava">' + it.ava + '<span class="podium__medal">' + rk + '</span></span>'
+        : '<span class="podium__emoji">' + MEDAL[i] + '</span>'
+      return '<a class="podium__col podium__col--' + rk + '" href="' + it.href + '" title="' + esc(it.title || it.name) + '">' + top +
+        '<span class="podium__name">' + esc(it.name) + '</span>' +
+        '<span class="podium__value num">' + it.value + '</span>' +
+        '<span class="podium__sub num">' + (it.sub || '') + '</span>' +
+        '<span class="podium__delta">' + (it.delta || '') + '</span>' +
+        '<span class="podium__block"><span class="podium__rank">' + rk + '</span></span></a>'
     }).join('') + '</div>'
   }
 
   function unitPodium(list, m) {
     return podium(list.slice(0, 3).map(u => {
-      const s = unitStats(u, m)
-      return { name: uName(u), href: href('don-vi/' + u.id), ava: icon(u.type === 'vp' ? 'building' : u.type === 'media' ? 'play' : 'news'), value: pctTxt(s.p), sub: fmt(s.cum) + ' / ' + fmt(s.kpi), st: s.st }
+      const v = unitVal(u, m)
+      const title = uName(u) + (v.prev ? ' · cùng kỳ ' + S.cmpYear + ': ' + fmt(v.prev) : '')
+      if (!v.kpi) return { name: uName(u), title, href: href('don-vi/' + u.id), ava: '', value: fmt(v.cur), sub: v.prev ? S.cmpYear + ': ' + fmt(v.prev) : '', delta: yoy(v.cur, v.prev), st: 'none' }
+      return { name: uName(u), title, href: href('don-vi/' + u.id), ava: '', value: pctTxt(v.p), sub: fmt(v.cur) + ' / ' + fmt(v.kpi), delta: yoy(v.cur, v.prev), st: v.st }
     }))
   }
 
   function repPodium(list, m) {
     return podium(list.slice(0, 3).map(r => {
-      const c = repCum(r, m, true)
+      const c = repVal(r, m, true)
       const u = unit(r.unit)
-      return { name: r.name, href: href('pv/' + r.id), ava: esc(initials(r.name)), value: fmt(c.total), sub: esc(u ? uName(u) : ''), st: 'none' }
+      return { name: r.name, href: href('pv/' + r.id), ava: esc(initials(r.name)), value: fmt(c.total), sub: esc(u ? uName(u) : ''), delta: full(c.bai) + ' bài', st: 'none' }
     }))
   }
 
   function unitRow(u, m, opts) {
     opts = opts || {}
-    const s = unitStats(u, m)
-    const icn = u.type === 'vp' ? 'building' : u.type === 'media' ? 'play' : 'news'
-    return '<a class="row" href="' + href('don-vi/' + u.id) + '" title="' + esc(u.name) + '">' +
-      (opts.rank ? '<span class="row__rank row__rank--' + opts.rank + '">' + opts.rank + '</span>' : '<span class="row__icon row__icon--' + s.st + '">' + icon(icn) + '</span>') +
-      '<div class="row__main"><div class="row__title"><span class="t">' + esc(uName(u)) + '</span></div>' +
-      bar(s.p, s.exp, s.st) +
-      '<div class="row__sub"><span class="num">' + fmt(s.cum) + ' / ' + fmt(s.kpi) + '</span><span class="num ' + (s.gap >= 0 ? 'good' : 'bad') + '">' + signed(s.gap) + '</span>' + cmpBadge(u, m) + '</div></div>' +
-      icon('chevRight', 'row__chev') + '</a>'
+    const v = unitVal(u, m)
+    const head = '<a class="row" href="' + href('don-vi/' + u.id) + '" title="' + esc(u.name) + '">' +
+      (opts.rank ? '<span class="row__rank row__rank--' + opts.rank + '">' + opts.rank + '</span>' : '') +
+      '<div class="row__main"><div class="row__title"><span class="t">' + esc(uName(u)) + '</span></div>'
+    const end = '<div>' + prevTxt(v.prev) + yoy(v.cur, v.prev) + '</div></div>' + icon('chevRight', 'row__chev') + '</a>'
+    if (!v.kpi) return head + '</div><div class="row__end"><div class="row__value num">' + fmt(v.cur) + '</div>' + end
+    return head + '<div class="row__sub"><span class="num">' + fmt(v.cur) + ' / ' + fmt(v.kpi) + '</span></div></div><div class="row__end"><div class="row__value num">' + pctTxt(v.p) + '</div>' + end
   }
 
   function cmpBadge(u, m) {
@@ -621,40 +661,47 @@
     const all = groupStats(mainUnits(), m)
     const lm = months()[m]
     const growth = all.prev ? (all.cum / (all.prev * all.exp / 100) - 1) * 100 : null
-    const under = mainUnits().filter(u => unitStats(u, m).st !== 'good').length
-    const ranked = mainUnits().map(u => ({ u, s: unitStats(u, m) })).sort((x, y) => y.s.p - x.s.p)
-    const topPV = D().reporters.filter(r => r.type === 'pv' && active(r)).map(r => [r, repCum(r, m, true).total]).sort((a, b) => b[1] - a[1]).slice(0, 16).map(x => x[0])
+    const nk = noKpi()
+    const under = mainUnits().filter(u => late(unitStats(u, m).st)).length
+    const withData = mainUnits().filter(u => (u.monthly[m] || 0) > 0).length
+    const ranked = mainUnits().map(u => ({ u, v: unitVal(u, m) })).sort((x, y) => nk ? y.v.cur - x.v.cur : y.v.p - x.v.p)
+    const topPV = D().reporters.filter(r => r.type === 'pv' && active(r)).map(r => [r, repVal(r, m, true).total]).sort((a, b) => b[1] - a[1]).slice(0, 16).map(x => x[0])
 
     const cc = cmpAll(m)
     const cy = S.cmpYear
     const cmpSel = cmpYears().length ? '<label class="hero__sel"><span>So sánh với</span><select class="select select--glass" data-in="cmp"><option value="none">Không so sánh</option>' + cmpYears().map(y => '<option value="' + y + '"' + (y === cy ? ' selected' : '') + '>KPI ' + y + '</option>').join('') + '</select></label>' : ''
-    const vs = cc ? '<div class="hero__vs"><div class="hero__label">Cùng kỳ KPI ' + cy + '</div><div class="hero__vs-value num">' + fmt(cc.cum) + ' <small>/ ' + fmt(cc.kpi) + '</small></div><div class="hero__pills"><span class="hero__pill">Đạt ' + pctTxt(cc.p) + '</span><span class="hero__pill hero__pill--' + (all.cum >= cc.cum ? 'good' : 'bad') + '">' + icon(all.cum >= cc.cum ? 'up' : 'down', 'ic--sm') + (all.cum >= cc.cum ? '+' : '−') + nf1.format(Math.abs((all.cum / cc.cum - 1) * 100)) + '%</span></div></div>' : ''
+    const vs = !cc ? '' : nk
+      ? '<div class="hero__vs"><div class="hero__label">Cùng kỳ KPI ' + cy + '</div><div class="hero__vs-value num">' + fmt(cc.cum) + '</div></div>'
+      : '<div class="hero__vs"><div class="hero__label">Cùng kỳ KPI ' + cy + '</div><div class="hero__vs-value num">' + fmt(cc.cum) + ' <small>/ ' + fmt(cc.kpi) + '</small></div><div class="hero__pills"><span class="hero__pill">Đạt ' + pctTxt(cc.p) + '</span><span class="hero__pill hero__pill--' + (all.cum >= cc.cum ? 'good' : 'bad') + '">' + (all.cum >= cc.cum ? '▲ ' : '▼ ') + nf1.format(Math.abs((all.cum / cc.cum - 1) * 100)) + '%</span></div></div>'
+    const heroPills = nk
+      ? (cc && cc.cum ? '<span class="hero__pill hero__pill--' + (all.cum >= cc.cum ? 'good' : 'bad') + '">' + (all.cum >= cc.cum ? '▲ ' : '▼ ') + nf1.format(Math.abs((all.cum / cc.cum - 1) * 100)) + '% so với cùng kỳ</span>' : '') + '<span class="hero__pill">Chưa giao KPI năm</span>'
+      : '<span class="hero__pill hero__pill--' + all.st + '">' + (all.gap >= 0 ? '▲ ' : '▼ ') + fmt(Math.abs(all.gap)) + ' so với phải đạt</span><span class="hero__pill">Phải đạt ' + pctTxt(all.exp) + '</span>'
     const hero = '<section class="hero span-8">' +
-      '<div class="hero__top">' + icon('target', 'ic--sm') + '<span>Tiến độ KPI toàn báo · ' + esc(D().period.label) + '</span>' + cmpSel + '</div>' +
-      '<div class="hero__main"><div class="hero__ring">' + ring(all.p, all.exp, all.st, 116, { light: true, label: 'hoàn thành' }) + '</div>' +
+      '<div class="hero__top">' + icon('target', 'ic--sm') + '<span>' + (nk ? 'Lượt xem toàn báo' : 'Tiến độ KPI toàn báo') + ' · kỳ ' + esc(D().period.label) + ' (' + esc(months()[0].label) + ' – ' + esc(months()[11].label) + ')</span>' + cmpSel + '</div>' +
+      '<div class="hero__main">' + (nk ? '' : '<div class="hero__ring">' + ring(all.p, all.exp, all.st, 116, { light: true, label: 'hoàn thành' }) + '</div>') +
       '<div class="hero__info"><div class="hero__label">Lũy kế đến hết ' + esc(lm.label) + '</div>' +
-      '<div class="hero__value num">' + fmt(all.cum) + ' <small>/ ' + fmt(all.kpi) + '</small></div>' +
-      '<div class="hero__pills"><span class="hero__pill hero__pill--' + all.st + '">' + icon(all.gap >= 0 ? 'up' : 'down', 'ic--sm') + signed(all.gap) + '</span><span class="hero__pill">Phải đạt ' + pctTxt(all.exp) + '</span></div></div>' + vs + '</div>' +
-      '<div class="hero__foot"><span>' + esc(statusText[all.st]) + '</span><span>' + daysUpTo(m) + '/' + totalDays() + ' ngày</span></div></section>'
+      '<div class="hero__value num">' + fmt(all.cum) + (nk ? '' : ' <small>/ ' + fmt(all.kpi) + '</small>') + '</div>' +
+      '<div class="hero__pills">' + heroPills + '</div></div>' + vs + '</div>' +
+      '<div class="hero__foot"><span>' + esc(statusText[all.st]) + '</span><span>Ngày ' + daysUpTo(m) + '/' + totalDays() + ' của kỳ</span></div></section>'
 
     const stats = '<div class="stats stats--3 stats--side span-4">' +
-      '<div class="card stat"><div class="stat__label">' + icon('eye') + 'Lượt xem ' + esc(lm.label) + '</div><div class="stat__value num">' + fmt(all.month) + '</div>' + bar(pct(all.month, all.kpiM), null, all.month >= all.kpiM ? 'good' : all.month >= all.kpiM * .85 ? 'warn' : 'bad') + '<div class="stat__sub">KPI tháng ' + fmt(all.kpiM) + '</div></div>' +
-      (cc ? '<div class="card stat"><div class="stat__label">' + icon(all.cum >= cc.cum ? 'up' : 'down') + 'So với cùng kỳ ' + cy + '</div><div class="stat__value num ' + (all.cum >= cc.cum ? 'good' : 'bad') + '">' + (all.cum >= cc.cum ? '+' : '−') + nf1.format(Math.abs((all.cum / cc.cum - 1) * 100)) + '%</div><div class="stat__sub">' + fmt(all.cum) + ' so với ' + fmt(cc.cum) + '</div></div>' :
-      '<div class="card stat"><div class="stat__label">' + icon(growth >= 0 ? 'up' : 'down') + 'So với năm trước</div><div class="stat__value num ' + (growth >= 0 ? 'good' : 'bad') + '">' + (growth == null ? '—' : (growth >= 0 ? '+' : '') + nf1.format(growth) + '%') + '</div><div class="stat__sub">Quy đổi cùng tiến độ</div></div>') +
-      '<a class="card stat" href="' + href('canh-bao') + '" title="Xem cảnh báo"><div class="stat__label">' + icon('alert') + 'Dưới chuẩn</div><div class="stat__value num ' + (under ? 'bad' : 'good') + '">' + under + '<span class="faint" style="font-size:14px;font-weight:600"> / ' + mainUnits().length + '</span></div><div class="stat__sub">đơn vị chậm tiến độ</div></a>' +
+      '<div class="card stat"><div class="stat__label">' + icon('eye') + 'Lượt xem ' + esc(lm.label) + '</div><div class="stat__value num">' + fmt(all.month) + '</div>' + (nk ? '<div class="stat__sub">' + (cc ? 'Cùng tháng ' + cy + ': ' + fmt(cc.monthly[m]) + ' ' + yoy(all.month, cc.monthly[m]) : 'Chưa giao KPI tháng') + '</div></div>' : bar(pct(all.month, all.kpiM), null, all.month >= all.kpiM ? 'good' : all.month >= all.kpiM * .85 ? 'warn' : 'bad') + '<div class="stat__sub">KPI tháng ' + fmt(all.kpiM) + '</div></div>') +
+      (cc ? '<div class="card stat"><div class="stat__label">' + icon('calendar') + 'So với cùng kỳ ' + cy + '</div><div class="stat__value num ' + (all.cum >= cc.cum ? 'good' : 'bad') + '">' + (all.cum >= cc.cum ? '▲ ' : '▼ ') + nf1.format(Math.abs((all.cum / cc.cum - 1) * 100)) + '%</div><div class="stat__sub">' + fmt(all.cum) + ' so với ' + fmt(cc.cum) + '</div></div>' :
+      '<div class="card stat"><div class="stat__label">' + icon('calendar') + 'So với năm trước</div><div class="stat__value num ' + (growth >= 0 ? 'good' : 'bad') + '">' + (growth == null ? '—' : (growth >= 0 ? '▲ ' : '▼ ') + nf1.format(Math.abs(growth)) + '%') + '</div><div class="stat__sub">Quy đổi cùng tiến độ</div></div>') +
+      (nk ? '<div class="card stat"><div class="stat__label">' + icon('news') + 'Đơn vị có số liệu</div><div class="stat__value num">' + withData + '<span class="faint" style="font-size:14px;font-weight:600"> / ' + mainUnits().length + '</span></div><div class="stat__sub">chưa giao KPI năm</div></div>' : '<a class="card stat" href="' + href('canh-bao') + '" title="Xem cảnh báo"><div class="stat__label">' + icon('alert') + 'Dưới chuẩn</div><div class="stat__value num ' + (under ? 'bad' : 'good') + '">' + under + '<span class="faint" style="font-size:14px;font-weight:600"> / ' + mainUnits().length + '</span></div><div class="stat__sub">đơn vị chậm tiến độ</div></a>') +
       '</div>'
 
-    const rankCard = '<section class="card span-6"><div class="card__head"><div class="card__title">' + icon('trophy') + 'Xếp hạng chuyên mục & văn phòng</div><div class="card__meta">% so với KPI năm</div></div>' +
+    const rankCard = '<section class="card span-6">' + rankHead('trophy', 'Xếp hạng chuyên mục & văn phòng', m) +
       unitPodium(ranked.map(x => x.u), m) +
       '<div class="list list--top list--compact">' + ranked.slice(3).map((x, i) => unitRow(x.u, m, { rank: i + 4 })).join('') + '</div></section>'
 
-    const pvCard = '<section class="card span-6"><div class="card__head"><div class="card__title">' + icon('users') + 'Top phóng viên</div><div class="card__meta">lũy kế pageview</div></div>' + repPodium(topPV, m) + '<div class="list list--top list--compact">' +
-      topPV.slice(3).map((r, i) => repRow(r, m, i + 4, { showUnit: true })).join('') + '</div><a class="card__more" href="' + href('tong-quan-pv') + '" title="Tất cả phóng viên">Tất cả phóng viên ' + icon('chevRight', 'ic--sm') + '</a></section>'
+    const pvCard = '<section class="card span-6">' + rankHead('users', 'Top phóng viên', m) + '' + repPodium(topPV, m) + '<div class="list list--top list--compact">' +
+      topPV.slice(3).map((r, i) => repRow(r, m, i + 4, { showUnit: true, noBar: true, ranked: true })).join('') + '</div><a class="card__more" href="' + href('tong-quan-pv') + '" title="Tất cả phóng viên">Tất cả phóng viên ' + icon('chevRight', 'ic--sm') + '</a></section>'
 
     const trend = '<section class="card span-12"><div class="card__head"><div class="card__title">' + icon('up') + 'Diễn biến 12 tháng</div><div class="card__meta">Toàn báo</div></div><div class="card__body">' + areaChart(all.monthly, all.kpiM, m, { wide: true, cmp: cc ? cc.monthly : null, cmpLabel: 'KPI ' + cy }) + '</div></section>'
 
     const alertList = alerts(m)
-    const alertSec = '<section class="span-12"><div class="alert-summary card">' +
+    const alertSec = !alertList.length ? '' : '<section class="span-12"><div class="alert-summary card">' +
       (alertList.length
         ? icon('alert', 'ic--sm') + '<span>' + alertList.length + ' đơn vị chậm tiến độ: ' +
           alertList.slice(0, 5).map(a => '<a class="alert-summary__link" href="' + href('don-vi/' + a.u.id) + '" title="' + esc(uName(a.u)) + '">' + esc(uName(a.u)) + '</a>').join(', ') +
@@ -676,8 +723,9 @@
     const tot = { bai: 0, pvb: 0, video: 0, total: 0 }
     D().reporters.forEach(r => { const c = repCum(r, m, false); tot.bai += c.bai; tot.pvb += c.pvb; tot.video += c.video; tot.total += c.total })
     const rows = pvs.map(r => ({ r, c: repCum(r, m, true), own: repCum(r, m, false) }))
-    const byTotal = rows.slice().sort((a, b) => b.c.total - a.c.total).slice(0, 10)
-    const byRate = rows.slice().sort((a, b) => b.own.bai - a.own.bai).slice(0, 10)
+    const rk = pvs.map(r => ({ r, c: repVal(r, m, true), own: repVal(r, m, false) }))
+    const byTotal = rk.slice().sort((a, b) => b.c.total - a.c.total).slice(0, 10)
+    const byRate = rk.slice().sort((a, b) => b.own.bai - a.own.bai).slice(0, 10)
     const withKpi = rows.filter(x => x.r.kpi)
     const exp = expected(m)
     const kc = { good: 0, warn: 0, bad: 0 }
@@ -695,8 +743,8 @@
       '<div class="card stat"><div class="stat__label">' + icon('file') + 'Số bài</div><div class="stat__value num">' + full(tot.bai) + '</div><div class="stat__sub">' + nf1.format(tot.bai / days) + ' bài/ngày toàn báo</div></div>' +
       '<div class="card stat"><div class="stat__label">' + icon('pen') + 'Bài TB/ngày/PV</div><div class="stat__value num">' + nf2.format(pvs.length ? rows.reduce((s, x) => s + x.own.bai, 0) / pvs.length / days : 0) + '</div><div class="stat__sub">' + days + ' ngày đã qua</div></div>' +
       '</div>' +
-      '<section class="card span-6"><div class="card__head"><div class="card__title">' + icon('trophy') + 'Top pageview</div><div class="card__meta">gồm nhóm CTV</div></div>' + repPodium(byTotal.map(x => x.r), m) + '<div class="list list--top">' + byTotal.slice(3).map((x, i) => repRow(x.r, m, i + 4, { showUnit: true })).join('') + '</div><a class="card__more" href="' + href('pv') + '" title="Xếp hạng đầy đủ">Xếp hạng đầy đủ ' + icon('chevRight', 'ic--sm') + '</a></section>' +
-      '<section class="card span-6"><div class="card__head"><div class="card__title">' + icon('pen') + 'Viết nhiều nhất</div><div class="card__meta">số bài cá nhân</div></div><div class="list" style="margin-top:6px">' + byRate.map((x, i) => repRow(x.r, m, i + 1, { showUnit: true, byBai: true })).join('') + '</div></section>' +
+      '<section class="card span-6">' + rankHead('trophy', 'Top pageview', m) + repPodium(byTotal.map(x => x.r), m) + '<div class="list list--top">' + byTotal.slice(3).map((x, i) => repRow(x.r, m, i + 4, { showUnit: true, noBar: true, ranked: true })).join('') + '</div><a class="card__more" href="' + href('pv') + '" title="Xếp hạng đầy đủ">Xếp hạng đầy đủ ' + icon('chevRight', 'ic--sm') + '</a></section>' +
+      '<section class="card span-6">' + rankHead('pen', 'Viết nhiều nhất', m) + '<div class="list" style="margin-top:6px">' + byRate.map((x, i) => repRow(x.r, m, i + 1, { showUnit: true, byBai: true, noBar: true, ranked: true })).join('') + '</div></section>' +
       kpiCard +
       '<section class="card ' + (withKpi.length ? 'span-8' : 'span-12') + '"><div class="card__head"><div class="card__title">' + icon('users') + 'Đóng góp của PV vào lượt xem đơn vị</div></div><div class="list list--2" style="margin-top:6px">' +
       contrib.map(x => '<a class="row" href="' + href('don-vi/' + x.u.id) + '" title="' + esc(uName(x.u)) + '"><div class="row__main"><div class="row__title"><span class="t">' + esc(uName(x.u)) + '</span></div>' + bar(x.share, null, 'primary') + '<div class="row__sub num"><span>' + fmt(x.p) + ' / ' + fmt(x.c) + '</span></div></div></a>').join('') +
@@ -731,7 +779,8 @@
   function repRow(r, m, rank, opts) {
     opts = opts || {}
     const g = members(r).length
-    const c = repCum(r, m, true)
+    const val = opts.ranked ? repVal : repCum
+    const c = val(r, m, true)
     const days = daysUpTo(m)
     const k = r.kpi ? pct(c.total, r.kpi) : null
     const exp = expected(m)
@@ -740,9 +789,9 @@
       (rank ? '<span class="row__rank row__rank--' + rank + '">' + rank + '</span>' : '') +
       '<div class="sidebar__avatar">' + esc(initials(r.name)) + '</div>' +
       '<div class="row__main"><div class="row__title"><span class="t">' + esc(r.name) + '</span>' + (r.type === 'ctv' ? '<span class="tag">CTV</span>' : '') + (g ? '<span class="tag tag--primary">Nhóm · ' + g + '</span>' : '') + '</div>' + (r.movedTo || r.movedFrom ? '<div class="row__sub">' + moveTags(r) + '</div>' : '') +
-      '<div class="row__sub">' + (opts.showUnit ? '<span>' + esc(u ? uName(u) : '') + '</span>' : '') + '<span class="num">' + full(c.bai) + ' bài</span><span class="num">' + nf1.format(c.bai / days) + ' bài/ngày</span></div>' +
-      (k != null ? bar(k, exp, status(k, exp)) : '') + '</div>' +
-      (opts.byBai ? '<div class="row__end"><div class="row__value num">' + full(repCum(r, m, false).bai) + '</div><div class="faint" style="font-size:11.5px">bài</div></div></a>' : '<div class="row__end"><div class="row__value num">' + fmt(c.total) + '</div></div></a>')
+      '<div class="row__sub">' + (opts.showUnit ? '<span>' + esc(u ? uName(u) : '') + '</span>' : '') + '<span class="num">' + full(c.bai) + ' bài</span></div>' +
+      (k != null && !opts.noBar ? bar(k, exp, status(k, exp)) : '') + '</div>' +
+      (opts.byBai ? '<div class="row__end"><div class="row__value num">' +  full(val(r, m, false).bai) + '</div><div class="faint" style="font-size:11.5px">bài</div></div></a>' : '<div class="row__end"><div class="row__value num">' + fmt(c.total) + '</div></div></a>')
   }
 
   function viewUnit(id) {
@@ -836,16 +885,16 @@
       return '<tr><td>' + mo.label + '</td><td class="r num">' + full(v.bai) + '</td><td class="r num">' + full(v.pvb) + '</td><td class="r num">' + full(v.video) + '</td><td class="r num"><strong>' + full(v.total) + '</strong></td>' + (r.kpi ? '<td class="r num"><span class="tag tag--' + (v.total - r.kpi / 12 >= 0 ? 'good' : 'bad') + '">' + signed(repMonthTotal(r, i, true) - r.kpi / 12) + '</span></td>' : '') + '</tr>'
     }).join('')
     return monthChips() +
-      '<div class="head head__row"><div class="head__avatar">' + esc(initials(r.name)) + '</div><div style="min-width:0"><h1 class="head__title">' + esc(r.name) + '</h1><div class="head__sub">' + link('don-vi/' + u.id, u.name, esc(u.type === 'vp' ? 'VP ' + u.name : u.name)) +
-      '<span class="tag ' + (r.type === 'pv' ? 'tag--primary' : '') + '">' + (r.type === 'pv' ? 'Phóng viên' : 'CTV') + '</span>' +
+      '<div class="head head__row"><div class="head__avatar">' + esc(initials(r.name)) + '</div><div style="min-width:0"><div class="head__name"><h1 class="head__title">' + esc(r.name) + '</h1><span class="tag ' + (r.type === 'pv' ? 'tag--primary' : '') + '">' + (r.type === 'pv' ? 'Phóng viên' : 'CTV') + '</span></div><div class="head__sub head__sub--dots">' + link('don-vi/' + u.id, u.name, esc(u.type === 'vp' ? 'VP ' + u.name : u.name)) +
+      ((r.aliases || []).length ? '<span>Bút danh: ' + esc(r.aliases.join(', ')) + '</span>' : '') +
       (leader ? '<span>Nhóm của ' + link('pv/' + leader.id, leader.name, esc(leader.name)) + '</span>' : '') +
-      ((r.codes || []).length ? '<span class="faint">' + esc(r.codes.join(', ')) + '</span>' : '') + moveTags(r, true) + '</div></div></div>' +
+      ((r.codes || []).length ? '<span class="faint">' + esc(r.codes.join(', ')) + '</span>' : '') + '</div>' + (r.movedTo || r.movedFrom ? '<div class="head__sub">' + moveTags(r, true) + '</div>' : '') + '</div></div>' +
       '<div class="grid grid--dash">' +
       '<div class="stats stats--4 span-12">' +
-      '<div class="card stat"><div class="stat__label">' + icon('eye') + (mem.length ? 'Tổng PV nhóm' : 'Tổng pageview') + '</div><div class="stat__value num">' + fmt(grp.total) + '</div><div class="stat__sub">' + (rc ? 'Cùng kỳ ' + S.cmpYear + ': ' + fmt(rcCum) + ' ' + deltaTag(grp.total, rcCum) : 'lũy kế ' + (m + 1) + ' tháng') + '</div></div>' +
+      '<div class="card stat"><div class="stat__label">' + icon('eye') + (mem.length ? 'Tổng PV nhóm' : 'Tổng pageview') + '</div><div class="stat__value num">' + full(grp.total) + '</div><div class="stat__sub">' + (rc ? 'Cùng kỳ ' + S.cmpYear + ': ' + full(rcCum) + ' ' + yoy(grp.total, rcCum) : 'lũy kế ' + (m + 1) + ' tháng') + '</div></div>' +
       '<div class="card stat"><div class="stat__label">' + icon('file') + 'Số bài</div><div class="stat__value num">' + full(own.bai) + '</div><div class="stat__sub">' + (mem.length ? 'cả nhóm ' + full(grp.bai) : 'bài đã xuất bản') + '</div></div>' +
       '<div class="card stat"><div class="stat__label">' + icon('pen') + 'Bài TB/ngày</div><div class="stat__value num">' + nf2.format(rate) + '</div><div class="stat__sub">TB đơn vị ' + nf2.format(avgRate) + ' · ' + days + ' ngày</div></div>' +
-      '<div class="card stat"><div class="stat__label">' + icon('video') + 'Video plays</div><div class="stat__value num">' + fmt(own.video) + '</div><div class="stat__sub">PV bài viết ' + fmt(own.pvb) + '</div></div>' +
+      '<div class="card stat"><div class="stat__label">' + icon('video') + 'Video plays</div><div class="stat__value num">' + full(own.video) + '</div><div class="stat__sub">PV bài viết ' + full(own.pvb) + '</div></div>' +
       '</div>' +
       (r.kpi ? '<section class="card span-12"><div class="card__body" style="display:flex;gap:16px;align-items:center">' + ring(kp, exp, kst, 96, { label: 'KPI' }) + '<div style="flex:1;min-width:0"><div class="stat__label">' + icon('target') + 'KPI năm ' + fmt(r.kpi) + '</div>' + bar(kp, exp, kst, { lg: true }) + '<div class="row__sub num"><span>Phải đạt ' + fmt(r.kpi * exp / 100) + '</span><span class="' + (grp.total - r.kpi * exp / 100 >= 0 ? 'good' : 'bad') + '">' + signed(grp.total - r.kpi * exp / 100) + '</span></div></div></div></section>' : '') +
       '<section class="card span-7"><div class="card__head"><div class="card__title">' + icon('up') + 'Pageview theo tháng</div></div><div class="card__body">' + columnChart(totals, r.kpi ? r.kpi / 12 : 0, m, { mono: !r.kpi, unitLabel: 'pageview', cmp: rcTotals, cmpLabel: 'KPI ' + S.cmpYear }) + '</div></section>' +
@@ -1393,6 +1442,7 @@
     else if (act === 'open') { e.preventDefault(); S.ui.open[t.dataset.key] = !S.ui.open[t.dataset.key]; saveUI(); renderSidebar() }
     else if (act === 'group') { S.ui.groups[t.dataset.key] = !S.ui.groups[t.dataset.key]; saveUI(); renderSidebar() }
     else if (act === 'month') { S.m = Number(t.dataset.i); render() }
+    else if (act === 'rank-mode') { S.ui.rankMode = t.dataset.v; saveUI(); render() }
     else if (act === 'rep-add') openModal('add')
     else if (act === 'rep-edit') openModal('edit', t.dataset.id)
     else if (act === 'rep-move') openModal('move', t.dataset.id)
