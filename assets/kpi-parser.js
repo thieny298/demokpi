@@ -22,6 +22,7 @@
     { id: 'giao-duc', name: 'Giáo dục', type: 'cm', ban: 'giao-duc', sheet: 'Giáo Dục', kpiName: 'Giáo dục' },
     { id: 'gioi-tre', name: 'Giới trẻ', type: 'cm', ban: 'tncs', sheet: 'Giới Trẻ', kpiName: 'Giới trẻ' },
     { id: 'cong-nghe', name: 'Công nghệ - Game', type: 'cm', ban: 'ptnds', sheet: 'Công Nghệ - Game', kpiName: 'Công nghệ - Game', catName: ['Công nghệ', 'Game'] },
+    { id: 'xe', name: 'Xe', type: 'cm', ban: null, sheet: 'Xe', kpiName: 'Xe', noSheet: true },
     { id: 'ha-noi', name: 'Hà Nội', type: 'vp', ban: null, sheet: 'VP Hà Nội', kpiName: 'Hà Nội' },
     { id: 'da-nang', name: 'Đà Nẵng', type: 'vp', ban: null, sheet: 'VP Đà Nẵng', kpiName: 'Đà Nẵng' },
     { id: 'can-tho', name: 'Cần Thơ', type: 'vp', ban: null, sheet: 'VP Cần Thơ', kpiName: 'Cần Thơ' },
@@ -131,6 +132,11 @@
         metric: cfg.type === 'media' ? 'playtime' : 'pageview',
         prev: top.prev ?? null, kpi: top.kpi ?? null,
         monthly: Array(12).fill(null)
+      }
+      if (cfg.noSheet) {
+        const old = prev && prev.period && prev.period.id === period.id && (prev.units || []).find(x => x.id === cfg.id)
+        if (old) unit.monthly = old.monthly.slice()
+        units.push(unit); continue
       }
       if (unit.kpi == null) warnings.push('Thiếu KPI năm của ' + cfg.name)
       if (cfg.type === 'media') { unit.monthly = mediaMonthly; units.push(unit); continue }
@@ -364,11 +370,13 @@
     const cName = h.findIndex(c => normName(c) === 'author')
     const cPV = h.findIndex(c => /pageviews/i.test(String(c || '')))
     if (cPV < 0) throw new Error('File authors thiếu cột "Pageviews"')
+    const cTime = h.findIndex(c => /avg\s*time/i.test(String(c || '')))
+    const cRead = h.findIndex(c => /readability/i.test(String(c || '')))
     const out = []
     for (let r = head + 1; r < rows.length; r++) {
       const row = rows[r]
       if (!row || row[cName] == null) continue
-      out.push({ name: cleanName(row[cName]), value: num(row[cPV]) || 0 })
+      out.push({ name: cleanName(row[cName]), value: num(row[cPV]) || 0, time: cTime >= 0 ? num(row[cTime]) : null, read: cRead >= 0 ? num(row[cRead]) : null })
     }
     return out
   }
@@ -437,9 +445,12 @@
     if (pv) {
       data.reporters.forEach(rep => {
         const names = new Set([normName(rep.name)].concat((rep.aliases || []).map(normName)))
-        let sum = 0, hit = 0
+        let sum = 0, hit = 0, tw = 0, rw = 0, tv = 0, rv = 0
         pv.forEach((v, i) => {
-          if (names.has(normName(v.name))) { sum += v.value; hit++; usedPV.add(i) }
+          if (!names.has(normName(v.name))) return
+          sum += v.value; hit++; usedPV.add(i)
+          if (v.time != null && !isNaN(v.time)) { tw += v.time * v.value; tv += v.value }
+          if (v.read != null && !isNaN(v.read)) { rw += v.read * v.value; rv += v.value }
         })
         // Apply deduction: match reporter names/aliases against deduct keys
         let adj = 0
@@ -447,7 +458,7 @@
           names.forEach(n => { if (deductNorm[n]) adj += deductNorm[n] })
         }
         const cur = rep.monthly[monthIdx] ? rep.monthly[monthIdx].slice() : [0, 0, 0]
-        report.pvRows.push({ id: rep.id, name: rep.name, unit: rep.unit, type: rep.type, oldPV: cur[1] || 0, newPV: hit ? Math.max(0, Math.round(sum - adj)) : null })
+        report.pvRows.push({ id: rep.id, name: rep.name, unit: rep.unit, type: rep.type, oldPV: cur[1] || 0, newPV: hit ? Math.max(0, Math.round(sum - adj)) : null, time: tv ? Math.round(tw / tv * 100) / 100 : null, read: rv ? Math.round(rw / rv * 100) / 100 : null })
         if (hit) report.counts.pv++
       })
       report.unmatchedPV = pv.filter((_, i) => !usedPV.has(i)).sort((x, y) => y.value - x.value).slice(0, 40)
@@ -480,6 +491,7 @@
         if (!row || row.newPV == null) return
         const cur = rep.monthly[m] ? rep.monthly[m].slice() : [0, 0, 0]
         cur[1] = row.newPV
+        if (row.time != null || row.read != null) { while (cur.length < 3) cur.push(0); cur[3] = row.time; cur[4] = row.read }
         rep.monthly[m] = cur
       })
     }

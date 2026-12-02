@@ -950,3 +950,16 @@ body.has-modal { overflow: hidden; }
   .row__sub--dots { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
 }
 .card__head--rank .card__title { flex-wrap: nowrap; }
+.stats--6 { grid-template-columns: repeat(2, 1fr); }
+.stat__unit { font-size: 13px; font-weight: 600; color: var(--text-3); }
+@media (min-width: 640px) { .stats--6 { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1280px) { .stats--6 { grid-template-columns: repeat(6, 1fr); } }
+.site { display: grid; gap: 12px; padding: 4px 16px 16px; }
+.site__cells { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.site__cell { background: var(--bg); border-radius: 12px; padding: 12px; min-width: 0; }
+.site__cell:first-child { grid-column: span 2; }
+@media (min-width: 1024px) {
+  .site { grid-template-columns: 340px 1fr; align-items: start; }
+  .site__cells { grid-template-columns: 1fr; }
+  .site__cell:first-child { grid-column: auto; }
+}
