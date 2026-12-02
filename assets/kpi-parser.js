@@ -348,7 +348,7 @@
 
   async function parseAuthors(wb) {
     const rows = await wb.first()
-    const head = findRow(rows, row => row.some(c => normName(c) === 'author'))
+    const head = findRow(rows, row => row.some(c => normName(c) === 'author'), 0)
     if (head < 0) throw new Error('File authors thiếu cột "Author"')
     const h = rows[head]
     const cName = h.findIndex(c => normName(c) === 'author')
@@ -365,7 +365,7 @@
 
   async function parseArticles(wb) {
     const rows = await wb.first()
-    const head = findRow(rows, row => row.some(c => /số lượng tác giả/i.test(String(c || '').trim())))
+    const head = findRow(rows, row => row.some(c => /số lượng tác giả/i.test(String(c || '').trim())), 0)
     if (head < 0) throw new Error('File danh sách tin bài thiếu cột "Số lượng tác giả"')
     const h = rows[head]
     const idx = name => h.findIndex(c => c != null && normName(c) === normName(name))
@@ -396,7 +396,7 @@
 
   async function parseCategories(wb) {
     const rows = await wb.first()
-    const head = findRow(rows, row => row.some(c => /pageviews/i.test(String(c || ''))) && row.some(c => /category/i.test(String(c || ''))))
+    const head = findRow(rows, row => row.some(c => /pageviews/i.test(String(c || ''))) && row.some(c => /category/i.test(String(c || ''))), 0)
     if (head < 0) throw new Error('File categories thiếu cột "Category" và "Pageviews"')
     const h = rows[head]
     const cCat = h.findIndex(c => /category/i.test(String(c || '')))
