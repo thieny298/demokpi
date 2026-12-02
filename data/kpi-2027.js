@@ -123,7 +123,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        9642509,
+        10153926,
         null,
         null,
         null,
@@ -192,7 +192,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        3396812,
         null,
         null,
         null,
@@ -376,7 +376,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        1425286,
         null,
         null,
         null,
@@ -6113,7 +6113,7 @@ window.KPI_DATA = {
       ]
     }
   ],
-  "updatedAt": "2026-12-02T05:34:10.782670+00:00",
+  "updatedAt": "2026-12-02T09:19:44.731Z",
   "log": [
     {
       "at": "2026-12-02T05:32:25.558227+00:00",
@@ -6122,6 +6122,10 @@ window.KPI_DATA = {
     {
       "at": "2026-12-02T05:34:10.782670+00:00",
       "action": "Cập nhật T11/2026 · số bài, video, pageview PV & chuyên mục"
+    },
+    {
+      "at": "2026-12-02T09:19:44.731Z",
+      "action": "Cập nhật T11/2026 · pageview PV & chuyên mục"
     }
   ]
 };

@@ -10,10 +10,10 @@
   ]
 
   const UNITS = [
-    { id: 'thoi-su', name: 'Thời sự - Chính trị', type: 'cm', ban: 'ctxh', sheet: 'Thời sự - CTXH', kpiName: ['Thời sự - Chính Trị', 'Thời sự'] },
+    { id: 'thoi-su', name: 'Thời sự - Chính trị', type: 'cm', ban: 'ctxh', sheet: 'Thời sự - CTXH', kpiName: ['Thời sự - Chính Trị', 'Thời sự'], catName: ['Thời sự', 'Chính trị'] },
     { id: 'doi-song', name: 'Đời sống', type: 'cm', ban: 'ctxh', sheet: 'Đời Sống', kpiName: 'Đời sống' },
     { id: 'suc-khoe', name: 'Sức khoẻ', type: 'cm', ban: 'ctxh', sheet: 'Sức Khoẻ', kpiName: 'Sức khỏe' },
-    { id: 'kinh-te', name: 'Kinh tế - Du lịch - Tiêu dùng', type: 'cm', ban: 'kinh-te', sheet: 'Kinh Tế - Du Lịch - Tiêu Dùng', kpiName: 'Kinh Tế - Du Lịch - Tiêu Dùng' },
+    { id: 'kinh-te', name: 'Kinh tế - Du lịch - Tiêu dùng', type: 'cm', ban: 'kinh-te', sheet: 'Kinh Tế - Du Lịch - Tiêu Dùng', kpiName: 'Kinh Tế - Du Lịch - Tiêu Dùng', catName: ['Kinh tế', 'Du lịch', 'Tiêu dùng thông minh', 'Tiêu dùng'] },
     { id: 'the-thao', name: 'Thể thao', type: 'cm', ban: 'vh-tt', sheet: 'Thể Thao', kpiName: 'Thể Thao' },
     { id: 'giai-tri', name: 'Giải trí', type: 'cm', ban: 'vh-tt', sheet: 'Giải Trí', kpiName: 'Giải trí' },
     { id: 'van-hoa', name: 'Văn hoá', type: 'cm', ban: 'vh-tt', sheet: 'Văn Hoá', kpiName: 'Văn hóa' },
@@ -21,7 +21,7 @@
     { id: 'the-gioi', name: 'Thế giới', type: 'cm', ban: 'quoc-te', sheet: 'Thế Giới', kpiName: 'Thế giới' },
     { id: 'giao-duc', name: 'Giáo dục', type: 'cm', ban: 'giao-duc', sheet: 'Giáo Dục', kpiName: 'Giáo dục' },
     { id: 'gioi-tre', name: 'Giới trẻ', type: 'cm', ban: 'tncs', sheet: 'Giới Trẻ', kpiName: 'Giới trẻ' },
-    { id: 'cong-nghe', name: 'Công nghệ - Game', type: 'cm', ban: 'ptnds', sheet: 'Công Nghệ - Game', kpiName: 'Công nghệ - Game' },
+    { id: 'cong-nghe', name: 'Công nghệ - Game', type: 'cm', ban: 'ptnds', sheet: 'Công Nghệ - Game', kpiName: 'Công nghệ - Game', catName: ['Công nghệ', 'Game'] },
     { id: 'ha-noi', name: 'Hà Nội', type: 'vp', ban: null, sheet: 'VP Hà Nội', kpiName: 'Hà Nội' },
     { id: 'da-nang', name: 'Đà Nẵng', type: 'vp', ban: null, sheet: 'VP Đà Nẵng', kpiName: 'Đà Nẵng' },
     { id: 'can-tho', name: 'Cần Thơ', type: 'vp', ban: null, sheet: 'VP Cần Thơ', kpiName: 'Cần Thơ' },
@@ -455,7 +455,8 @@
     if (cats) {
       const usedCat = new Set()
       UNITS.forEach(u => {
-        const names = Array.isArray(u.kpiName) ? u.kpiName : [u.kpiName]
+        const src = u.catName || u.kpiName
+        const names = Array.isArray(src) ? src : [src]
         let sum = 0, hit = 0
         cats.forEach((c, i) => {
           if (names.some(n => normName(n) === normName(c.name))) { sum += c.value; hit++; usedCat.add(i) }
