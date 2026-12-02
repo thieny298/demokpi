@@ -873,7 +873,8 @@
   function dropZone(key, title, sub, ic, optional) {
     const f = S.adm.files[key]
     const p = S.adm.parsed[key]
-    return '<label class="drop' + (f ? ' is-done' : '') + '" data-drop="' + key + '"><input type="file" accept=".xlsx" data-file="' + key + '"><span class="drop__icon">' + icon(f ? 'check' : ic) + '</span><span style="min-width:0"><span class="drop__title" style="display:block">' + esc(title) + '</span><span class="drop__sub" style="display:block">' + (f ? esc(f.name) + (p ? ' · ' + full(p.length) + ' dòng' : '') : esc(sub)) + '</span></span>' + (optional ? '<span class="drop__opt">Tuỳ chọn</span>' : '') + '</label>'
+    const pLen = p ? (Array.isArray(p) ? p.length : Object.keys(p).length) : 0
+    return '<label class="drop' + (f ? ' is-done' : '') + '" data-drop="' + key + '"><input type="file" accept=".xlsx" data-file="' + key + '"><span class="drop__icon">' + icon(f ? 'check' : ic) + '</span><span style="min-width:0"><span class="drop__title" style="display:block">' + esc(title) + '</span><span class="drop__sub" style="display:block">' + (f ? esc(f.name) + (p ? ' · ' + full(pLen) + ' dòng' : '') : esc(sub)) + '</span></span>' + (optional ? '<span class="drop__opt">Tuỳ chọn</span>' : '') + '</label>'
   }
 
   function viewAdmin() {
@@ -927,17 +928,50 @@
       '<div class="note faint">Lịch sử: ' + (D().log || []).slice(-4).reverse().map(l => esc(dateTxt(l.at) + ' · ' + l.action)).join(' — ') + '</div>' +
       '</div></div></section>'
 
-    return '<div class="head"><h1 class="head__title">Nhập liệu</h1><div class="head__sub">Bỏ file xuất từ IMS để cập nhật số bài và video của tháng</div></div>' +
+    let pvPreview = ''
+    if (a.pvReport) {
+      const pr = a.pvReport
+      const pvChanged = (pr.pvRows || []).filter(r => r.newPV != null && r.newPV !== r.oldPV)
+      const catChanged = (pr.catRows || []).filter(r => r.newPV != null && r.newPV !== r.oldPV)
+      pvPreview = '<section class="card"><div class="card__head"><span class="step__num">3b</span><div class="card__title">Xem trước · Pageview · ' + esc(months()[pr.month].label) + '</div></div><div class="card__body">' +
+        '<div class="pills" style="margin-bottom:12px">' +
+        (pr.pvRows && pr.pvRows.length ? '<span class="tag tag--good">' + icon('check', 'ic--sm') + 'Khớp PV ' + pr.counts.pv + '/' + D().reporters.length + '</span>' : '') +
+        (pr.catRows && pr.catRows.length ? '<span class="tag tag--good">' + icon('check', 'ic--sm') + 'Khớp chuyên mục ' + pr.counts.cat + '</span>' : '') +
+        '</div>' +
+        (pvChanged.length ? '<div class="table-wrap" style="max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:10px"><table class="table"><thead><tr><th>Phóng viên</th><th class="r">PV cũ</th><th class="r">PV mới</th></tr></thead><tbody>' +
+        pvChanged.slice(0, 50).map(r => '<tr><td>' + esc(r.name) + '</td><td class="r num faint">' + full(r.oldPV) + '</td><td class="r num"><strong>' + full(r.newPV) + '</strong></td></tr>').join('') +
+        (pvChanged.length > 50 ? '<tr><td colspan="3" class="note">…và ' + (pvChanged.length - 50) + ' PV khác</td></tr>' : '') +
+        '</tbody></table></div>' : '') +
+        (catChanged.length ? '<div class="table-wrap" style="max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:10px"><table class="table"><thead><tr><th>Chuyên mục</th><th class="r">PV cũ</th><th class="r">PV mới</th></tr></thead><tbody>' +
+        catChanged.map(r => '<tr><td>' + esc(r.name) + '</td><td class="r num faint">' + full(r.oldPV) + '</td><td class="r num"><strong>' + full(r.newPV) + '</strong></td></tr>').join('') +
+        '</tbody></table></div>' : '') +
+        ((pr.unmatchedPV && pr.unmatchedPV.length) || (pr.unmatchedCat && pr.unmatchedCat.length) ? '<details style="margin-bottom:10px"><summary class="note" style="cursor:pointer">Tên chưa khớp</summary><div class="fields fields--2" style="margin-top:8px">' +
+        (pr.unmatchedPV && pr.unmatchedPV.length ? '<div class="note note--box"><strong>Authors chưa khớp</strong><br>' + pr.unmatchedPV.slice(0, 15).map(x => esc(x.name) + ' · ' + full(x.value)).join('<br>') + '</div>' : '') +
+        (pr.unmatchedCat && pr.unmatchedCat.length ? '<div class="note note--box"><strong>Category chưa khớp</strong><br>' + pr.unmatchedCat.map(x => esc(x.name) + ' · ' + full(x.value)).join('<br>') + '</div>' : '') +
+        '</div></details>' : '') +
+        '<div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap"><button class="btn btn--primary" data-act="adm-pv-apply">' + icon('check', 'ic--sm') + 'Áp dụng Pageview</button><button class="btn" data-act="adm-pv-reset">Chọn lại</button></div>' +
+        '</div></section>'
+    }
+
+    return '<div class="head"><h1 class="head__title">Nhập liệu</h1><div class="head__sub">Bỏ file xuất từ IMS để cập nhật số bài, video và pageview của tháng</div></div>' +
       '<div class="grid grid--dash">' +
       '<div class="grid span-7" style="align-content:start">' +
       '<section class="card"><div class="card__head"><span class="step__num">1</span><div class="card__title">Chọn tháng</div></div><div class="card__body"><select class="select" style="width:100%" data-in="adm-month">' + months().map((mo, i) => '<option value="' + i + '"' + (i === a.month ? ' selected' : '') + '>' + mo.label + (dataMonths().includes(i) ? '' : ' · chưa có số') + '</option>').join('') + '</select></div></section>' +
-      '<section class="card"><div class="card__head"><span class="step__num">2</span><div class="card__title">Chọn file</div></div><div class="card__body"><div class="fields">' +
+      '<section class="card"><div class="card__head"><span class="step__num">2a</span><div class="card__title">Số bài &amp; Video</div></div><div class="card__body"><div class="fields">' +
       dropZone('sl', 'Sản lượng theo tài khoản', 'SanLuongTheoTaiKhoan…xlsx · lấy cột "Số bài"', 'file') +
       dropZone('vid', 'Video theo tác giả', 'author_video_T…xlsx · lấy cột "' + vf + '"', 'video') +
       '<div class="note note--box">Khớp theo <strong>Mã nhân sự</strong> trước (cộng mọi tài khoản cùng mã), không có mã thì khớp theo <strong>tên đầy đủ</strong>. Mã dùng chung như PV1000 được bỏ qua. ' + esc(D().period.label) + ' lấy cột <strong>' + vf + '</strong>.</div>' +
       '<div style="display:flex;gap:16px;flex-wrap:wrap"><label class="check"><input type="checkbox" data-in="adm-bai"' + (a.bai ? ' checked' : '') + '>Cập nhật số bài</label><label class="check"><input type="checkbox" data-in="adm-video"' + (a.video ? ' checked' : '') + '>Cập nhật video</label></div>' +
-      '<button class="btn btn--primary btn--block" data-act="adm-analyze"' + (!(S.adm.parsed.sl || S.adm.parsed.vid) ? ' disabled' : '') + '>' + icon('search', 'ic--sm') + 'Phân tích</button>' +
-      '</div></div></section>' + preview + '</div>' +
+      '<button class="btn btn--primary btn--block" data-act="adm-analyze"' + (!(S.adm.parsed.sl || S.adm.parsed.vid) ? ' disabled' : '') + '>' + icon('search', 'ic--sm') + 'Phân tích số bài & video</button>' +
+      '</div></div></section>' +
+      '<section class="card"><div class="card__head"><span class="step__num">2b</span><div class="card__title">Pageview PV &amp; Chuyên mục</div></div><div class="card__body"><div class="fields">' +
+      dropZone('authors', 'Authors (pageview tác giả)', 'thanhnien.vn_authors_…xlsx · lấy cột "Pageviews"', 'chart') +
+      dropZone('articles', 'Danh sách tin bài', 'Danh_sach_tin_page_…xlsx · điều chỉnh bài nhiều tác giả', 'file', true) +
+      dropZone('cats', 'Categories (pageview chuyên mục)', 'thanhnien.vn_Categories_…xlsx · lấy cột "Pageviews"', 'chart', true) +
+      '<div class="note note--box">Pageview PV = tổng từ file Authors, trừ phần bài có ≥2 tác giả (chia đều). Pageview chuyên mục lấy thẳng từ file Categories. Khớp theo bút danh đã gán.</div>' +
+      '<button class="btn btn--primary btn--block" data-act="adm-pv-analyze"' + (!S.adm.parsed.authors ? ' disabled' : '') + '>' + icon('search', 'ic--sm') + 'Phân tích pageview</button>' +
+      '</div></div></section>' +
+      preview + pvPreview + '</div>' +
       '<div class="grid span-5" style="align-content:start">' + (SHOW_SAVE ? saveCard : '') + masterCard + '</div>' +
       '</div>'
   }
@@ -1174,6 +1208,9 @@
       const wb = await readXlsx(file)
       if (key === 'sl') S.adm.parsed.sl = await KpiParser.parseSanLuong(wb)
       else if (key === 'vid') S.adm.parsed.vid = await KpiParser.parseVideo(wb, D().period.videoField)
+      else if (key === 'authors') { S.adm.parsed.authors = await KpiParser.parseAuthors(wb); S.adm.pvReport = null }
+      else if (key === 'articles') { S.adm.parsed.articles = await KpiParser.parseArticles(wb); S.adm.pvReport = null }
+      else if (key === 'cats') { S.adm.parsed.cats = await KpiParser.parseCategories(wb); S.adm.pvReport = null }
       else if (key === 'master') {
         const data = await KpiParser.parseMaster(wb, Number(S.adm.year) || D().period.id, S.data)
         const ms = data.period.months.filter((_, i) => data.units.some(u => u.type !== 'media' && (u.monthly[i] || 0) > 0)).map(m => m.short)
@@ -1193,6 +1230,29 @@
     const a = S.adm
     a.report = KpiParser.matchMonthly(S.data, Number(a.month), a.bai ? a.parsed.sl : null, a.video ? a.parsed.vid : null)
     a.tab = 'changed'
+    render()
+  }
+
+  function analyzePV() {
+    const a = S.adm
+    if (!a.parsed.authors) { toast('Cần file Authors trước', true); return }
+    a.pvReport = KpiParser.matchPageviews(S.data, Number(a.month), a.parsed.authors, a.parsed.articles || null, a.parsed.cats || null)
+    render()
+  }
+
+  function applyPVReport() {
+    const a = S.adm
+    if (!a.pvReport) return
+    KpiParser.applyPageviews(S.data, a.pvReport)
+    setDirty(true)
+    a.pvReport = null
+    a.parsed.authors = null
+    a.parsed.articles = null
+    a.parsed.cats = null
+    a.files.authors = null
+    a.files.articles = null
+    a.files.cats = null
+    toast('Đã cập nhật pageview')
     render()
   }
 
@@ -1345,6 +1405,9 @@
     else if (act === 'adm-analyze') analyze()
     else if (act === 'adm-apply') applyReport()
     else if (act === 'adm-reset') { S.adm.files = {}; S.adm.parsed = {}; S.adm.report = null; render() }
+    else if (act === 'adm-pv-analyze') analyzePV()
+    else if (act === 'adm-pv-apply') applyPVReport()
+    else if (act === 'adm-pv-reset') { S.adm.pvReport = null; S.adm.parsed.authors = null; S.adm.parsed.articles = null; S.adm.parsed.cats = null; render() }
     else if (act === 'adm-tab') { S.adm.tab = t.dataset.tab; render() }
     else if (act === 'adm-master-apply') applyMaster()
     else if (act === 'download') download()

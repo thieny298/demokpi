@@ -346,5 +346,143 @@
     }
   }
 
-  root.KpiParser = { BANS, UNITS, normName, slug, makePeriod, makeSkeleton, parseMaster, parseSanLuong, parseVideo, matchMonthly, applyMonthly, seedCodes }
+  async function parseAuthors(wb) {
+    const rows = await wb.first()
+    const head = findRow(rows, row => row.some(c => normName(c) === 'author'))
+    if (head < 0) throw new Error('File authors thiếu cột "Author"')
+    const h = rows[head]
+    const cName = h.findIndex(c => normName(c) === 'author')
+    const cPV = h.findIndex(c => /pageviews/i.test(String(c || '')))
+    if (cPV < 0) throw new Error('File authors thiếu cột "Pageviews"')
+    const out = []
+    for (let r = head + 1; r < rows.length; r++) {
+      const row = rows[r]
+      if (!row || row[cName] == null) continue
+      out.push({ name: cleanName(row[cName]), value: num(row[cPV]) || 0 })
+    }
+    return out
+  }
+
+  async function parseArticles(wb) {
+    const rows = await wb.first()
+    const head = findRow(rows, row => row.some(c => /số lượng tác giả/i.test(String(c || ''))))
+    if (head < 0) throw new Error('File danh sách tin bài thiếu cột "Số lượng tác giả"')
+    const h = rows[head]
+    const idx = name => h.findIndex(c => c != null && normName(c) === normName(name))
+    const cAuthors = h.findIndex(c => /tác giả$/i.test(String(c || '').trim()) && !/số lượng/i.test(String(c || '')))
+    const cCount = h.findIndex(c => /số lượng tác giả/i.test(String(c || '')))
+    const cViews = h.findIndex(c => /views total/i.test(String(c || '')))
+    if (cCount < 0 || cViews < 0 || cAuthors < 0) throw new Error('File tin bài thiếu cột "Tác giả", "Số lượng tác giả" hoặc "Views Total"')
+    const deduct = {}
+    for (let r = head + 1; r < rows.length; r++) {
+      const row = rows[r]
+      if (!row || row[cCount] == null) continue
+      const n = num(row[cCount]) || 1
+      if (n < 2) continue
+      const views = num(row[cViews]) || 0
+      const share = views / n
+      const authStr = String(row[cAuthors] || '')
+      const parts = authStr.split(',').map(s => s.trim()).filter(Boolean)
+      parts.forEach(part => {
+        const m = part.match(/\(([^)]+)\)$/)
+        const realName = m ? cleanName(m[1]) : cleanName(part)
+        if (!realName) return
+        if (!deduct[realName]) deduct[realName] = 0
+        deduct[realName] += share * (n - 1)
+      })
+    }
+    return deduct
+  }
+
+  async function parseCategories(wb) {
+    const rows = await wb.first()
+    const head = findRow(rows, row => row.some(c => /pageviews/i.test(String(c || ''))) && row.some(c => /category/i.test(String(c || ''))))
+    if (head < 0) throw new Error('File categories thiếu cột "Category" và "Pageviews"')
+    const h = rows[head]
+    const cCat = h.findIndex(c => /category/i.test(String(c || '')))
+    const cPV = h.findIndex(c => /pageviews/i.test(String(c || '')))
+    const out = []
+    for (let r = head + 1; r < rows.length; r++) {
+      const row = rows[r]
+      if (!row || row[cCat] == null) continue
+      out.push({ name: cleanName(row[cCat]), value: num(row[cPV]) || 0 })
+    }
+    return out
+  }
+
+  function calcPageviews(authors, deduct) {
+    return authors.map(a => {
+      const key = normName(a.name)
+      const d = Object.keys(deduct).find(k => normName(k) === key)
+      const adj = d ? Math.round(deduct[d]) : 0
+      return { name: a.name, value: Math.max(0, a.value - adj) }
+    })
+  }
+
+  function matchPageviews(data, monthIdx, pv, deduct, cats) {
+    const report = { month: monthIdx, pvRows: [], catRows: [], unmatchedPV: [], unmatchedCat: [], counts: { pv: 0, cat: 0 } }
+    // Build normName map for deduct keys
+    const deductNorm = deduct ? Object.fromEntries(Object.entries(deduct).map(([k, v]) => [normName(k), v])) : {}
+    const usedPV = new Set()
+    if (pv) {
+      data.reporters.forEach(rep => {
+        const names = new Set([normName(rep.name)].concat((rep.aliases || []).map(normName)))
+        let sum = 0, hit = 0
+        pv.forEach((v, i) => {
+          if (names.has(normName(v.name))) { sum += v.value; hit++; usedPV.add(i) }
+        })
+        // Apply deduction: match reporter names/aliases against deduct keys
+        let adj = 0
+        if (hit && deduct) {
+          names.forEach(n => { if (deductNorm[n]) adj += deductNorm[n] })
+        }
+        const cur = rep.monthly[monthIdx] ? rep.monthly[monthIdx].slice() : [0, 0, 0]
+        report.pvRows.push({ id: rep.id, name: rep.name, unit: rep.unit, type: rep.type, oldPV: cur[1] || 0, newPV: hit ? Math.max(0, Math.round(sum - adj)) : null })
+        if (hit) report.counts.pv++
+      })
+      report.unmatchedPV = pv.filter((_, i) => !usedPV.has(i)).sort((x, y) => y.value - x.value).slice(0, 40)
+    }
+    if (cats) {
+      const usedCat = new Set()
+      UNITS.forEach(u => {
+        const names = Array.isArray(u.kpiName) ? u.kpiName : [u.kpiName]
+        let sum = 0, hit = 0
+        cats.forEach((c, i) => {
+          if (names.some(n => normName(n) === normName(c.name))) { sum += c.value; hit++; usedCat.add(i) }
+        })
+        const unit = data.units.find(x => x.id === u.id)
+        if (!unit) return
+        const cur = unit.monthly[monthIdx]
+        report.catRows.push({ id: u.id, name: u.name, oldPV: cur || 0, newPV: hit ? Math.round(sum) : null })
+        if (hit) report.counts.cat++
+      })
+      report.unmatchedCat = cats.filter((_, i) => !usedCat.has(i)).sort((x, y) => y.value - x.value).slice(0, 20)
+    }
+    return report
+  }
+
+  function applyPageviews(data, report) {
+    const m = report.month
+    if (report.pvRows && report.pvRows.length) {
+      data.reporters.forEach(rep => {
+        const row = report.pvRows.find(x => x.id === rep.id)
+        if (!row || row.newPV == null) return
+        const cur = rep.monthly[m] ? rep.monthly[m].slice() : [0, 0, 0]
+        cur[1] = row.newPV
+        rep.monthly[m] = cur
+      })
+    }
+    if (report.catRows && report.catRows.length) {
+      data.units.forEach(unit => {
+        const row = report.catRows.find(x => x.id === unit.id)
+        if (!row || row.newPV == null) return
+        unit.monthly[m] = row.newPV
+      })
+    }
+    data.updatedAt = new Date().toISOString()
+    data.log = (data.log || []).slice(-30).concat([{ at: data.updatedAt, action: 'Cập nhật ' + data.period.months[m].label + ' · pageview PV & chuyên mục' }])
+    return data
+  }
+
+  root.KpiParser = { BANS, UNITS, normName, slug, makePeriod, makeSkeleton, parseMaster, parseSanLuong, parseVideo, parseAuthors, parseArticles, parseCategories, calcPageviews, matchPageviews, applyPageviews, matchMonthly, applyMonthly, seedCodes }
 })(typeof window !== 'undefined' ? window : globalThis)
