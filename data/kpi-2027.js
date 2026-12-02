@@ -517,7 +517,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1775"
       ],
-      "aliases": [],
+      "aliases": [
+        "Tường Linh"
+      ],
       "monthly": [
         null,
         null,
@@ -543,7 +545,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1824"
       ],
-      "aliases": [],
+      "aliases": [
+        "Ngọc Lê",
+        "Hoàng Huy",
+        "Thanh Tuyền",
+        "Phan Tuấn Vũ"
+      ],
       "monthly": [
         null,
         null,
@@ -567,7 +574,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Ngân Nga"
+      ],
       "monthly": [
         null,
         null,
@@ -593,7 +602,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1814"
       ],
-      "aliases": [],
+      "aliases": [
+        "Minh Thư",
+        "Duy Tính",
+        "Thang Duy"
+      ],
       "monthly": [
         null,
         null,
@@ -617,7 +630,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Sỹ Đông",
+        "Nguyên Vũ"
+      ],
       "monthly": [
         null,
         null,
@@ -643,7 +659,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1813"
       ],
-      "aliases": [],
+      "aliases": [
+        "Quang Nhật",
+        "Hồ Quân",
+        "Phương Diễm",
+        "Phan Thương"
+      ],
       "monthly": [
         null,
         null,
@@ -667,7 +688,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Trần Duy Khánh (CTXH)",
+        "Duy Khánh"
+      ],
       "monthly": [
         null,
         null,
@@ -691,7 +715,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Uyển Nhi"
+      ],
       "monthly": [
         null,
         null,
@@ -715,7 +741,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Đặng Sinh"
+      ],
       "monthly": [
         null,
         null,
@@ -739,7 +767,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Dương Thị Quỳnh Trang",
+        "Sơn Giang"
+      ],
       "monthly": [
         null,
         null,
@@ -763,7 +794,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Trần Kha"
+      ],
       "monthly": [
         null,
         null,
@@ -787,7 +820,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Thúy Liễu"
+      ],
       "monthly": [
         null,
         null,
@@ -835,7 +870,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Ni Na"
+      ],
       "monthly": [
         null,
         null,
@@ -859,7 +896,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Nhiên Đặng",
+        "Hoài Nhiên"
+      ],
       "monthly": [
         null,
         null,
@@ -883,7 +923,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Nguyễn Như",
+        "Như Lịch"
+      ],
       "monthly": [
         null,
         null,
@@ -909,7 +952,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1731"
       ],
-      "aliases": [],
+      "aliases": [
+        "Lam Yên"
+      ],
       "monthly": [
         null,
         null,
@@ -935,7 +980,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1366"
       ],
-      "aliases": [],
+      "aliases": [
+        "Thiên Thảo"
+      ],
       "monthly": [
         null,
         null,
@@ -961,7 +1008,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1884"
       ],
-      "aliases": [],
+      "aliases": [
+        "Lam Phong",
+        "Phong An",
+        "Thiên Ý"
+      ],
       "monthly": [
         null,
         null,
@@ -985,7 +1036,11 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Long An",
+        "Xuân Hạ",
+        "Nguyễn Long"
+      ],
       "monthly": [
         null,
         null,
@@ -1009,7 +1064,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Tuy Phong",
+        "Đỗ Trường"
+      ],
       "monthly": [
         null,
         null,
@@ -1035,7 +1093,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1743"
       ],
-      "aliases": [],
+      "aliases": [
+        "Lê Bình"
+      ],
       "monthly": [
         null,
         null,
@@ -1061,7 +1121,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1836"
       ],
-      "aliases": [],
+      "aliases": [
+        "Lê Lâm"
+      ],
       "monthly": [
         null,
         null,
@@ -1085,7 +1147,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Hoàng Giáp"
+      ],
       "monthly": [
         null,
         null,
@@ -1109,7 +1173,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Nguyệt Hàn",
+        "Minh Đan"
+      ],
       "monthly": [
         null,
         null,
@@ -1135,7 +1202,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1830"
       ],
-      "aliases": [],
+      "aliases": [
+        "Diệu Mi",
+        "Vũ Phượng"
+      ],
       "monthly": [
         null,
         null,
@@ -1161,7 +1231,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1881"
       ],
-      "aliases": [],
+      "aliases": [
+        "Phạm Hữu",
+        "Dạ Thảo",
+        "Bảo Ngân",
+        "Thu Nhi"
+      ],
       "monthly": [
         null,
         null,
@@ -1185,7 +1260,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Cao An"
+      ],
       "monthly": [
         null,
         null,
@@ -1209,7 +1286,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Dương Lan"
+      ],
       "monthly": [
         null,
         null,
@@ -1235,7 +1314,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1960"
       ],
-      "aliases": [],
+      "aliases": [
+        "Phan Diệp",
+        "Hà Vy"
+      ],
       "monthly": [
         null,
         null,
@@ -1261,7 +1343,13 @@ window.KPI_DATA = {
       "codes": [
         "PV1711"
       ],
-      "aliases": [],
+      "aliases": [
+        "M.Phúc",
+        "M.P",
+        "L.Vĩnh",
+        "N.P",
+        "P.Vinh"
+      ],
       "monthly": [
         null,
         null,
@@ -1287,7 +1375,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1925"
       ],
-      "aliases": [],
+      "aliases": [
+        "Lê Cầm",
+        "Cát Anh",
+        "Ngọc Chi"
+      ],
       "monthly": [
         null,
         null,
@@ -1311,7 +1403,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Thiên Lan"
+      ],
       "monthly": [
         null,
         null,
@@ -1335,7 +1429,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Ngọc Quý"
+      ],
       "monthly": [
         null,
         null,
@@ -1359,7 +1455,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Như Quyên"
+      ],
       "monthly": [
         null,
         null,
@@ -1383,7 +1481,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Nguyễn Vy"
+      ],
       "monthly": [
         null,
         null,
@@ -1409,7 +1509,13 @@ window.KPI_DATA = {
       "codes": [
         "PV1317"
       ],
-      "aliases": [],
+      "aliases": [
+        "An Yến",
+        "M.Phương",
+        "Trung Trực",
+        "Thảo Vy",
+        "Mai Phương"
+      ],
       "monthly": [
         null,
         null,
@@ -1435,7 +1541,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1209"
       ],
-      "aliases": [],
+      "aliases": [
+        "T.Xuân",
+        "Chí Ý",
+        "Nam Bình",
+        "Thanh Xuân"
+      ],
       "monthly": [
         null,
         null,
@@ -1461,7 +1572,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1772"
       ],
-      "aliases": [],
+      "aliases": [
+        "Ng.Nga",
+        "Hằng Nga",
+        "Lam Nghi",
+        "Nguyên Nga"
+      ],
       "monthly": [
         null,
         null,
@@ -1487,7 +1603,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1847"
       ],
-      "aliases": [],
+      "aliases": [
+        "H.Khanh",
+        "Hà Khanh",
+        "Hà Mai",
+        "H.Mai"
+      ],
       "monthly": [
         null,
         null,
@@ -1513,7 +1634,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1723"
       ],
-      "aliases": [],
+      "aliases": [
+        "Nguyễn Đình",
+        "Phụng Giao",
+        "Thiên Bảo",
+        "Đình Sơn"
+      ],
       "monthly": [
         null,
         null,
@@ -1539,7 +1665,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1920"
       ],
-      "aliases": [],
+      "aliases": [
+        "Khang Ka",
+        "Đinh Đang",
+        "Quang Thuần"
+      ],
       "monthly": [
         null,
         null,
@@ -1563,7 +1693,12 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Phùng Xuân",
+        "Minh Đăng",
+        "Nguyễn Trực",
+        "Chí Nhân"
+      ],
       "monthly": [
         null,
         null,
@@ -1587,7 +1722,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Tâm Võ",
+        "Chí Tâm"
+      ],
       "monthly": [
         null,
         null,
@@ -1613,7 +1751,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1901"
       ],
-      "aliases": [],
+      "aliases": [
+        "Nguyễn Duy",
+        "Đình Tuyên"
+      ],
       "monthly": [
         null,
         null,
@@ -1637,7 +1778,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Lê Nam",
+        "Phương Nam"
+      ],
       "monthly": [
         null,
         null,
@@ -1663,7 +1807,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1956"
       ],
-      "aliases": [],
+      "aliases": [
+        "Ngao Thụy",
+        "Thu Bồn",
+        "Nghi Thạo"
+      ],
       "monthly": [
         null,
         null,
@@ -1689,7 +1837,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1534"
       ],
-      "aliases": [],
+      "aliases": [
+        "Hoàng Lê",
+        "Hoàng Quỳnh",
+        "Quỳnh Anh"
+      ],
       "monthly": [
         null,
         null,
@@ -1715,7 +1867,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1790"
       ],
-      "aliases": [],
+      "aliases": [
+        "Quốc Việt",
+        "Linh Nhi",
+        "Kim Thương",
+        "Tiểu Bảo"
+      ],
       "monthly": [
         null,
         null,
@@ -1741,7 +1898,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1405"
       ],
-      "aliases": [],
+      "aliases": [
+        "Giang Lao",
+        "Thanh Quyết"
+      ],
       "monthly": [
         null,
         null,
@@ -1765,7 +1925,11 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Hồng Nam",
+        "Nam Nguyên",
+        "Nam Hương"
+      ],
       "monthly": [
         null,
         null,
@@ -1791,7 +1955,13 @@ window.KPI_DATA = {
       "codes": [
         "PV1524"
       ],
-      "aliases": [],
+      "aliases": [
+        "Thu Thủy",
+        "Dương Thủy",
+        "Dương Nguyên Thủy",
+        "Minh Thu",
+        "Thanh Khang"
+      ],
       "monthly": [
         null,
         null,
@@ -1817,7 +1987,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1923"
       ],
-      "aliases": [],
+      "aliases": [
+        "Thạch Anh",
+        "Thành Long"
+      ],
       "monthly": [
         null,
         null,
@@ -1843,7 +2016,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1924"
       ],
-      "aliases": [],
+      "aliases": [
+        "Hiền Trần",
+        "Lạc Xuân"
+      ],
       "monthly": [
         null,
         null,
@@ -1869,7 +2045,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1997"
       ],
-      "aliases": [],
+      "aliases": [
+        "Thanh Chi",
+        "Thanh Tuyền"
+      ],
       "monthly": [
         null,
         null,
@@ -1917,7 +2096,12 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Tuấn Duy",
+        "Nhạc sĩ Võ Thiện Thanh",
+        "Khánh Thư",
+        "Lê Hồng Khánh"
+      ],
       "monthly": [
         null,
         null,
@@ -1941,7 +2125,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Minh Hy"
+      ],
       "monthly": [
         null,
         null,
@@ -1989,7 +2175,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Danh Nghi",
+        "Đỗ Tuấn"
+      ],
       "monthly": [
         null,
         null,
@@ -2519,7 +2708,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1041"
       ],
-      "aliases": [],
+      "aliases": [
+        "Ngô Công Trung",
+        "Quỳnh Trân"
+      ],
       "monthly": [
         null,
         null,
@@ -2759,7 +2951,14 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Thiên Anh",
+        "Diễm Trang",
+        "Nguyên Vân",
+        "Phương Trinh",
+        "Sơn Phước",
+        "Nguyễn Hương"
+      ],
       "monthly": [
         null,
         null,
@@ -2977,7 +3176,13 @@ window.KPI_DATA = {
       "codes": [
         "PV1764"
       ],
-      "aliases": [],
+      "aliases": [
+        "Ngô An",
+        "Tr.Nguyễn",
+        "Kiều Trinh",
+        "Ngữ Yên",
+        "Trinh Nguyễn"
+      ],
       "monthly": [
         null,
         null,
@@ -3003,7 +3208,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1872"
       ],
-      "aliases": [],
+      "aliases": [
+        "Thu Nguyệt",
+        "Quảng Hà"
+      ],
       "monthly": [
         null,
         null,
@@ -3029,7 +3237,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1945"
       ],
-      "aliases": [],
+      "aliases": [
+        "Nguyên Lê",
+        "Thủy Lê"
+      ],
       "monthly": [
         null,
         null,
@@ -3055,7 +3266,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1868"
       ],
-      "aliases": [],
+      "aliases": [
+        "Trần Lệ Thủy",
+        "Lâm Quang Minh",
+        "Tiffany Trần"
+      ],
       "monthly": [
         null,
         null,
@@ -3081,7 +3296,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1869"
       ],
-      "aliases": [],
+      "aliases": [
+        "Kim Ngọc",
+        "Thùy Dung P"
+      ],
       "monthly": [
         null,
         null,
@@ -3107,7 +3325,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1865"
       ],
-      "aliases": [],
+      "aliases": [
+        "Quang Hải"
+      ],
       "monthly": [
         null,
         null,
@@ -3131,7 +3351,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Yến Hoàng",
+        "Nhật Hoàng"
+      ],
       "monthly": [
         null,
         null,
@@ -3157,7 +3380,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1843"
       ],
-      "aliases": [],
+      "aliases": [
+        "Bảo Vinh",
+        "Vi Trân",
+        "Tâm Minh"
+      ],
       "monthly": [
         null,
         null,
@@ -3183,7 +3410,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1438"
       ],
-      "aliases": [],
+      "aliases": [
+        "Minh Trung",
+        "Văn Khoa"
+      ],
       "monthly": [
         null,
         null,
@@ -3209,7 +3439,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1316"
       ],
-      "aliases": [],
+      "aliases": [
+        "Minh Hùng",
+        "Khánh An",
+        "Minh Phương",
+        "Phước Đạt"
+      ],
       "monthly": [
         null,
         null,
@@ -3235,7 +3470,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1059"
       ],
-      "aliases": [],
+      "aliases": [
+        "Thụy Miên",
+        "Hạo Nhiên",
+        "Phi Yến",
+        "H.G"
+      ],
       "monthly": [
         null,
         null,
@@ -3259,7 +3499,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Bảo Hoàng"
+      ],
       "monthly": [
         null,
         null,
@@ -3283,7 +3525,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Trí Đỗ"
+      ],
       "monthly": [
         null,
         null,
@@ -3309,7 +3553,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1383"
       ],
-      "aliases": [],
+      "aliases": [
+        "Bảo Ngân",
+        "Hà Thành",
+        "Mỹ Quyên"
+      ],
       "monthly": [
         null,
         null,
@@ -3335,7 +3583,13 @@ window.KPI_DATA = {
       "codes": [
         "PV1811"
       ],
-      "aliases": [],
+      "aliases": [
+        "Sơn Ngân",
+        "Bảo Vy",
+        "Thiên Hà",
+        "Cẩm Giang",
+        "Thúy Hằng"
+      ],
       "monthly": [
         null,
         null,
@@ -3359,7 +3613,12 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Trung Kim",
+        "Hân Trân",
+        "Bảo Trân",
+        "Hà Ánh"
+      ],
       "monthly": [
         null,
         null,
@@ -3385,7 +3644,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1214"
       ],
-      "aliases": [],
+      "aliases": [
+        "H.Dương",
+        "Hải Dương",
+        "Bảo Châu",
+        "Bích Thanh"
+      ],
       "monthly": [
         null,
         null,
@@ -3411,7 +3675,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1255"
       ],
-      "aliases": [],
+      "aliases": [
+        "B.N.L",
+        "Nguyệt Ca",
+        "Ngọc Long",
+        "Bùi Ngọc Long A"
+      ],
       "monthly": [
         null,
         null,
@@ -3435,7 +3704,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Thanh Nam"
+      ],
       "monthly": [
         null,
         null,
@@ -3461,7 +3732,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1983"
       ],
-      "aliases": [],
+      "aliases": [
+        "Thiên Trường",
+        "Khương Nha"
+      ],
       "monthly": [
         null,
         null,
@@ -3487,7 +3761,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1157"
       ],
-      "aliases": [],
+      "aliases": [
+        "Thái Bình",
+        "Vũ Thơ"
+      ],
       "monthly": [
         null,
         null,
@@ -3511,7 +3788,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Bách Nhật",
+        "Kim Chung"
+      ],
       "monthly": [
         null,
         null,
@@ -3537,7 +3817,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1155"
       ],
-      "aliases": [],
+      "aliases": [
+        "L.Châu",
+        "Nam Sơn",
+        "Liên Châu"
+      ],
       "monthly": [
         null,
         null,
@@ -3563,7 +3847,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1943"
       ],
-      "aliases": [],
+      "aliases": [
+        "Nguyên Quang",
+        "Đình Huy"
+      ],
       "monthly": [
         null,
         null,
@@ -3589,7 +3876,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1950"
       ],
-      "aliases": [],
+      "aliases": [
+        "Nguyễn Trường",
+        "Khắc Hiếu"
+      ],
       "monthly": [
         null,
         null,
@@ -3615,7 +3905,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1949"
       ],
-      "aliases": [],
+      "aliases": [
+        "Phúc Bình",
+        "Tuyến Phan"
+      ],
       "monthly": [
         null,
         null,
@@ -3639,7 +3932,12 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Diệp Chi",
+        "Vũ Vân",
+        "Mai Thu",
+        "Mai Hà"
+      ],
       "monthly": [
         null,
         null,
@@ -3663,7 +3961,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Hải Triều"
+      ],
       "monthly": [
         null,
         null,
@@ -3689,7 +3989,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1621"
       ],
-      "aliases": [],
+      "aliases": [
+        "Tuyết Mai",
+        "Tuệ Nguyễn"
+      ],
       "monthly": [
         null,
         null,
@@ -3713,7 +4016,11 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Q.Hiên",
+        "Quý Hiên",
+        "Lê Đăng Ngọc"
+      ],
       "monthly": [
         null,
         null,
@@ -3739,7 +4046,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1163"
       ],
-      "aliases": [],
+      "aliases": [
+        "H.Bình",
+        "T.Hằng",
+        "Hải Bình",
+        "Thu Hằng"
+      ],
       "monthly": [
         null,
         null,
@@ -3765,7 +4077,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1648"
       ],
-      "aliases": [],
+      "aliases": [
+        "H.Phan",
+        "P.Hậu",
+        "Hoàng Phan",
+        "Phan Hậu"
+      ],
       "monthly": [
         null,
         null,
@@ -3789,7 +4106,12 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Xuân Hải",
+        "Tư An",
+        "Trường Giang",
+        "Lê Hiệp"
+      ],
       "monthly": [
         null,
         null,
@@ -3813,7 +4135,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Kiến Trần",
+        "Trần Cường"
+      ],
       "monthly": [
         null,
         null,
@@ -3839,7 +4164,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1944"
       ],
-      "aliases": [],
+      "aliases": [
+        "Đan Thanh",
+        "Như Phong"
+      ],
       "monthly": [
         null,
         null,
@@ -3863,7 +4191,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Khánh Hoan",
+        "K.Hoan"
+      ],
       "monthly": [
         null,
         null,
@@ -3889,7 +4220,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1839"
       ],
-      "aliases": [],
+      "aliases": [
+        "Phạm Đức",
+        "Tân Kỳ"
+      ],
       "monthly": [
         null,
         null,
@@ -3915,7 +4249,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1897"
       ],
-      "aliases": [],
+      "aliases": [
+        "Văn Hải",
+        "Phúc Ngư",
+        "Minh Hải"
+      ],
       "monthly": [
         null,
         null,
@@ -3939,7 +4277,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Lâm Nghĩa Hiếu",
+        "Thu Giang"
+      ],
       "monthly": [
         null,
         null,
@@ -3987,7 +4328,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Tuấn Minh"
+      ],
       "monthly": [
         null,
         null,
@@ -4013,7 +4356,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1667"
       ],
-      "aliases": [],
+      "aliases": [
+        "N.Phúc",
+        "Thanh Lộc",
+        "Nguyễn Phúc"
+      ],
       "monthly": [
         null,
         null,
@@ -4039,7 +4386,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1255"
       ],
-      "aliases": [],
+      "aliases": [
+        "B.N.L",
+        "Nguyệt Ca",
+        "Ngọc Long",
+        "Bùi Ngọc Long A"
+      ],
       "monthly": [
         null,
         null,
@@ -4065,7 +4417,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1750"
       ],
-      "aliases": [],
+      "aliases": [
+        "Hoàng Thọ",
+        "Nguyên Thọ",
+        "Hoàng Sơn"
+      ],
       "monthly": [
         null,
         null,
@@ -4091,7 +4447,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1886"
       ],
-      "aliases": [],
+      "aliases": [
+        "Mạnh Cường"
+      ],
       "monthly": [
         null,
         null,
@@ -4117,7 +4475,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1887"
       ],
-      "aliases": [],
+      "aliases": [
+        "Huy Đạt",
+        "Ngọc Hân"
+      ],
       "monthly": [
         null,
         null,
@@ -4141,7 +4502,11 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Nguyễn Tú",
+        "Văn Tiến",
+        "N.Tú"
+      ],
       "monthly": [
         null,
         null,
@@ -4165,7 +4530,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Bá Cường"
+      ],
       "monthly": [
         null,
         null,
@@ -4189,7 +4556,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Nhân Lê"
+      ],
       "monthly": [
         null,
         null,
@@ -4215,7 +4584,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1780"
       ],
-      "aliases": [],
+      "aliases": [
+        "Phạm Anh"
+      ],
       "monthly": [
         null,
         null,
@@ -4239,7 +4610,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Hải Phong"
+      ],
       "monthly": [
         null,
         null,
@@ -4265,7 +4638,12 @@ window.KPI_DATA = {
       "codes": [
         "PV1745"
       ],
-      "aliases": [],
+      "aliases": [
+        "Tú Uyên",
+        "Nguyễn Phúc Thịnh",
+        "Thanh Trúc",
+        "Đình Tuyển"
+      ],
       "monthly": [
         null,
         null,
@@ -4317,7 +4695,13 @@ window.KPI_DATA = {
       "codes": [
         "PV1669"
       ],
-      "aliases": [],
+      "aliases": [
+        "Mộc Thủy",
+        "Hồng Lương",
+        "Uyên Ngọc",
+        "Phương An",
+        "Gia Bách"
+      ],
       "monthly": [
         null,
         null,
@@ -4341,7 +4725,11 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Sơn Kim Thanh",
+        "Phương Bình",
+        "Bắc Bình"
+      ],
       "monthly": [
         null,
         null,
@@ -4367,7 +4755,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1859"
       ],
-      "aliases": [],
+      "aliases": [
+        "Trần Ngọc"
+      ],
       "monthly": [
         null,
         null,
@@ -4393,7 +4783,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1915"
       ],
-      "aliases": [],
+      "aliases": [
+        "Nam Long",
+        "Xuân Phúc"
+      ],
       "monthly": [
         null,
         null,
@@ -4419,7 +4812,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1976"
       ],
-      "aliases": [],
+      "aliases": [
+        "Thanh Duy"
+      ],
       "monthly": [
         null,
         null,
@@ -4443,7 +4838,11 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Hòa Vân",
+        "Hoàng Trung",
+        "Nguyễn Trung"
+      ],
       "monthly": [
         null,
         null,
@@ -4467,7 +4866,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Bách Hỷ"
+      ],
       "monthly": [
         null,
         null,
@@ -4491,7 +4892,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Duy Tân"
+      ],
       "monthly": [
         null,
         null,
@@ -4515,7 +4918,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Thanh Quân"
+      ],
       "monthly": [
         null,
         null,
@@ -4539,7 +4944,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "An Thạch",
+        "Gia Bình"
+      ],
       "monthly": [
         null,
         null,
@@ -4563,7 +4971,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Bình Nguyên",
+        "Trung Chuyên"
+      ],
       "monthly": [
         null,
         null,
@@ -4589,7 +5000,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1272"
       ],
-      "aliases": [],
+      "aliases": [
+        "Phương Mai",
+        "Lâm Viên"
+      ],
       "monthly": [
         null,
         null,
@@ -4615,7 +5029,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1396"
       ],
-      "aliases": [],
+      "aliases": [
+        "Bá Duy"
+      ],
       "monthly": [
         null,
         null,
@@ -4639,7 +5055,10 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Thành Nguyễn",
+        "Thiện Nhân"
+      ],
       "monthly": [
         null,
         null,
@@ -4687,7 +5106,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Hoàng Bình"
+      ],
       "monthly": [
         null,
         null,
@@ -4735,7 +5156,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Thế Quang"
+      ],
       "monthly": [
         null,
         null,
@@ -4761,7 +5184,11 @@ window.KPI_DATA = {
       "codes": [
         "PV1335"
       ],
-      "aliases": [],
+      "aliases": [
+        "H.Linh",
+        "Quốc Hanh",
+        "Quế Hà"
+      ],
       "monthly": [
         null,
         null,
@@ -4787,7 +5214,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1760"
       ],
-      "aliases": [],
+      "aliases": [
+        "Bảo Thoa",
+        "Hoàng Trọng"
+      ],
       "monthly": [
         null,
         null,
@@ -4811,7 +5241,11 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Minh Huy",
+        "Minh Đức",
+        "Đức Huy"
+      ],
       "monthly": [
         null,
         null,
@@ -4837,7 +5271,9 @@ window.KPI_DATA = {
       "codes": [
         "PV1826"
       ],
-      "aliases": [],
+      "aliases": [
+        "Trần Hiếu"
+      ],
       "monthly": [
         null,
         null,
@@ -4863,7 +5299,10 @@ window.KPI_DATA = {
       "codes": [
         "PV1883"
       ],
-      "aliases": [],
+      "aliases": [
+        "Đức Nhật",
+        "Thiên Ân"
+      ],
       "monthly": [
         null,
         null,
@@ -4887,7 +5326,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Trần Bích Ngân"
+      ],
       "monthly": [
         null,
         null,
@@ -4911,7 +5352,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Hữu Tú"
+      ],
       "monthly": [
         null,
         null,
@@ -4935,7 +5378,9 @@ window.KPI_DATA = {
       "leader": null,
       "kpi": null,
       "codes": [],
-      "aliases": [],
+      "aliases": [
+        "Kỳ Nam"
+      ],
       "monthly": [
         null,
         null,

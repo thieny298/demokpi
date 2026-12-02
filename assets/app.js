@@ -905,7 +905,7 @@
         '<div class="table-wrap" style="max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px"><table class="table"><thead><tr><th>Phóng viên</th><th>Đơn vị</th><th class="r">Số bài</th><th class="r">Video</th></tr></thead><tbody>' +
         (view.length ? view.map(r => '<tr><td>' + esc(r.name) + (r.type === 'ctv' ? ' <span class="tag">CTV</span>' : '') + (r.baiSrc > 1 ? ' <span class="tag tag--primary" title="Cộng ' + r.baiSrc + ' tài khoản">' + r.baiSrc + ' TK</span>' : '') + '</td><td class="muted">' + esc(unit(r.unit).name) + '</td>' + cell(r.oldBai, r.newBai, a.bai && S.adm.parsed.sl) + cell(r.oldVideo, r.newVideo, a.video && S.adm.parsed.vid) + '</tr>').join('') : '<tr><td colspan="4" class="empty">Không có dòng nào</td></tr>') +
         '</tbody></table></div>' +
-        ((report.unmatchedSL.length || report.unmatchedVideo.length) ? '<details style="margin-top:12px"><summary class="note" style="cursor:pointer">Tên trong file chưa gán cho ai (gợi ý thêm vào "Tên khác" ở Danh sách PV)</summary><div class="fields fields--2" style="margin-top:10px">' +
+        ((report.unmatchedSL.length || report.unmatchedVideo.length) ? '<details style="margin-top:12px"><summary class="note" style="cursor:pointer">Tên trong file chưa gán cho ai (gợi ý thêm vào "Bút danh" ở Danh sách PV)</summary><div class="fields fields--2" style="margin-top:10px">' +
           (report.unmatchedSL.length ? '<div class="note note--box"><strong>Sản lượng</strong><br>' + report.unmatchedSL.slice(0, 20).map(x => esc(x.name) + (x.code ? ' (' + esc(x.code) + ')' : '') + ' · ' + full(x.value)).join('<br>') + '</div>' : '') +
           (report.unmatchedVideo.length ? '<div class="note note--box"><strong>Video</strong><br>' + report.unmatchedVideo.slice(0, 20).map(x => esc(x.name) + ' · ' + full(x.value)).join('<br>') + '</div>' : '') +
           '</div></details>' : '') +
@@ -914,7 +914,7 @@
     }
     const master = a.master
     const masterCard = '<section class="card"><div class="card__head"><div class="card__title">' + icon('sheet') + 'Nhập lại từ file KPI tổng</div><div class="card__meta">Thay toàn bộ số liệu</div></div><div class="card__body"><div class="fields">' +
-      '<div class="note">Dùng khi có file KPI_' + a.year + '.xlsx mới (lượt xem chuyên mục, PV bài viết, KPI…). Mã nhân sự và tên khác đã gán sẽ được giữ lại.</div>' +
+      '<div class="note">Dùng khi có file KPI_' + a.year + '.xlsx mới (lượt xem chuyên mục, PV bài viết, KPI…). Mã nhân sự và bút danh đã gán sẽ được giữ lại.</div>' +
       '<div class="fields fields--2"><label class="field"><span class="field__label">Năm KPI</span><input class="input" type="number" min="2025" max="2100" value="' + a.year + '" data-in="adm-year"></label><div></div></div>' +
       dropZone('master', 'File KPI tổng', 'KPI_' + a.year + '.xlsx', 'sheet') +
       (master ? '<div class="note note--box">' + icon('check', 'ic--sm') + ' Đọc được ' + master.units.length + ' đơn vị · ' + master.reporters.length + ' PV/CTV · ' + master.months.length + ' tháng có số liệu (' + esc(master.months.join(', ')) + ')' + (master.warnings.length ? '<br><span class="warn">' + master.warnings.map(esc).join('<br>') + '</span>' : '') + '</div><button class="btn btn--primary" data-act="adm-master-apply">' + icon('refresh', 'ic--sm') + 'Thay dữ liệu bằng file này</button>' : '') +
@@ -976,10 +976,10 @@
     const list = D().reporters.filter(r => (!f.unit || r.unit === f.unit) && (!f.missing || !(r.codes || []).length) && (!q || KpiParser.normName(r.name).includes(q)))
       .sort((a, b) => (active(b) - active(a)) || mainUnits().indexOf(unit(a.unit)) - mainUnits().indexOf(unit(b.unit)) || (a.type === b.type ? 0 : a.type === 'pv' ? -1 : 1))
     const ab = (act, id, ic, t, cls) => '<button class="icon-btn' + (cls ? ' ' + cls : '') + '" data-act="' + act + '" data-id="' + id + '" title="' + t + '" aria-label="' + t + '">' + icon(ic, 'ic--sm') + '</button>'
-    return '<table class="table"><thead><tr><th>Họ tên</th><th>Đơn vị</th><th>Loại</th><th>Mã nhân sự</th><th>Tên khác</th><th class="r">KPI năm</th><th class="r">Thao tác</th></tr></thead><tbody>' +
+    return '<table class="table"><thead><tr><th>Họ tên</th><th>Đơn vị</th><th>Loại</th><th>Mã nhân sự</th><th>Bút danh</th><th class="r">KPI năm</th><th class="r">Thao tác</th></tr></thead><tbody>' +
       list.map(r => '<tr' + (active(r) ? '' : ' class="is-muted"') + '><td>' + link('pv/' + r.id, r.name, esc(r.name)) + (r.movedTo || r.movedFrom ? '<div class="pills" style="margin-top:4px">' + moveTags(r) + '</div>' : '') + '</td><td class="muted">' + esc(uName(unit(r.unit))) + '</td><td>' + (r.type === 'pv' ? '<span class="tag tag--primary">PV</span>' : '<span class="tag">CTV</span>') + (r.leader && rep(r.leader) ? ' <span class="faint">· ' + esc(rep(r.leader).name) + '</span>' : '') + '</td>' +
         '<td class="num">' + (esc((r.codes || []).join(', ')) || '<span class="faint">—</span>') + '</td>' +
-        '<td class="wrap muted">' + (esc((r.aliases || []).join(', ')) || '<span class="faint">—</span>') + '</td>' +
+        '<td class="wrap">' + ((r.aliases || []).length ? (r.aliases || []).map(a => '<span class="alias-tag">' + esc(a) + '</span>').join(' ') : '<span class="faint">—</span>') + '</td>' +
         '<td class="r num">' + (r.kpi ? fmt(r.kpi) : '<span class="faint">—</span>') + '</td>' +
         '<td class="r"><div class="actions">' + ab('rep-edit', r.id, 'edit', 'Sửa') + (active(r) ? ab('rep-move', r.id, 'move', 'Điều chuyển') : '') + ab('rep-del', r.id, 'trash', 'Xoá', 'icon-btn--bad') + '</div></td></tr>').join('') +
       (list.length ? '' : '<tr><td colspan="7" class="empty">Không có dòng nào</td></tr>') + '</tbody></table>'
@@ -1022,7 +1022,7 @@
         '<div class="fields fields--2">' +
         mField('KPI năm (pageview)', mInput('kpi', f.kpi, ' type="number" min="0" step="1000" placeholder="Để trống nếu chưa giao"')) +
         mField('Mã nhân sự', mInput('codes', f.codes, ' placeholder="PV1234, PV5678"')) + '</div>' +
-        mField('Tên khác', mInput('aliases', f.aliases, ' placeholder="Bút danh, tên trên hệ thống video…"'), 'Cách nhau bằng dấu phẩy. Dùng để khớp file Sản lượng và Video.') +
+        mField('Bút danh', mInput('aliases', f.aliases, ' placeholder="Bút danh 1, Bút danh 2…"'), 'Cách nhau bằng dấu phẩy. Dùng để khớp file Sản lượng và Video.') +
         '</div>'
       foot = '<button class="btn" data-act="modal-close">Huỷ</button><button class="btn btn--primary" data-act="rep-save">' + icon('check', 'ic--sm') + (md.kind === 'add' ? 'Thêm' : 'Lưu') + '</button>'
     } else if (md.kind === 'move') {
