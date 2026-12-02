@@ -123,7 +123,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        9642509,
         null,
         null,
         null,
@@ -146,7 +146,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        4906561,
         null,
         null,
         null,
@@ -169,7 +169,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        2014008,
         null,
         null,
         null,
@@ -215,7 +215,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        2736516,
         null,
         null,
         null,
@@ -238,7 +238,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        2146810,
         null,
         null,
         null,
@@ -261,7 +261,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        1557212,
         null,
         null,
         null,
@@ -284,7 +284,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        579434,
         null,
         null,
         null,
@@ -307,7 +307,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        2834808,
         null,
         null,
         null,
@@ -330,7 +330,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        1649534,
         null,
         null,
         null,
@@ -353,7 +353,7 @@ window.KPI_DATA = {
       "prev": null,
       "kpi": null,
       "monthly": [
-        null,
+        991745,
         null,
         null,
         null,
@@ -521,7 +521,11 @@ window.KPI_DATA = {
         "Tường Linh"
       ],
       "monthly": [
-        null,
+        [
+          20,
+          213149,
+          833
+        ],
         null,
         null,
         null,
@@ -552,7 +556,11 @@ window.KPI_DATA = {
         "Phan Tuấn Vũ"
       ],
       "monthly": [
-        null,
+        [
+          57,
+          265520,
+          64421
+        ],
         null,
         null,
         null,
@@ -578,7 +586,11 @@ window.KPI_DATA = {
         "Ngân Nga"
       ],
       "monthly": [
-        null,
+        [
+          24,
+          222232,
+          16946
+        ],
         null,
         null,
         null,
@@ -608,7 +620,11 @@ window.KPI_DATA = {
         "Thang Duy"
       ],
       "monthly": [
-        null,
+        [
+          52,
+          299122,
+          13991
+        ],
         null,
         null,
         null,
@@ -635,7 +651,11 @@ window.KPI_DATA = {
         "Nguyên Vũ"
       ],
       "monthly": [
-        null,
+        [
+          60,
+          602630,
+          57748
+        ],
         null,
         null,
         null,
@@ -666,7 +686,11 @@ window.KPI_DATA = {
         "Phan Thương"
       ],
       "monthly": [
-        null,
+        [
+          13,
+          103268,
+          728
+        ],
         null,
         null,
         null,
@@ -693,7 +717,11 @@ window.KPI_DATA = {
         "Duy Khánh"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          18433,
+          2858
+        ],
         null,
         null,
         null,
@@ -719,7 +747,11 @@ window.KPI_DATA = {
         "Uyển Nhi"
       ],
       "monthly": [
-        null,
+        [
+          79,
+          564826,
+          37827
+        ],
         null,
         null,
         null,
@@ -745,7 +777,11 @@ window.KPI_DATA = {
         "Đặng Sinh"
       ],
       "monthly": [
-        null,
+        [
+          3,
+          12430,
+          23222
+        ],
         null,
         null,
         null,
@@ -772,7 +808,11 @@ window.KPI_DATA = {
         "Sơn Giang"
       ],
       "monthly": [
-        null,
+        [
+          3,
+          17466,
+          86
+        ],
         null,
         null,
         null,
@@ -798,7 +838,11 @@ window.KPI_DATA = {
         "Trần Kha"
       ],
       "monthly": [
-        null,
+        [
+          83,
+          442114,
+          41105
+        ],
         null,
         null,
         null,
@@ -824,7 +868,11 @@ window.KPI_DATA = {
         "Thúy Liễu"
       ],
       "monthly": [
-        null,
+        [
+          33,
+          106280,
+          75
+        ],
         null,
         null,
         null,
@@ -848,7 +896,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          0,
+          0
+        ],
         null,
         null,
         null,
@@ -874,7 +926,11 @@ window.KPI_DATA = {
         "Ni Na"
       ],
       "monthly": [
-        null,
+        [
+          1,
+          146660,
+          0
+        ],
         null,
         null,
         null,
@@ -901,7 +957,11 @@ window.KPI_DATA = {
         "Hoài Nhiên"
       ],
       "monthly": [
-        null,
+        [
+          14,
+          47616,
+          3
+        ],
         null,
         null,
         null,
@@ -928,7 +988,11 @@ window.KPI_DATA = {
         "Như Lịch"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          2522,
+          19
+        ],
         null,
         null,
         null,
@@ -956,7 +1020,11 @@ window.KPI_DATA = {
         "Lam Yên"
       ],
       "monthly": [
-        null,
+        [
+          5,
+          27866,
+          1
+        ],
         null,
         null,
         null,
@@ -984,7 +1052,11 @@ window.KPI_DATA = {
         "Thiên Thảo"
       ],
       "monthly": [
-        null,
+        [
+          3,
+          13162,
+          0
+        ],
         null,
         null,
         null,
@@ -1014,7 +1086,11 @@ window.KPI_DATA = {
         "Thiên Ý"
       ],
       "monthly": [
-        null,
+        [
+          4,
+          10340,
+          0
+        ],
         null,
         null,
         null,
@@ -1042,7 +1118,11 @@ window.KPI_DATA = {
         "Nguyễn Long"
       ],
       "monthly": [
-        null,
+        [
+          26,
+          70717,
+          330
+        ],
         null,
         null,
         null,
@@ -1069,7 +1149,11 @@ window.KPI_DATA = {
         "Đỗ Trường"
       ],
       "monthly": [
-        null,
+        [
+          21,
+          95166,
+          4004
+        ],
         null,
         null,
         null,
@@ -1097,7 +1181,11 @@ window.KPI_DATA = {
         "Lê Bình"
       ],
       "monthly": [
-        null,
+        [
+          2,
+          2376,
+          1342
+        ],
         null,
         null,
         null,
@@ -1125,7 +1213,11 @@ window.KPI_DATA = {
         "Lê Lâm"
       ],
       "monthly": [
-        null,
+        [
+          52,
+          299670,
+          80777
+        ],
         null,
         null,
         null,
@@ -1151,7 +1243,11 @@ window.KPI_DATA = {
         "Hoàng Giáp"
       ],
       "monthly": [
-        null,
+        [
+          32,
+          70078,
+          4508
+        ],
         null,
         null,
         null,
@@ -1178,7 +1274,11 @@ window.KPI_DATA = {
         "Minh Đan"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          1798,
+          5
+        ],
         null,
         null,
         null,
@@ -1207,7 +1307,11 @@ window.KPI_DATA = {
         "Vũ Phượng"
       ],
       "monthly": [
-        null,
+        [
+          111,
+          411002,
+          29076
+        ],
         null,
         null,
         null,
@@ -1238,7 +1342,11 @@ window.KPI_DATA = {
         "Thu Nhi"
       ],
       "monthly": [
-        null,
+        [
+          91,
+          424826,
+          16072
+        ],
         null,
         null,
         null,
@@ -1264,7 +1372,11 @@ window.KPI_DATA = {
         "Cao An"
       ],
       "monthly": [
-        null,
+        [
+          124,
+          2843186,
+          48626
+        ],
         null,
         null,
         null,
@@ -1290,7 +1402,11 @@ window.KPI_DATA = {
         "Dương Lan"
       ],
       "monthly": [
-        null,
+        [
+          4,
+          146791,
+          1502
+        ],
         null,
         null,
         null,
@@ -1319,7 +1435,11 @@ window.KPI_DATA = {
         "Hà Vy"
       ],
       "monthly": [
-        null,
+        [
+          60,
+          385030,
+          36537
+        ],
         null,
         null,
         null,
@@ -1351,7 +1471,11 @@ window.KPI_DATA = {
         "P.Vinh"
       ],
       "monthly": [
-        null,
+        [
+          4,
+          28141,
+          130
+        ],
         null,
         null,
         null,
@@ -1381,7 +1505,11 @@ window.KPI_DATA = {
         "Ngọc Chi"
       ],
       "monthly": [
-        null,
+        [
+          41,
+          250375,
+          508
+        ],
         null,
         null,
         null,
@@ -1407,7 +1535,11 @@ window.KPI_DATA = {
         "Thiên Lan"
       ],
       "monthly": [
-        null,
+        [
+          47,
+          343906,
+          1719
+        ],
         null,
         null,
         null,
@@ -1433,7 +1565,11 @@ window.KPI_DATA = {
         "Ngọc Quý"
       ],
       "monthly": [
-        null,
+        [
+          55,
+          503018,
+          1191
+        ],
         null,
         null,
         null,
@@ -1459,7 +1595,11 @@ window.KPI_DATA = {
         "Như Quyên"
       ],
       "monthly": [
-        null,
+        [
+          80,
+          427113,
+          248
+        ],
         null,
         null,
         null,
@@ -1485,7 +1625,11 @@ window.KPI_DATA = {
         "Nguyễn Vy"
       ],
       "monthly": [
-        null,
+        [
+          40,
+          223864,
+          204
+        ],
         null,
         null,
         null,
@@ -1517,7 +1661,11 @@ window.KPI_DATA = {
         "Mai Phương"
       ],
       "monthly": [
-        null,
+        [
+          85,
+          377974,
+          6136
+        ],
         null,
         null,
         null,
@@ -1548,7 +1696,11 @@ window.KPI_DATA = {
         "Thanh Xuân"
       ],
       "monthly": [
-        null,
+        [
+          60,
+          384860,
+          2172
+        ],
         null,
         null,
         null,
@@ -1579,7 +1731,11 @@ window.KPI_DATA = {
         "Nguyên Nga"
       ],
       "monthly": [
-        null,
+        [
+          54,
+          439543,
+          189
+        ],
         null,
         null,
         null,
@@ -1610,7 +1766,11 @@ window.KPI_DATA = {
         "H.Mai"
       ],
       "monthly": [
-        null,
+        [
+          92,
+          528619,
+          11822
+        ],
         null,
         null,
         null,
@@ -1641,7 +1801,11 @@ window.KPI_DATA = {
         "Đình Sơn"
       ],
       "monthly": [
-        null,
+        [
+          43,
+          293480,
+          148
+        ],
         null,
         null,
         null,
@@ -1671,7 +1835,11 @@ window.KPI_DATA = {
         "Quang Thuần"
       ],
       "monthly": [
-        null,
+        [
+          34,
+          81910,
+          23
+        ],
         null,
         null,
         null,
@@ -1700,7 +1868,11 @@ window.KPI_DATA = {
         "Chí Nhân"
       ],
       "monthly": [
-        null,
+        [
+          66,
+          281909,
+          36653
+        ],
         null,
         null,
         null,
@@ -1727,7 +1899,11 @@ window.KPI_DATA = {
         "Chí Tâm"
       ],
       "monthly": [
-        null,
+        [
+          50,
+          214241,
+          55353
+        ],
         null,
         null,
         null,
@@ -1756,7 +1932,11 @@ window.KPI_DATA = {
         "Đình Tuyên"
       ],
       "monthly": [
-        null,
+        [
+          40,
+          268164,
+          15638
+        ],
         null,
         null,
         null,
@@ -1783,7 +1963,11 @@ window.KPI_DATA = {
         "Phương Nam"
       ],
       "monthly": [
-        null,
+        [
+          46,
+          114848,
+          3813
+        ],
         null,
         null,
         null,
@@ -1813,7 +1997,11 @@ window.KPI_DATA = {
         "Nghi Thạo"
       ],
       "monthly": [
-        null,
+        [
+          128,
+          584444,
+          568
+        ],
         null,
         null,
         null,
@@ -1843,7 +2031,11 @@ window.KPI_DATA = {
         "Quỳnh Anh"
       ],
       "monthly": [
-        null,
+        [
+          110,
+          181180,
+          6
+        ],
         null,
         null,
         null,
@@ -1874,7 +2066,11 @@ window.KPI_DATA = {
         "Tiểu Bảo"
       ],
       "monthly": [
-        null,
+        [
+          57,
+          156402,
+          117
+        ],
         null,
         null,
         null,
@@ -1903,7 +2099,11 @@ window.KPI_DATA = {
         "Thanh Quyết"
       ],
       "monthly": [
-        null,
+        [
+          80,
+          319053,
+          27
+        ],
         null,
         null,
         null,
@@ -1931,7 +2131,11 @@ window.KPI_DATA = {
         "Nam Hương"
       ],
       "monthly": [
-        null,
+        [
+          121,
+          564304,
+          105
+        ],
         null,
         null,
         null,
@@ -1963,7 +2167,11 @@ window.KPI_DATA = {
         "Thanh Khang"
       ],
       "monthly": [
-        null,
+        [
+          13,
+          42753,
+          0
+        ],
         null,
         null,
         null,
@@ -1992,7 +2200,11 @@ window.KPI_DATA = {
         "Thành Long"
       ],
       "monthly": [
-        null,
+        [
+          161,
+          1102433,
+          3
+        ],
         null,
         null,
         null,
@@ -2021,7 +2233,11 @@ window.KPI_DATA = {
         "Lạc Xuân"
       ],
       "monthly": [
-        null,
+        [
+          39,
+          168674,
+          192
+        ],
         null,
         null,
         null,
@@ -2050,7 +2266,11 @@ window.KPI_DATA = {
         "Thanh Tuyền"
       ],
       "monthly": [
-        null,
+        [
+          49,
+          180182,
+          1357
+        ],
         null,
         null,
         null,
@@ -2074,7 +2294,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          8,
+          0,
+          0
+        ],
         null,
         null,
         null,
@@ -2103,7 +2327,11 @@ window.KPI_DATA = {
         "Lê Hồng Khánh"
       ],
       "monthly": [
-        null,
+        [
+          1,
+          5868,
+          12
+        ],
         null,
         null,
         null,
@@ -2129,7 +2357,11 @@ window.KPI_DATA = {
         "Minh Hy"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          1164,
+          0
+        ],
         null,
         null,
         null,
@@ -2153,7 +2385,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          11654,
+          164
+        ],
         null,
         null,
         null,
@@ -2180,7 +2416,11 @@ window.KPI_DATA = {
         "Đỗ Tuấn"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          15376,
+          343
+        ],
         null,
         null,
         null,
@@ -2204,7 +2444,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          1094,
+          0
+        ],
         null,
         null,
         null,
@@ -2228,7 +2472,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          985,
+          0
+        ],
         null,
         null,
         null,
@@ -2252,7 +2500,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          695,
+          0
+        ],
         null,
         null,
         null,
@@ -2276,7 +2528,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          144,
+          0
+        ],
         null,
         null,
         null,
@@ -2300,7 +2556,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          1114,
+          1
+        ],
         null,
         null,
         null,
@@ -2324,7 +2584,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          1,
+          302,
+          0
+        ],
         null,
         null,
         null,
@@ -2348,7 +2612,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          1885,
+          0
+        ],
         null,
         null,
         null,
@@ -2372,7 +2640,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          417,
+          0
+        ],
         null,
         null,
         null,
@@ -2396,7 +2668,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          110,
+          0
+        ],
         null,
         null,
         null,
@@ -2420,7 +2696,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          229,
+          1
+        ],
         null,
         null,
         null,
@@ -2444,7 +2724,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          31,
+          0
+        ],
         null,
         null,
         null,
@@ -2468,7 +2752,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          128,
+          0
+        ],
         null,
         null,
         null,
@@ -2492,7 +2780,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          8224,
+          0
+        ],
         null,
         null,
         null,
@@ -2516,7 +2808,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          871,
+          0
+        ],
         null,
         null,
         null,
@@ -2540,7 +2836,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          1862,
+          0
+        ],
         null,
         null,
         null,
@@ -2564,7 +2864,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          26715,
+          0
+        ],
         null,
         null,
         null,
@@ -2588,7 +2892,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          756,
+          0
+        ],
         null,
         null,
         null,
@@ -2612,7 +2920,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          0,
+          0
+        ],
         null,
         null,
         null,
@@ -2636,7 +2948,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          0,
+          0
+        ],
         null,
         null,
         null,
@@ -2660,7 +2976,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          18,
+          0
+        ],
         null,
         null,
         null,
@@ -2684,7 +3004,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          707,
+          0
+        ],
         null,
         null,
         null,
@@ -2713,7 +3037,11 @@ window.KPI_DATA = {
         "Quỳnh Trân"
       ],
       "monthly": [
-        null,
+        [
+          35,
+          45498,
+          0
+        ],
         null,
         null,
         null,
@@ -2737,7 +3065,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          52,
+          0
+        ],
         null,
         null,
         null,
@@ -2761,7 +3093,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          134,
+          0
+        ],
         null,
         null,
         null,
@@ -2785,7 +3121,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          1533,
+          0
+        ],
         null,
         null,
         null,
@@ -2809,7 +3149,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          1836,
+          0
+        ],
         null,
         null,
         null,
@@ -2833,7 +3177,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          19789,
+          0
+        ],
         null,
         null,
         null,
@@ -2857,7 +3205,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          0,
+          0
+        ],
         null,
         null,
         null,
@@ -2881,7 +3233,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          354,
+          0
+        ],
         null,
         null,
         null,
@@ -2905,7 +3261,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          1736,
+          0
+        ],
         null,
         null,
         null,
@@ -2929,7 +3289,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          1839,
+          0
+        ],
         null,
         null,
         null,
@@ -2960,7 +3324,11 @@ window.KPI_DATA = {
         "Nguyễn Hương"
       ],
       "monthly": [
-        null,
+        [
+          1,
+          13024,
+          55
+        ],
         null,
         null,
         null,
@@ -2984,7 +3352,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          422,
+          0
+        ],
         null,
         null,
         null,
@@ -3008,7 +3380,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          0,
+          0
+        ],
         null,
         null,
         null,
@@ -3032,7 +3408,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          120,
+          0
+        ],
         null,
         null,
         null,
@@ -3056,7 +3436,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          6327,
+          68
+        ],
         null,
         null,
         null,
@@ -3080,7 +3464,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          1184,
+          0
+        ],
         null,
         null,
         null,
@@ -3104,7 +3492,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          1,
+          709,
+          0
+        ],
         null,
         null,
         null,
@@ -3128,7 +3520,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          196,
+          0
+        ],
         null,
         null,
         null,
@@ -3152,7 +3548,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          0,
+          0
+        ],
         null,
         null,
         null,
@@ -3184,7 +3584,11 @@ window.KPI_DATA = {
         "Trinh Nguyễn"
       ],
       "monthly": [
-        null,
+        [
+          38,
+          192072,
+          220
+        ],
         null,
         null,
         null,
@@ -3213,7 +3617,11 @@ window.KPI_DATA = {
         "Quảng Hà"
       ],
       "monthly": [
-        null,
+        [
+          8,
+          31689,
+          10
+        ],
         null,
         null,
         null,
@@ -3242,7 +3650,11 @@ window.KPI_DATA = {
         "Thủy Lê"
       ],
       "monthly": [
-        null,
+        [
+          9,
+          46181,
+          0
+        ],
         null,
         null,
         null,
@@ -3272,7 +3684,11 @@ window.KPI_DATA = {
         "Tiffany Trần"
       ],
       "monthly": [
-        null,
+        [
+          50,
+          226332,
+          0
+        ],
         null,
         null,
         null,
@@ -3301,7 +3717,11 @@ window.KPI_DATA = {
         "Thùy Dung P"
       ],
       "monthly": [
-        null,
+        [
+          41,
+          181479,
+          31
+        ],
         null,
         null,
         null,
@@ -3329,7 +3749,11 @@ window.KPI_DATA = {
         "Quang Hải"
       ],
       "monthly": [
-        null,
+        [
+          76,
+          299063,
+          4
+        ],
         null,
         null,
         null,
@@ -3356,7 +3780,11 @@ window.KPI_DATA = {
         "Nhật Hoàng"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          0,
+          0
+        ],
         null,
         null,
         null,
@@ -3386,7 +3814,11 @@ window.KPI_DATA = {
         "Tâm Minh"
       ],
       "monthly": [
-        null,
+        [
+          93,
+          316242,
+          21864
+        ],
         null,
         null,
         null,
@@ -3415,7 +3847,11 @@ window.KPI_DATA = {
         "Văn Khoa"
       ],
       "monthly": [
-        null,
+        [
+          130,
+          539007,
+          41851
+        ],
         null,
         null,
         null,
@@ -3446,7 +3882,11 @@ window.KPI_DATA = {
         "Phước Đạt"
       ],
       "monthly": [
-        null,
+        [
+          97,
+          299036,
+          14590
+        ],
         null,
         null,
         null,
@@ -3477,7 +3917,11 @@ window.KPI_DATA = {
         "H.G"
       ],
       "monthly": [
-        null,
+        [
+          77,
+          300682,
+          2414
+        ],
         null,
         null,
         null,
@@ -3503,7 +3947,11 @@ window.KPI_DATA = {
         "Bảo Hoàng"
       ],
       "monthly": [
-        null,
+        [
+          94,
+          317309,
+          1801
+        ],
         null,
         null,
         null,
@@ -3529,7 +3977,11 @@ window.KPI_DATA = {
         "Trí Đỗ"
       ],
       "monthly": [
-        null,
+        [
+          156,
+          677732,
+          40903
+        ],
         null,
         null,
         null,
@@ -3559,7 +4011,11 @@ window.KPI_DATA = {
         "Mỹ Quyên"
       ],
       "monthly": [
-        null,
+        [
+          30,
+          90834,
+          33
+        ],
         null,
         null,
         null,
@@ -3591,7 +4047,11 @@ window.KPI_DATA = {
         "Thúy Hằng"
       ],
       "monthly": [
-        null,
+        [
+          38,
+          155054,
+          3448
+        ],
         null,
         null,
         null,
@@ -3620,7 +4080,11 @@ window.KPI_DATA = {
         "Hà Ánh"
       ],
       "monthly": [
-        null,
+        [
+          32,
+          147898,
+          383
+        ],
         null,
         null,
         null,
@@ -3651,7 +4115,11 @@ window.KPI_DATA = {
         "Bích Thanh"
       ],
       "monthly": [
-        null,
+        [
+          61,
+          152794,
+          238
+        ],
         null,
         null,
         null,
@@ -3682,7 +4150,11 @@ window.KPI_DATA = {
         "Bùi Ngọc Long A"
       ],
       "monthly": [
-        null,
+        [
+          39,
+          183714,
+          15846
+        ],
         null,
         null,
         null,
@@ -3708,7 +4180,11 @@ window.KPI_DATA = {
         "Thanh Nam"
       ],
       "monthly": [
-        null,
+        [
+          30,
+          271294,
+          357
+        ],
         null,
         null,
         null,
@@ -3737,7 +4213,11 @@ window.KPI_DATA = {
         "Khương Nha"
       ],
       "monthly": [
-        null,
+        [
+          44,
+          99485,
+          18370
+        ],
         null,
         null,
         null,
@@ -3766,7 +4246,11 @@ window.KPI_DATA = {
         "Vũ Thơ"
       ],
       "monthly": [
-        null,
+        [
+          61,
+          105206,
+          7
+        ],
         null,
         null,
         null,
@@ -3793,7 +4277,11 @@ window.KPI_DATA = {
         "Kim Chung"
       ],
       "monthly": [
-        null,
+        [
+          8,
+          14244,
+          6
+        ],
         null,
         null,
         null,
@@ -3823,7 +4311,11 @@ window.KPI_DATA = {
         "Liên Châu"
       ],
       "monthly": [
-        null,
+        [
+          57,
+          158479,
+          22090
+        ],
         null,
         null,
         null,
@@ -3852,7 +4344,11 @@ window.KPI_DATA = {
         "Đình Huy"
       ],
       "monthly": [
-        null,
+        [
+          52,
+          479594,
+          55097
+        ],
         null,
         null,
         null,
@@ -3881,7 +4377,11 @@ window.KPI_DATA = {
         "Khắc Hiếu"
       ],
       "monthly": [
-        null,
+        [
+          63,
+          352787,
+          37126
+        ],
         null,
         null,
         null,
@@ -3910,7 +4410,11 @@ window.KPI_DATA = {
         "Tuyến Phan"
       ],
       "monthly": [
-        null,
+        [
+          153,
+          706976,
+          97169
+        ],
         null,
         null,
         null,
@@ -3939,7 +4443,11 @@ window.KPI_DATA = {
         "Mai Hà"
       ],
       "monthly": [
-        null,
+        [
+          89,
+          378084,
+          33
+        ],
         null,
         null,
         null,
@@ -3965,7 +4473,11 @@ window.KPI_DATA = {
         "Hải Triều"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          553,
+          40
+        ],
         null,
         null,
         null,
@@ -3994,7 +4506,11 @@ window.KPI_DATA = {
         "Tuệ Nguyễn"
       ],
       "monthly": [
-        null,
+        [
+          37,
+          152896,
+          104
+        ],
         null,
         null,
         null,
@@ -4022,7 +4538,11 @@ window.KPI_DATA = {
         "Lê Đăng Ngọc"
       ],
       "monthly": [
-        null,
+        [
+          43,
+          130363,
+          4402
+        ],
         null,
         null,
         null,
@@ -4053,7 +4573,11 @@ window.KPI_DATA = {
         "Thu Hằng"
       ],
       "monthly": [
-        null,
+        [
+          87,
+          568401,
+          8994
+        ],
         null,
         null,
         null,
@@ -4084,7 +4608,11 @@ window.KPI_DATA = {
         "Phan Hậu"
       ],
       "monthly": [
-        null,
+        [
+          71,
+          437970,
+          61137
+        ],
         null,
         null,
         null,
@@ -4113,7 +4641,11 @@ window.KPI_DATA = {
         "Lê Hiệp"
       ],
       "monthly": [
-        null,
+        [
+          27,
+          61377,
+          474
+        ],
         null,
         null,
         null,
@@ -4140,7 +4672,11 @@ window.KPI_DATA = {
         "Trần Cường"
       ],
       "monthly": [
-        null,
+        [
+          55,
+          414710,
+          74109
+        ],
         null,
         null,
         null,
@@ -4169,7 +4705,11 @@ window.KPI_DATA = {
         "Như Phong"
       ],
       "monthly": [
-        null,
+        [
+          85,
+          456693,
+          59909
+        ],
         null,
         null,
         null,
@@ -4196,7 +4736,11 @@ window.KPI_DATA = {
         "K.Hoan"
       ],
       "monthly": [
-        null,
+        [
+          20,
+          172752,
+          2751
+        ],
         null,
         null,
         null,
@@ -4225,7 +4769,11 @@ window.KPI_DATA = {
         "Tân Kỳ"
       ],
       "monthly": [
-        null,
+        [
+          15,
+          47932,
+          741
+        ],
         null,
         null,
         null,
@@ -4255,7 +4803,11 @@ window.KPI_DATA = {
         "Minh Hải"
       ],
       "monthly": [
-        null,
+        [
+          27,
+          105921,
+          23785
+        ],
         null,
         null,
         null,
@@ -4282,7 +4834,11 @@ window.KPI_DATA = {
         "Thu Giang"
       ],
       "monthly": [
-        null,
+        [
+          55,
+          134751,
+          1615
+        ],
         null,
         null,
         null,
@@ -4306,7 +4862,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          106,
+          263356,
+          156
+        ],
         null,
         null,
         null,
@@ -4332,7 +4892,11 @@ window.KPI_DATA = {
         "Tuấn Minh"
       ],
       "monthly": [
-        null,
+        [
+          1,
+          129498,
+          23653
+        ],
         null,
         null,
         null,
@@ -4362,7 +4926,11 @@ window.KPI_DATA = {
         "Nguyễn Phúc"
       ],
       "monthly": [
-        null,
+        [
+          50,
+          150843,
+          12736
+        ],
         null,
         null,
         null,
@@ -4393,7 +4961,11 @@ window.KPI_DATA = {
         "Bùi Ngọc Long A"
       ],
       "monthly": [
-        null,
+        [
+          39,
+          183714,
+          15846
+        ],
         null,
         null,
         null,
@@ -4423,7 +4995,11 @@ window.KPI_DATA = {
         "Hoàng Sơn"
       ],
       "monthly": [
-        null,
+        [
+          14,
+          30288,
+          113
+        ],
         null,
         null,
         null,
@@ -4451,7 +5027,11 @@ window.KPI_DATA = {
         "Mạnh Cường"
       ],
       "monthly": [
-        null,
+        [
+          61,
+          222583,
+          2477
+        ],
         null,
         null,
         null,
@@ -4480,7 +5060,11 @@ window.KPI_DATA = {
         "Ngọc Hân"
       ],
       "monthly": [
-        null,
+        [
+          57,
+          127356,
+          7335
+        ],
         null,
         null,
         null,
@@ -4508,7 +5092,11 @@ window.KPI_DATA = {
         "N.Tú"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          14050,
+          549
+        ],
         null,
         null,
         null,
@@ -4534,7 +5122,11 @@ window.KPI_DATA = {
         "Bá Cường"
       ],
       "monthly": [
-        null,
+        [
+          29,
+          56531,
+          2517
+        ],
         null,
         null,
         null,
@@ -4560,7 +5152,11 @@ window.KPI_DATA = {
         "Nhân Lê"
       ],
       "monthly": [
-        null,
+        [
+          53,
+          160358,
+          18254
+        ],
         null,
         null,
         null,
@@ -4588,7 +5184,11 @@ window.KPI_DATA = {
         "Phạm Anh"
       ],
       "monthly": [
-        null,
+        [
+          25,
+          41030,
+          1461
+        ],
         null,
         null,
         null,
@@ -4614,7 +5214,11 @@ window.KPI_DATA = {
         "Hải Phong"
       ],
       "monthly": [
-        null,
+        [
+          81,
+          158175,
+          6551
+        ],
         null,
         null,
         null,
@@ -4645,7 +5249,11 @@ window.KPI_DATA = {
         "Đình Tuyển"
       ],
       "monthly": [
-        null,
+        [
+          18,
+          60665,
+          179
+        ],
         null,
         null,
         null,
@@ -4671,7 +5279,11 @@ window.KPI_DATA = {
       ],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          7,
+          25744,
+          466
+        ],
         null,
         null,
         null,
@@ -4703,7 +5315,11 @@ window.KPI_DATA = {
         "Gia Bách"
       ],
       "monthly": [
-        null,
+        [
+          66,
+          451945,
+          24294
+        ],
         null,
         null,
         null,
@@ -4731,7 +5347,11 @@ window.KPI_DATA = {
         "Bắc Bình"
       ],
       "monthly": [
-        null,
+        [
+          17,
+          59984,
+          569
+        ],
         null,
         null,
         null,
@@ -4759,7 +5379,11 @@ window.KPI_DATA = {
         "Trần Ngọc"
       ],
       "monthly": [
-        null,
+        [
+          35,
+          263395,
+          7079
+        ],
         null,
         null,
         null,
@@ -4788,7 +5412,11 @@ window.KPI_DATA = {
         "Xuân Phúc"
       ],
       "monthly": [
-        null,
+        [
+          36,
+          275024,
+          12040
+        ],
         null,
         null,
         null,
@@ -4816,7 +5444,11 @@ window.KPI_DATA = {
         "Thanh Duy"
       ],
       "monthly": [
-        null,
+        [
+          47,
+          273264,
+          4299
+        ],
         null,
         null,
         null,
@@ -4844,7 +5476,11 @@ window.KPI_DATA = {
         "Nguyễn Trung"
       ],
       "monthly": [
-        null,
+        [
+          11,
+          82431,
+          1141
+        ],
         null,
         null,
         null,
@@ -4870,7 +5506,11 @@ window.KPI_DATA = {
         "Bách Hỷ"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          678,
+          0
+        ],
         null,
         null,
         null,
@@ -4896,7 +5536,11 @@ window.KPI_DATA = {
         "Duy Tân"
       ],
       "monthly": [
-        null,
+        [
+          20,
+          50972,
+          1225
+        ],
         null,
         null,
         null,
@@ -4922,7 +5566,11 @@ window.KPI_DATA = {
         "Thanh Quân"
       ],
       "monthly": [
-        null,
+        [
+          18,
+          73364,
+          109
+        ],
         null,
         null,
         null,
@@ -4949,7 +5597,11 @@ window.KPI_DATA = {
         "Gia Bình"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          3267,
+          89
+        ],
         null,
         null,
         null,
@@ -4976,7 +5628,11 @@ window.KPI_DATA = {
         "Trung Chuyên"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          4748,
+          2
+        ],
         null,
         null,
         null,
@@ -5005,7 +5661,11 @@ window.KPI_DATA = {
         "Lâm Viên"
       ],
       "monthly": [
-        null,
+        [
+          29,
+          114483,
+          4115
+        ],
         null,
         null,
         null,
@@ -5033,7 +5693,11 @@ window.KPI_DATA = {
         "Bá Duy"
       ],
       "monthly": [
-        null,
+        [
+          44,
+          107409,
+          14765
+        ],
         null,
         null,
         null,
@@ -5060,7 +5724,11 @@ window.KPI_DATA = {
         "Thiện Nhân"
       ],
       "monthly": [
-        null,
+        [
+          1,
+          10594,
+          164
+        ],
         null,
         null,
         null,
@@ -5084,7 +5752,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          0,
+          1794,
+          46
+        ],
         null,
         null,
         null,
@@ -5110,7 +5782,11 @@ window.KPI_DATA = {
         "Hoàng Bình"
       ],
       "monthly": [
-        null,
+        [
+          11,
+          21666,
+          3818
+        ],
         null,
         null,
         null,
@@ -5134,7 +5810,11 @@ window.KPI_DATA = {
       "codes": [],
       "aliases": [],
       "monthly": [
-        null,
+        [
+          1,
+          861,
+          0
+        ],
         null,
         null,
         null,
@@ -5160,7 +5840,11 @@ window.KPI_DATA = {
         "Thế Quang"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          2188,
+          51
+        ],
         null,
         null,
         null,
@@ -5190,7 +5874,11 @@ window.KPI_DATA = {
         "Quế Hà"
       ],
       "monthly": [
-        null,
+        [
+          31,
+          120468,
+          411
+        ],
         null,
         null,
         null,
@@ -5219,7 +5907,11 @@ window.KPI_DATA = {
         "Hoàng Trọng"
       ],
       "monthly": [
-        null,
+        [
+          17,
+          69488,
+          2642
+        ],
         null,
         null,
         null,
@@ -5247,7 +5939,11 @@ window.KPI_DATA = {
         "Đức Huy"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          3081,
+          58
+        ],
         null,
         null,
         null,
@@ -5275,7 +5971,11 @@ window.KPI_DATA = {
         "Trần Hiếu"
       ],
       "monthly": [
-        null,
+        [
+          25,
+          77152,
+          654
+        ],
         null,
         null,
         null,
@@ -5304,7 +6004,11 @@ window.KPI_DATA = {
         "Thiên Ân"
       ],
       "monthly": [
-        null,
+        [
+          49,
+          151132,
+          50
+        ],
         null,
         null,
         null,
@@ -5330,7 +6034,11 @@ window.KPI_DATA = {
         "Trần Bích Ngân"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          1208,
+          32
+        ],
         null,
         null,
         null,
@@ -5356,7 +6064,11 @@ window.KPI_DATA = {
         "Hữu Tú"
       ],
       "monthly": [
-        null,
+        [
+          62,
+          156440,
+          13006
+        ],
         null,
         null,
         null,
@@ -5382,7 +6094,11 @@ window.KPI_DATA = {
         "Kỳ Nam"
       ],
       "monthly": [
-        null,
+        [
+          0,
+          307334,
+          0
+        ],
         null,
         null,
         null,
@@ -5397,6 +6113,15 @@ window.KPI_DATA = {
       ]
     }
   ],
-  "updatedAt": null,
-  "log": []
+  "updatedAt": "2026-12-02T05:34:10.782670+00:00",
+  "log": [
+    {
+      "at": "2026-12-02T05:32:25.558227+00:00",
+      "action": "Cập nhật T11/2026 · số bài, video, pageview PV & chuyên mục"
+    },
+    {
+      "at": "2026-12-02T05:34:10.782670+00:00",
+      "action": "Cập nhật T11/2026 · số bài, video, pageview PV & chuyên mục"
+    }
+  ]
 };
