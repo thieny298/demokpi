@@ -365,12 +365,12 @@
 
   async function parseArticles(wb) {
     const rows = await wb.first()
-    const head = findRow(rows, row => row.some(c => /số lượng tác giả/i.test(String(c || ''))))
+    const head = findRow(rows, row => row.some(c => /số lượng tác giả/i.test(String(c || '').trim())))
     if (head < 0) throw new Error('File danh sách tin bài thiếu cột "Số lượng tác giả"')
     const h = rows[head]
     const idx = name => h.findIndex(c => c != null && normName(c) === normName(name))
     const cAuthors = h.findIndex(c => /tác giả$/i.test(String(c || '').trim()) && !/số lượng/i.test(String(c || '')))
-    const cCount = h.findIndex(c => /số lượng tác giả/i.test(String(c || '')))
+    const cCount = h.findIndex(c => /số lượng tác giả/i.test(String(c || '').trim()))
     const cViews = h.findIndex(c => /views total/i.test(String(c || '')))
     if (cCount < 0 || cViews < 0 || cAuthors < 0) throw new Error('File tin bài thiếu cột "Tác giả", "Số lượng tác giả" hoặc "Views Total"')
     const deduct = {}
