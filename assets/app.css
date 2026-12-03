@@ -1027,3 +1027,31 @@ body.has-modal { overflow: hidden; }
   .rp-head-wrap .seg { margin-left: 0; width: 100%; }
   .rp-head-wrap .seg__btn { flex: 1; }
 }
+
+/* --- Báo cáo tháng (vòng 2) --- */
+.rp-bar__name { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.rp-bar__name .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-bar__name small { font-size: 11.5px; font-weight: 500; color: var(--text-3); margin-top: 1px; }
+.rp-quality { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: center; }
+.rp-donut { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+.rp-donut__num { font-size: 20px; font-weight: 800; fill: var(--text); font-family: inherit; }
+.rp-donut__sub { font-size: 10px; font-weight: 600; fill: var(--text-3); font-family: inherit; }
+.rp-legend { display: grid; }
+.rp-q__label { display: flex; flex-direction: column; line-height: 1.3; }
+.rp-q__label small { font-size: 11.5px; font-weight: 500; color: var(--text-3); margin-top: 2px; }
+.rp-q__val { font-size: 20px; }
+.rp-note { padding: 0 16px 4px; }
+.rp-cmp--sm { font-size: 12.5px; }
+.rp-cmp--sm .select { height: 30px; font-size: 12.5px; }
+button.card__more { width: 100%; border: 0; background: none; font: inherit; cursor: pointer; }
+.chart__bar--cur { fill: var(--primary); }
+.chart__bar--cur.is-sel { fill: var(--primary-700); }
+.chart__bar--cmp { fill: var(--primary-100); }
+.legend__sw--cur { background: var(--primary); }
+.legend__sw--pair { background: var(--primary-100); }
+@media (max-width: 640px) {
+  .rp-quality { grid-template-columns: 1fr; gap: 12px; }
+  .rp-donut { max-width: 180px; }
+}
+.card__head .rp-cmp { margin-left: auto; }
+@media (max-width: 640px) { .card__head .rp-cmp { margin-left: 0; } }
