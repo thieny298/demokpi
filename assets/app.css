@@ -1233,3 +1233,8 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
 .rp-cat__rows::-webkit-scrollbar-thumb, .table-wrap::-webkit-scrollbar-thumb { background: #e3e9ef; border-radius: 4px; }
 .rp-cat__rows::-webkit-scrollbar-thumb:hover, .table-wrap::-webkit-scrollbar-thumb:hover { background: #cfd8e1; }
 .rp-cat__rows::-webkit-scrollbar-button, .table-wrap::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+.rp-tabrow { padding: 14px 16px 14px; }
+.col-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; } .col-stack > .card { margin: 0; }
+.col-stack .ut-table th, .col-stack .ut-table td { padding-left: 5px; padding-right: 5px; font-size: 12.5px; } .col-stack .ut-table th { font-size: 10.5px; }
+.col-stack .ut-table th:first-child, .col-stack .ut-table td:first-child { padding-left: 12px; }
+.col-stack .ut-table th:first-child, .col-stack .ut-table td:first-child { padding-left: 8px; }

@@ -1202,22 +1202,23 @@
     const uBai = (data, from, to) => { const v = catOf(data, u.id, 'bai', from, to); return v != null ? v : baiOf(data, u.id, from, to) }
     const baiCum = uBai(D(), 0, m), pBaiCum = C() ? uBai(C(), 0, m) : null
     const tierCur = ['bai', 'b100k', 'b1k'].map(k => catOf(D(), u.id, k, 0, m)), tierPrev = C() ? ['bai', 'b100k', 'b1k'].map(k => catOf(C(), u.id, k, 0, m)) : [null, null, null]
-    const tierBlock = (() => {
+    let monthTable = ''
+    const tierCard = (() => {
       const [t, a, c] = tierCur
       if (t == null || a == null || c == null || !t) return ''
       const [pt, pa, pc] = tierPrev
       const hasP = pt != null && pa != null && pc != null
-      const segs = [
-        { l: 'Trên 100K', v: a, p: hasP ? pa : null, g: GRAD.good, up: true },
-        { l: '1K – 100K', v: Math.max(0, t - a - c), p: hasP ? Math.max(0, pt - pa - pc) : null, g: GRAD.primary, up: true },
-        { l: 'Dưới 1K', v: c, p: hasP ? pc : null, g: GRAD.warn, up: false }
+      const parts = [
+        { label: 'Trên 100K pageviews', v: a, p: hasP ? pa : null, color: 'url(#dg-good)', css: GRAD.good },
+        { label: 'Từ 1K đến 100K', v: Math.max(0, t - a - c), p: hasP ? Math.max(0, pt - pa - pc) : null, color: 'url(#dg-primary)', css: GRAD.primary },
+        { label: 'Dưới 1K pageviews', v: c, p: hasP ? pc : null, color: 'url(#dg-warn)', css: GRAD.warn }
       ]
-      return '<div class="ut-line"><div class="ut-line__head"><span class="ut-line__lbl">Tin bài theo mức pageviews</span><span class="ut-line__src">theo Báo cáo tháng</span></div>' +
-        '<div class="ut-stack">' + segs.map(x => x.v ? '<span style="width:' + (x.v / t * 100).toFixed(2) + '%;background:' + x.g + '" title="' + x.l + ': ' + full(x.v) + ' bài"></span>' : '').join('') + '</div>' +
-        '<div class="ut-tiers">' + segs.map(x => {
-          const d = x.p != null ? x.v - x.p : null
-          return '<div class="ut-tier"><span class="ut-tier__lbl"><i style="background:' + x.g + '"></i>' + x.l + '</span><b class="num">' + full(x.v) + ' bài</b><small class="num">' + nf1.format(x.v / t * 100) + '%' + (x.p != null ? ' · cùng kỳ ' + full(x.p) + (d ? ' <em class="' + ((d > 0) === x.up ? 'good' : 'bad') + '">' + (d > 0 ? '▲' : '▼') + full(Math.abs(d)) + '</em>' : '') : '') + '</small></div>'
-        }).join('') + '</div></div>'
+      const pctOf = (n, tt) => tt ? nf1.format(n / tt * 100) + '%' : '—'
+      const pLbl = m === 0 && C() && C().period && C().period.months ? C().period.months[0].label : 'Cùng kỳ ' + S.cmpYear
+      return '<section class="card"><div class="card__head"><div class="card__title">' + icon('file') + '<div class="card__ttl"><span class="card__name">Tin bài theo mức pageviews</span><span class="card__when">' + full(t) + ' bài · ' + (m === 0 ? esc(months()[0].label) : 'lũy kế đến ' + esc(months()[m].label)) + ' · theo Báo cáo tháng</span></div></div></div>' +
+        '<div class="card__body rp-quality">' + donut(parts, full(t), 'tin bài') +
+        '<div class="rp-legend">' + parts.map((x, i) => '<div class="rp-q" data-arc="' + i + '"><span class="rp-q__sw" style="background:' + x.css + '"></span><span class="rp-q__label">' + x.label + '<small>' + (x.p != null ? esc(pLbl) + ': ' + full(x.p) + ' bài (' + pctOf(x.p, pt) + ')' : '&nbsp;') + '</small></span>' +
+          '<span class="rp-q__val num">' + pctOf(x.v, t) + '<small class="u">' + full(x.v) + ' bài</small></span></div>').join('') + '</div></div></section>'
     })()
     const pvPrevCum = cu ? sumTo(cu.monthly, m) : null
     const cmpLine = (label, v, p, unitTxt, maxV) => '<div class="ut-line"><div class="ut-line__head"><span class="ut-line__lbl">' + label + '</span>' + (p ? (d => '<span class="rp-badge rp-badge--' + (d >= 0 ? 'up' : 'down') + ' num">' + (d >= 0 ? '▲ ' : '▼ ') + nf1.format(Math.abs(d)) + '%</span>')(pctChg(v, p)) : '') + '</div>' +
@@ -1248,6 +1249,7 @@
         (isMedia ? '' : '<td class="r num muted">' + full(unitPVMonth(u, i)) + '</td>') + '</tr>'
     }).join('')
     const nCols = 2 + (cu ? 1 : 0) + (isMedia ? 0 : 2) + (hasKpi ? 1 : 0)
+    monthTable = '<section class="card ' + (isMedia ? 'span-12' : tierCard ? '' : 'span-7') + '"><div class="card__head"><div class="card__title">' + icon('calendar') + 'Chi tiết tháng</div>' + (cu ? '<div class="card__meta">dòng nhỏ = cùng kỳ KPI ' + S.cmpYear + '</div>' : '') + '</div><div class="table-wrap" style="margin-top:10px"><table class="table ut-table"><thead><tr><th>Tháng</th><th class="r">' + (isMedia ? 'Playtime' : 'Pageviews') + '</th>' + (cu ? '<th class="r">± cùng kỳ</th>' : '') + (isMedia ? '' : '<th class="r">Tin bài</th>') + (hasKpi ? '<th class="r">Dư/thiếu</th>' : '') + (isMedia ? '' : '<th class="r">PV đóng góp</th>') + '</tr></thead><tbody>' + (monthsRows || '<tr><td colspan="' + nCols + '" class="empty">Chưa có dữ liệu</td></tr>') + '</tbody></table></div></section>'
     return monthChips() +
       '<div class="head"><h1 class="head__title">' + esc(uName(u)) + '</h1><div class="head__sub"><span class="tag tag--primary">' + typeLabel + '</span><span class="tag tag--' + s.st + '">' + statusText[s.st] + '</span></div></div>' +
       '<div class="grid grid--dash">' +
@@ -1258,7 +1260,7 @@
       '<div class="ut-cmp__ttl">So với cùng kỳ' + (C() ? ' KPI ' + S.cmpYear : '') + '<span class="ut-cmp__leg"><i class="ut-sw"></i>Lũy kế kỳ này' + (C() ? '<i class="ut-sw ut-sw--prev"></i>Cùng kỳ' : '') + '</span></div>' +
       cmpLine(isMedia ? 'Playtime' : 'Pageviews', s.cum, pvPrevCum, '', Math.max(1, s.cum, pvPrevCum || 0)) +
       (isMedia || baiCum == null ? '' : cmpLine('Tin bài', baiCum, pBaiCum, 'bài', Math.max(1, baiCum, pBaiCum || 0))) +
-      (isMedia ? '' : tierBlock) +
+
       (isMedia ? '' : '<div class="ut-line"><div class="ut-line__head"><span class="ut-line__lbl">Đóng góp từ phóng viên</span><span class="num ut-line__pc">' + pctTxt(share) + '</span></div><div class="ut-line__row"><span class="ut-line__bars"><span class="ut-line__bar ut-line__bar--share"><span style="width:' + Math.min(100, share).toFixed(2) + '%"></span></span></span><span class="ut-line__num num"><b>' + full(pvCum) + '</b><small>pageviews</small></span></div></div>') +
       '</div></section>' +
       '<section class="card span-7"><div class="card__head card__head--rank rp-head-wrap"><div class="card__title">' + icon('up') + 'Theo tháng</div>' +
@@ -1266,10 +1268,11 @@
         (utTab === 'bai'
           ? pairChart(baiArr, m, { cmp: pBaiArr, cmpLabel: 'Cùng kỳ KPI ' + S.cmpYear, unitLabel: 'bài' })
           : pairChart(u.monthly, m, { kpiM: s.kpiM || 0, cmp: cu ? cu.monthly : null, cmpLabel: 'Cùng kỳ KPI ' + S.cmpYear, unitLabel })) + '</div></section>' +
-      (isMedia ? '' : '<section class="card span-5"><div class="card__head"><div class="card__title">' + icon('users') + 'Phóng viên</div><div class="card__meta">' + reps.length + ' PV' + (ctvFree.length ? ' · ' + ctvFree.length + ' CTV' : '') + '</div></div><div class="list" style="margin-top:6px">' +
+      (isMedia ? '' : tierCard ? '<div class="span-5 col-stack">' + tierCard + monthTable + '</div>' : '') +
+      (isMedia ? '' : '<section class="card ' + (tierCard ? 'span-7' : 'span-5') + '"><div class="card__head"><div class="card__title">' + icon('users') + 'Phóng viên</div><div class="card__meta">' + reps.length + ' PV' + (ctvFree.length ? ' · ' + ctvFree.length + ' CTV' : '') + '</div></div><div class="list" style="margin-top:6px">' +
         (reps.length ? reps.map((r, i) => repRow(r, m, i + 1)).join('') : '<div class="empty">Chưa có phóng viên</div>') +
         ctvFree.map(r => repRow(r, m)).join('') + '</div></section>') +
-      '<section class="card ' + (isMedia ? 'span-12' : 'span-7') + '"><div class="card__head"><div class="card__title">' + icon('calendar') + 'Chi tiết tháng</div>' + (cu ? '<div class="card__meta">dòng nhỏ = cùng kỳ KPI ' + S.cmpYear + '</div>' : '') + '</div><div class="table-wrap" style="margin-top:10px"><table class="table ut-table"><thead><tr><th>Tháng</th><th class="r">' + (isMedia ? 'Playtime' : 'Pageviews') + '</th>' + (cu ? '<th class="r">± cùng kỳ</th>' : '') + (isMedia ? '' : '<th class="r">Tin bài</th>') + (hasKpi ? '<th class="r">Dư/thiếu</th>' : '') + (isMedia ? '' : '<th class="r">PV đóng góp</th>') + '</tr></thead><tbody>' + (monthsRows || '<tr><td colspan="' + nCols + '" class="empty">Chưa có dữ liệu</td></tr>') + '</tbody></table></div></section>' +
+      (tierCard ? '' : monthTable) +
       '</div>'
   }
 
