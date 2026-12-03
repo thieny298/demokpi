@@ -1239,3 +1239,17 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
 .col-stack .ut-table th:first-child, .col-stack .ut-table td:first-child { padding-left: 12px; }
 .col-stack .ut-table th:first-child, .col-stack .ut-table td:first-child { padding-left: 8px; }
 .yoy__prev .yoy__yr { color: var(--text-3); font-weight: 500; }
+
+/* Báo cáo tháng: thẻ số chính */
+.stat--rp .stat__sub { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.stat--rp .stat__prev { color: var(--text-2); font-weight: 600; }
+.stat--rp .stat__prev .yr { color: var(--text-3); font-weight: 500; }
+@media (max-width: 639px) {
+  .stats--rp { grid-template-columns: 1fr; gap: 8px; }
+  .stat--rp { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding: 10px 14px; }
+  .stat--rp .stat__label { grid-column: 1; grid-row: 1; }
+  .stat--rp .stat__value { grid-column: 1; grid-row: 2; margin-top: 2px; font-size: 19px; }
+  .stat--rp .stat__value .u { display: inline; margin-left: 4px; }
+  .stat--rp .stat__sub { grid-column: 2; grid-row: 1 / span 2; align-items: flex-end; text-align: right; margin-top: 0; font-size: 12.5px; }
+  .stat--rp .stat__sub:empty { display: none; }
+}

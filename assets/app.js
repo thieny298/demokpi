@@ -965,16 +965,17 @@
 
     // --- Thẻ số chính (thẻ "Đơn vị tăng" để cuối)
     const pvM = sv('pv'), pvP = cv('pv')
-    const card = (ic, label, value, unit, sub) => '<div class="card stat"><div class="stat__label">' + icon(ic) + label + '</div><div class="stat__value num">' + (value == null ? '—' : withU(full(value), unit)) + '</div><div class="stat__sub">' + sub + '</div></div>'
-    const vsLine = (cur, prev) => prev ? prevLbl + ': <span class="num">' + full(prev) + '</span> ' + chgTxt(pctChg(cur, prev)) : '&nbsp;'
+    const card = (ic, label, value, unit, sub) => '<div class="card stat stat--rp"><div class="stat__label">' + icon(ic) + label + '</div><div class="stat__value num">' + (value == null ? '—' : withU(full(value), unit)) + '</div><div class="stat__sub">' + sub + '</div></div>'
+    const prevYr = (String(prevLbl).match(/\d{4}/) || [S.cmpYear])[0]
+    const vsLine = (cur, prev) => prev ? '<span class="stat__prev"><span class="yr">' + esc(prevYr) + ':</span> <span class="num">' + full(prev) + '</span></span>' + chgTxt(pctChg(cur, prev)) : '&nbsp;'
     const b100 = sv('b100k'), b1 = sv('b1k'), bai = sv('bai')
     const withCmp = units.filter(x => x.d != null)
     const upN = withCmp.filter(x => x.d >= 0).length
-    const strip = '<div class="stats stats--4 span-12">' +
-      card('eye', 'Pageviews toàn trang ' + esc(mo.label), pvM, 'pageviews', pvM != null ? vsLine(pvM, pvP) : 'Chưa có Báo cáo tháng') +
-      card('users', 'User ' + esc(mo.label), sv('user'), 'người dùng', sv('user') != null ? vsLine(sv('user'), cv('user')) : '&nbsp;') +
-      card('file', 'Tổng tin bài ' + esc(mo.label), bai, 'bài', bai != null ? vsLine(bai, cv('bai')) : '&nbsp;') +
-      '<div class="card stat"><div class="stat__label">' + icon('news') + 'Đơn vị tăng so với cùng kỳ</div><div class="stat__value num">' + (withCmp.length ? upN + '<span class="faint" style="font-size:14px;font-weight:600"> / ' + units.length + '</span>' : '—') + '<small class="u">chuyên mục &amp; văn phòng</small></div><div class="stat__sub">' + (withCmp.length ? 'riêng ' + esc(mo.label) + ' so với ' + esc(prevLbl) : 'đang tải số cùng kỳ…') + '</div></div>' +
+    const strip = '<div class="stats stats--4 stats--rp span-12">' +
+      card('eye', 'Pageviews toàn trang', pvM, 'pageviews', pvM != null ? vsLine(pvM, pvP) : 'Chưa có Báo cáo tháng') +
+      card('users', 'User', sv('user'), 'người dùng', sv('user') != null ? vsLine(sv('user'), cv('user')) : '&nbsp;') +
+      card('file', 'Tổng tin bài', bai, 'bài', bai != null ? vsLine(bai, cv('bai')) : '&nbsp;') +
+      '<div class="card stat stat--rp"><div class="stat__label">' + icon('news') + 'Đơn vị tăng so với cùng kỳ</div><div class="stat__value num">' + (withCmp.length ? upN + '<span class="faint" style="font-size:14px;font-weight:600"> / ' + units.length + '</span>' : '—') + '<small class="u">chuyên mục &amp; văn phòng</small></div><div class="stat__sub">' + (withCmp.length ? '' : 'đang tải số cùng kỳ…') + '</div></div>' +
       '</div>'
 
     // --- So sánh cùng kỳ: mỗi chỉ số một cặp card (2 thanh kỳ này / cùng kỳ  +  tăng giảm ngang hàng)
