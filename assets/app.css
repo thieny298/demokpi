@@ -1081,3 +1081,11 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
 .rp-cta:hover { background: var(--primary-50); }
 .rp-cta-row { display: none; }
 @media (max-width: 640px) { .rp-cta-row { display: block; } .rp-cta--desk { display: none; } }
+
+/* Mobile: ẩn avatar phóng viên trong danh sách & podium cho đỡ chật (trang chi tiết PV vẫn giữ .head__avatar) */
+@media (max-width: 640px) {
+  .row .sidebar__avatar { display: none; }
+  .podium__ava, .podium__col--1 .podium__ava { width: auto; height: auto; background: none; box-shadow: none; font-size: 0; margin-bottom: 4px; }
+  .podium__medal { position: static; width: 24px; height: 24px; font-size: 12px; border: 0; }
+  .podium__col--1 .podium__medal { width: 28px; height: 28px; font-size: 13px; }
+}
