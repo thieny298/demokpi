@@ -192,6 +192,14 @@
     list.forEach(x => { const v = rm(x, m); o.bai += v.bai; o.pvb += v.pvb; o.video += v.video; o.total += v.total })
     return o
   }
+  // Số bài theo chuyên mục trong file Báo cáo tháng (tổng / >100K / <1K). null nếu thiếu tháng nào.
+  function catOf(data, uid, key, from, to) {
+    const c = data && data.site && data.site.cat && data.site.cat[uid]
+    if (!c || !c[key]) return null
+    let t = 0
+    for (let i = from; i <= to; i++) { if (c[key][i] == null) return null; t += c[key][i] }
+    return t
+  }
   function baiOf(data, uid, from, to) {
     if (!data || !data.reporters) return null
     const reps = data.reporters.filter(r => r.unit === uid)
@@ -938,7 +946,12 @@
       const baiM = reps.length ? reps.reduce((s, r) => s + rm(r, m).bai, 0) : null
       const baiC = reps.length ? reps.reduce((s, r) => { for (let i = 0; i <= m; i++) s += rm(r, i).bai; return s }, 0) : null
       const pBaiM = Cd ? baiOf(Cd, u.id, m, m) : null, pBaiC = Cd ? baiOf(Cd, u.id, 0, m) : null
-      return { u, cur, prev, cCur, cPrev, d: pctChg(cur, prev), cd: pctChg(cCur, cPrev), baiM, baiC, pBaiM, pBaiC }
+      // Chuyên mục có trong Báo cáo tháng: dùng số chính thức của báo cáo (cả kỳ này lẫn cùng kỳ)
+      const rM = catOf(D(), u.id, 'bai', m, m), rC = catOf(D(), u.id, 'bai', 0, m)
+      const rpM = Cd ? catOf(Cd, u.id, 'bai', m, m) : null, rpC = Cd ? catOf(Cd, u.id, 'bai', 0, m) : null
+      const useM = rM != null && (!Cd || rpM != null), useC = rC != null && (!Cd || rpC != null)
+      return { u, cur, prev, cCur, cPrev, d: pctChg(cur, prev), cd: pctChg(cCur, cPrev),
+        baiM: useM ? rM : baiM, baiC: useC ? rC : baiC, pBaiM: useM ? rpM : pBaiM, pBaiC: useC ? rpC : pBaiC, srcM: useM, srcC: useC }
     })
     const totM = units.reduce((s, x) => s + x.cur, 0)
     const totC = units.reduce((s, x) => s + x.cCur, 0)
@@ -985,12 +998,13 @@
       }).join('')
       const legend = '<div class="legend"><span class="legend__item"><span class="legend__sw"></span>' + curLbl + '</span>' + (Cd ? '<span class="legend__item"><span class="legend__sw rp-leg-prev"></span>' + cmpLbl + '</span>' : '') + '</div>'
       return '<section class="card span-6 rp-share"><div class="card__head card__head--rank rp-head-wrap"><div class="card__title">' + icon(o.icon) + '<div class="card__ttl"><span class="card__name">' + o.title + '</span><span class="card__when">' + modeLbl + (Cd ? ' · so với ' + cmpLblS : '') + '</span></div></div>' + (o.seg || '') + '</div>' +
-        '<div class="card__body"><div class="rp-bars">' + (rows || '<div class="empty">Chưa có dữ liệu</div>') + '</div>' + legend + '</div></section>'
+        '<div class="card__body"><div class="rp-bars">' + (rows || '<div class="empty">Chưa có dữ liệu</div>') + '</div>' + legend + (o.note ? '<div class="note rp-note rp-note--foot">' + o.note + '</div>' : '') + '</div></section>'
     }
     const cmpLblShort = mode === 'cum' ? 'KPI ' + esc(cy) : esc(prevLbl)
     const pvPair = cmpCard({ title: 'Pageviews so với cùng kỳ', icon: 'layers', seg: modeSeg(), cur: val, prev: pval,
       extra: x => '<small class="rp-bar__share">' + nf1.format(tot ? val(x) / tot * 100 : 0) + '%/toàn trang</small>' })
-    const baiPair = cmpCard({ title: 'Tin bài so với cùng kỳ', icon: 'file', cur: bval, prev: pbval, unit: 'bài' })
+    const baiPair = cmpCard({ title: 'Tin bài so với cùng kỳ', icon: 'file', cur: bval, prev: pbval, unit: 'bài',
+      note: 'Chuyên mục: số bài theo Báo cáo tháng · Văn phòng: cộng từ danh sách phóng viên' })
 
     // --- Tỷ lệ tin bài theo mức pageviews (donut, màu hệ thống)
     let quality = ''
@@ -1004,10 +1018,27 @@
         { label: 'Dưới 1K pageviews', v: b1, p: p1, color: 'var(--warn)' }
       ]
       const pctOf = (n, t) => t ? nf1.format(n / t * 100) + '%' : '—'
+      const tier = S.ui.rpTier === 'b1k' ? 'b1k' : 'b100k'
+      const tierColor = tier === 'b100k' ? 'var(--good)' : 'var(--warn)'
+      const catRows = mainUnits().map(u => ({ u, v: catOf(D(), u.id, tier, m, m), t: catOf(D(), u.id, 'bai', m, m), p: Cd ? catOf(Cd, u.id, tier, m, m) : null }))
+        .filter(x => x.v != null).sort((a, b) => b.v - a.v || (b.t || 0) - (a.t || 0))
+      const nzAll = catRows.filter(x => x.v > 0), zero = catRows.length - nzAll.length
+      const nz = nzAll.slice(0, 6), rest = nzAll.slice(6)
+      const maxC = Math.max(1, ...nz.map(x => x.v))
+      const tierSeg = '<div class="seg rp-tier-seg" role="group" aria-label="Mức pageviews"><button class="seg__btn' + (tier === 'b100k' ? ' is-active' : '') + '" data-act="rp-tier" data-v="b100k">Trên 100K</button><button class="seg__btn' + (tier === 'b1k' ? ' is-active' : '') + '" data-act="rp-tier" data-v="b1k">Dưới 1K</button></div>'
+      const catBlock = !catRows.length ? '' : '<div class="rp-cat"><div class="rp-cat__head"><span class="rp-cat__ttl">Theo chuyên mục</span>' + tierSeg + '</div>' +
+        '<div class="rp-cat__rows">' + nz.map(x => {
+          const d = Cd && x.p != null ? x.v - x.p : null
+          return '<a class="rp-cat__row" href="' + href('don-vi/' + x.u.id) + '"><span class="rp-cat__name"><span class="t">' + esc(uName(x.u)) + '</span><small>' + (x.t ? nf1.format(x.v / x.t * 100) + '% bài của mục' : '') + '</small></span>' +
+            '<span class="rp-cat__bar"><span style="width:' + (x.v / maxC * 100).toFixed(2) + '%;background:' + tierColor + '"></span></span>' +
+            '<span class="rp-cat__val num"><b>' + full(x.v) + ' bài</b>' + (Cd ? '<small>' + (x.p != null ? 'cùng kỳ ' + full(x.p) + (d ? ' <i class="' + (d > 0 === (tier === 'b100k') ? 'good' : 'bad') + '">' + (d > 0 ? '▲' : '▼') + ' ' + full(Math.abs(d)) + '</i>' : '') : '') + '</small>' : '') + '</span></a>'
+        }).join('') + (nz.length ? '' : '<div class="empty">Không có chuyên mục nào</div>') + '</div>' +
+        (rest.length ? '<div class="rp-cat__zero">' + rest.length + ' chuyên mục khác: ' + full(rest.reduce((t, x) => t + x.v, 0)) + ' bài' + (zero ? ' · ' + zero + ' chuyên mục 0 bài' : '') + '</div>' : zero ? '<div class="rp-cat__zero">' + zero + ' chuyên mục khác: 0 bài</div>' : '') +
+        '<div class="note rp-note rp-note--foot">Số theo Báo cáo tháng, chỉ có chuyên mục (không tách văn phòng).</div></div>'
       quality = '<section class="card span-5"><div class="card__head"><div class="card__title">' + icon('file') + '<div class="card__ttl"><span class="card__name">Tỷ lệ tin bài theo mức pageviews</span><span class="card__when">' + full(bai) + ' bài trong ' + esc(mo.label) + '</span></div></div></div>' +
         '<div class="card__body rp-quality">' + donut(parts, full(bai), 'tin bài') +
         '<div class="rp-legend">' + parts.map((x, i) => '<div class="rp-q" data-arc="' + i + '"><span class="rp-q__sw" style="background:' + x.color + '"></span><span class="rp-q__label">' + x.label + '<small>' + (x.p != null ? esc(prevLbl) + ': ' + full(x.p) + ' bài (' + pctOf(x.p, pb) + ')' : '&nbsp;') + '</small></span>' +
-          '<span class="rp-q__val num">' + pctOf(x.v, bai) + '<small class="u">' + full(x.v) + ' bài</small></span></div>').join('') + '</div></div></section>'
+          '<span class="rp-q__val num">' + pctOf(x.v, bai) + '<small class="u">' + full(x.v) + ' bài</small></span></div>').join('') + '</div>' + catBlock + '</div></section>'
     }
 
     // --- Top tác giả tháng (gọn: Top 5 mỗi tab, xem đầy đủ ở Tất cả phóng viên)
@@ -1024,7 +1055,7 @@
       list = authors.slice().sort((a, b) => b.v.total - a.v.total)
       valTxt = x => full(x.v.total); unitTxt = 'pageviews'; note = 'Tổng = pageviews bài viết (đã trừ phần viết chung) + lượt play video.'
     }
-    list = list.slice(0, 5)
+    list = list.slice(0, 10)
     const num0 = x => tab === 'time' ? x.v.time : tab === 'avg' ? x.v.pvb / x.v.bai : x.v.total
     const topV = list.length ? num0(list[0]) : 1
     const tabBtn = (k, l) => '<button class="seg__btn' + (tab === k ? ' is-active' : '') + '" data-act="rp-tab" data-v="' + k + '">' + l + '</button>'
@@ -1037,8 +1068,8 @@
         '<span class="rp-author__bar"><span style="width:' + (num0(x) / topV * 100).toFixed(1) + '%"></span></span></div>' +
         '<div class="row__end"><div class="row__value num">' + withU(valTxt(x), unitTxt) + '</div></div></a>'
     }).join('')
-    const authorsCard = '<section class="card ' + (quality ? 'span-7' : 'span-12') + '"><div class="card__head card__head--rank rp-head-wrap rp-head-stack"><div class="card__title">' + icon('trophy') + '<div class="card__ttl"><span class="card__name">Top 5 tác giả ' + esc(mo.label) + '</span><span class="card__when">' + note + '</span></div></div>' +
-      '<div class="seg" role="group" aria-label="Xếp hạng theo">' + tabBtn('total', 'Tổng') + tabBtn('time', 'Thời gian đọc') + tabBtn('avg', 'PV / bài') + '</div></div>' +
+    const authorsCard = '<section class="card ' + (quality ? 'span-7' : 'span-12') + '"><div class="card__head card__head--rank rp-head-wrap rp-head-stack"><div class="card__title">' + icon('trophy') + '<div class="card__ttl"><span class="card__name">Top 10 tác giả ' + esc(mo.label) + '</span><span class="card__when">' + note + '</span></div></div></div>' +
+      '<div class="rp-tabrow"><div class="seg rp-tabs" role="group" aria-label="Xếp hạng theo">' + tabBtn('total', 'Tổng') + tabBtn('time', 'Thời gian đọc') + tabBtn('avg', 'PV / bài') + '</div></div>' +
       '<div class="list rp-authors">' + (authorRows || '<div class="empty">' + icon('users') + '<div>Chưa có dữ liệu tác giả cho ' + esc(mo.label) + '</div></div>') + '</div>' +
       '<button class="card__more" data-act="reps-month" title="Xem tất cả phóng viên theo tháng">Xem tất cả phóng viên ' + icon('chevRight', 'ic--sm') + '</button></section>'
 
@@ -1840,6 +1871,7 @@
     else if (act === 'rp-mode') { S.ui.rpMode = t.dataset.v; saveUI(); render() }
     else if (act === 'rp-tab') { S.ui.rpTab = t.dataset.v; saveUI(); render() }
     else if (act === 'ut-tab') { S.ui.utTab = t.dataset.v; saveUI(); render() }
+    else if (act === 'rp-tier') { S.ui.rpTier = t.dataset.v; saveUI(); render() }
     else if (act === 'reps-month') { S.ui.rankMode = 'month'; saveUI(); location.hash = href('tong-quan-pv') }
     else if (act === 'rep-add') openModal('add')
     else if (act === 'rep-edit') openModal('edit', t.dataset.id)
@@ -1949,6 +1981,16 @@
   }
   document.addEventListener('pointerover', donutTip)
   document.addEventListener('pointerdown', donutTip)
+  // Bấm lát cắt / dòng chú thích "Trên 100K" hoặc "Dưới 1K" để xem theo chuyên mục
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.rp-quality .rp-donut__arc, .rp-quality .rp-q[data-arc]')
+    if (!el) return
+    const card = el.closest('.rp-quality')
+    const i = el.classList.contains('rp-q') ? Number(el.dataset.arc) : [...card.querySelectorAll('.rp-donut__arc[data-tip]')].indexOf(el)
+    const v = i === 0 ? 'b100k' : i === 2 ? 'b1k' : null
+    if (!v || !card.querySelector('.rp-cat')) return
+    S.ui.rpTier = v; saveUI(); render()
+  })
   document.addEventListener('pointerdown', e => { const t = e.target.closest('.chart__hit'); if (t) showTip(t) })
 
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#app').classList.remove('is-drawer'); if (S.modal) closeModal() } })

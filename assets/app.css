@@ -1177,3 +1177,31 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
 }
 @media (min-width: 641px) { .rp-bar--cmp { height: 64px; min-height: 0; box-sizing: border-box; } }
 .rp-bar__name .rp-bar__share { font-size: 11px; font-weight: 500; color: var(--text-3); margin-top: 2px; }
+
+/* Top 10 tác giả: tab ở hàng riêng */
+.rp-tabrow { padding: 0 16px 8px; }
+.rp-tabs { display: flex; width: 100%; }
+.rp-tabs .seg__btn { flex: 1; }
+
+/* Tỷ lệ tin bài: khối Theo chuyên mục */
+.rp-cat { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-2); }
+.rp-cat__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.rp-cat__ttl { font-size: 13px; font-weight: 700; }
+.rp-cat__row { display: grid; grid-template-columns: minmax(0, 130px) minmax(0, 1fr) 96px; align-items: center; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line-2); color: inherit; text-decoration: none; }
+.rp-cat__row:last-child { border-bottom: 0; }
+.rp-cat__row:hover { background: var(--line-2); }
+.rp-cat__name { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.rp-cat__name .t { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-cat__name small, .rp-cat__val small { font-size: 11px; color: var(--text-3); }
+.rp-cat__bar { display: block; height: 7px; }
+.rp-cat__bar > span { display: block; height: 100%; border-radius: 4px; min-width: 3px; }
+.rp-cat__val { text-align: right; line-height: 1.3; }
+.rp-cat__val b { display: block; font-size: 13px; }
+.rp-cat__val i { font-style: normal; font-weight: 700; }
+.rp-cat__val i.good { color: var(--good); }
+.rp-cat__val i.bad { color: var(--bad); }
+.rp-cat__zero { font-size: 11.5px; color: var(--text-3); padding: 6px 2px 0; }
+.rp-quality .rp-donut__arc, .rp-quality .rp-q[data-arc="0"], .rp-quality .rp-q[data-arc="2"] { cursor: pointer; }
+.rp-cat__row { grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 128px; }
+.rp-cat__val small { white-space: nowrap; }
+.rp-tabs .seg__btn { white-space: nowrap; } @media (max-width: 640px) { .rp-tabs .seg__btn { font-size: 12.5px; padding-left: 6px; padding-right: 6px; } }
