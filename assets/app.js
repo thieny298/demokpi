@@ -1179,7 +1179,7 @@
     return '<a class="row" href="' + href('pv/' + r.id) + '" title="' + esc(r.name) + '">' +
       (rank ? '<span class="row__rank row__rank--' + rank + '">' + rank + '</span>' : '') +
       '<div class="sidebar__avatar">' + esc(initials(r.name)) + '</div>' +
-      '<div class="row__main"><div class="row__title"><span class="t">' + esc(r.name) + '</span>' + (r.type === 'ctv' ? '<span class="tag">CTV</span>' : '') + (g ? '<span class="tag tag--primary">Nhóm · ' + g + '</span>' : '') + '</div>' + (r.movedTo || r.movedFrom ? '<div class="row__sub">' + moveTags(r) + '</div>' : '') +
+      '<div class="row__main"><div class="row__title"><span class="t">' + esc(r.name) + '</span>' + (r.type === 'ctv' && !opts.noTag ? '<span class="tag">CTV</span>' : '') + (g ? '<span class="tag tag--primary">Nhóm · ' + g + '</span>' : '') + '</div>' + (r.movedTo || r.movedFrom ? '<div class="row__sub">' + moveTags(r) + '</div>' : '') +
       '<div class="row__sub row__sub--dots">' + (opts.showUnit ? '<span>' + esc(u ? uName(u) : '') + '</span>' : '') + (opts.byBai ? '<span class="num">' + fmt(c.total) + ' pageview</span>' : '<span class="num">' + full(c.bai) + ' bài</span>') +
       (opts.read ? (rd => rd != null ? '<span class="num rd">Readability ' + nf0.format(rd) + '%</span>' : '')((opts.ranked ? rm(r, m) : repRead(r, m)).read) : '') + '</div>' +
       (k != null && !opts.noBar ? bar(k, exp, status(k, exp)) : '') + '</div>' +
@@ -1226,6 +1226,8 @@
     const unitLabel = isMedia ? 'playtime' : 'lượt xem'
     const reps = D().reporters.filter(r => r.unit === id && r.type === 'pv' && active(r)).sort((x, y) => repCum(y, m, true).total - repCum(x, m, true).total)
     const ctvFree = D().reporters.filter(r => r.unit === id && ((r.type === 'ctv' && !r.leader) || !active(r)))
+    // Một bảng xếp hạng chung (PV + CTV), theo pageviews giảm dần, đánh số hết
+    const ranked = reps.concat(ctvFree).sort((x, y) => repCum(y, m, true).total - repCum(x, m, true).total)
     const pvCum = isMedia ? 0 : unitPVCum(u, m)
     const share = s.cum ? pvCum / s.cum * 100 : 0
     const typeLabel = u.type === 'vp' ? 'Văn phòng' : isMedia ? 'TT số · Playtime' : 'Chuyên mục'
@@ -1263,9 +1265,8 @@
           ? pairChart(baiArr, m, { cmp: pBaiArr, cmpLabel: 'Cùng kỳ KPI ' + S.cmpYear, unitLabel: 'bài' })
           : pairChart(u.monthly, m, { kpiM: s.kpiM || 0, cmp: cu ? cu.monthly : null, cmpLabel: 'Cùng kỳ KPI ' + S.cmpYear, unitLabel })) + '</div></section>' +
       (isMedia ? '' : tierCard ? '<div class="span-5 col-stack">' + tierCard + monthTable + '</div>' : '') +
-      (isMedia ? '' : '<section class="card ' + (tierCard ? 'span-7' : 'span-5') + '"><div class="card__head"><div class="card__title">' + icon('users') + 'Phóng viên</div><div class="card__meta">' + reps.length + ' PV' + (ctvFree.length ? ' · ' + ctvFree.length + ' CTV' : '') + '</div></div><div class="list" style="margin-top:6px">' +
-        (reps.length ? reps.map((r, i) => repRow(r, m, i + 1, { read: true })).join('') : '<div class="empty">Chưa có phóng viên</div>') +
-        ctvFree.map(r => repRow(r, m, null, { read: true })).join('') + '</div></section>') +
+      (isMedia ? '' : '<section class="card ' + (tierCard ? 'span-7' : 'span-5') + '"><div class="card__head"><div class="card__title">' + icon('users') + 'Phóng viên</div><div class="card__meta">' + ranked.length + ' người</div></div><div class="list" style="margin-top:6px">' +
+        (ranked.length ? ranked.map((r, i) => repRow(r, m, i + 1, { read: true, noTag: true })).join('') : '<div class="empty">Chưa có phóng viên</div>') + '</div></section>') +
       (tierCard ? '' : monthTable) +
       '</div>'
   }
