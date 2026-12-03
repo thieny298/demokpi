@@ -475,9 +475,7 @@
     CHARTS[id] = { values, kpiM: opts.kpiM || 0, cmp, cmpLabel: opts.cmpLabel, unitLabel: opts.unitLabel || 'pageviews' }
     return '<div class="chart"><div class="chart__readout" id="' + id + '-ro">' + readout(id, m) + '</div>' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ cột 12 tháng"><defs>' +
-      '<linearGradient id="pg-cur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa8f8"/><stop offset="1" stop-color="#1f5fd6"/></linearGradient>' +
-      '<linearGradient id="pg-sel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8ff2"/><stop offset="1" stop-color="#1747b8"/></linearGradient>' +
-      '<linearGradient id="pg-cmp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebfd"/><stop offset="1" stop-color="#bcd6f8"/></linearGradient></defs>' + g + bars + kpi + '</svg>' +
+      '<linearGradient id="pg-cmp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e3f4fa"/><stop offset="1" stop-color="#bfe4f2"/></linearGradient></defs>' + g + bars + kpi + '</svg>' +
       '<div class="legend"><span class="legend__item"><span class="legend__sw legend__sw--cur"></span>' + esc(opts.curLabel || D().period.label) + '</span>' + (cmp ? '<span class="legend__item"><span class="legend__sw legend__sw--pair"></span>' + esc(opts.cmpLabel) + '</span>' : '') + (opts.kpiM ? '<span class="legend__item"><span class="legend__sw legend__sw--kpi"></span>KPI tháng</span>' : '') + '</div></div>'
   }
 
@@ -967,7 +965,7 @@
         '<span class="rp-bar__val num">' + full(val(x)) + '<small class="u">' + nf1.format(tot ? val(x) / tot * 100 : 0) + '% tổng</small></span></a>'
     }).join('')
     const chartShare = '<section class="card span-7"><div class="card__head card__head--rank rp-head-wrap"><div class="card__title">' + icon('layers') + '<div class="card__ttl"><span class="card__name">Pageviews theo chuyên mục</span><span class="card__when">' + modeLbl + '</span></div></div>' + modeSeg() + '</div>' +
-      '<div class="card__body"><div class="rp-bars">' + barRows + '</div><div class="legend"><span class="legend__item"><span class="legend__sw"></span>' + (mode === 'cum' ? 'Lũy kế ' + esc(D().period.label) : esc(mo.label)) + '</span>' + (Cd ? '<span class="legend__item"><span class="rp-leg-prev"></span>' + (mode === 'cum' ? 'Cùng kỳ KPI ' + esc(cy) : esc(prevLbl)) + '</span>' : '') + '</div></div></section>'
+      '<div class="card__body"><div class="rp-bars">' + barRows + '</div><div class="legend"><span class="legend__item"><span class="legend__sw"></span>' + (mode === 'cum' ? 'Lũy kế ' + esc(D().period.label) : esc(mo.label)) + '</span>' + (Cd ? '<span class="legend__item" title="Vạch đen trên mỗi thanh cho biết pageviews cùng kỳ năm trước"><span class="rp-leg-prev"></span>Vạch đen = pageviews cùng kỳ (' + (mode === 'cum' ? 'lũy kế KPI ' + esc(cy) : esc(prevLbl)) + ')</span>' : '') + '</div></div></section>'
 
     // --- Biểu đồ 2: tăng / giảm so với cùng kỳ (theo cùng nút Tháng / Lũy kế)
     const byD = units.filter(x => dval(x) != null).sort((a, b) => dval(b) - dval(a))

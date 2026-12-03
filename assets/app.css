@@ -1044,11 +1044,11 @@ body.has-modal { overflow: hidden; }
 .rp-cmp--sm { font-size: 12.5px; }
 .rp-cmp--sm .select { height: 30px; font-size: 12.5px; }
 button.card__more { width: 100%; border: 0; background: none; font: inherit; cursor: pointer; }
-.chart__bar--cur { fill: url(#pg-cur); }
-.chart__bar--cur.is-sel { fill: url(#pg-sel); }
+.chart__bar--cur { fill: url(#vg-primary); opacity: .9; }
+.chart__bar--cur.is-sel { opacity: 1; }
 .chart__bar--cmp { fill: url(#pg-cmp); }
-.legend__sw--cur { background: linear-gradient(180deg, #5aa8f8, #1f5fd6); }
-.legend__sw--pair { background: linear-gradient(180deg, #dcebfd, #bcd6f8); }
+.legend__sw--cur { background: linear-gradient(90deg, #7dd8f5, #0081b1); }
+.legend__sw--pair { background: linear-gradient(90deg, #e3f4fa, #bfe4f2); }
 @media (max-width: 640px) {
   .rp-quality { grid-template-columns: 1fr; gap: 12px; }
   .rp-donut { max-width: 180px; }
