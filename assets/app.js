@@ -193,6 +193,7 @@
     return o
   }
   // Số bài theo chuyên mục trong file Báo cáo tháng (tổng / >100K / <1K). null nếu thiếu tháng nào.
+  const GRAD = { good: 'linear-gradient(90deg, #86efac, #16a34a)', primary: 'linear-gradient(90deg, #5cc4e8, #0081b1)', warn: 'linear-gradient(90deg, #fcd34d, #d97706)' }
   function catOf(data, uid, key, from, to) {
     const c = data && data.site && data.site.cat && data.site.cat[uid]
     if (!c || !c[key]) return null
@@ -916,7 +917,8 @@
       off += len
       return a
     }).join('')
-    return '<div class="rp-donut-wrap"><div class="rp-tip" hidden></div><svg class="rp-donut" viewBox="0 0 140 140" role="img" aria-label="Biểu đồ tròn"><circle r="' + R + '" cx="70" cy="70" fill="none" stroke="var(--line-2)" stroke-width="20"/>' + arcs +
+    const gd = (id, a, b) => '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="130" y2="130"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>'
+    return '<div class="rp-donut-wrap"><div class="rp-tip" hidden></div><svg class="rp-donut" viewBox="0 0 140 140" role="img" aria-label="Biểu đồ tròn"><defs>' + gd('dg-good', '#86efac', '#16a34a') + gd('dg-primary', '#5cc4e8', '#0081b1') + gd('dg-warn', '#fcd34d', '#d97706') + '</defs><circle r="' + R + '" cx="70" cy="70" fill="none" stroke="var(--line-2)" stroke-width="20"/>' + arcs +
       '<text x="70" y="68" text-anchor="middle" class="rp-donut__num">' + center + '</text><text x="70" y="86" text-anchor="middle" class="rp-donut__sub">' + sub + '</text></svg></div>'
   }
 
@@ -1013,17 +1015,17 @@
       const pb = cv('bai'), p100 = cv('b100k'), p1 = cv('b1k')
       const pMid = pb != null && p100 != null && p1 != null ? pb - p100 - p1 : null
       const parts = [
-        { label: 'Trên 100K pageviews', v: b100, p: p100, color: 'var(--good)' },
-        { label: 'Từ 1K đến 100K', v: mid, p: pMid, color: 'var(--primary)' },
-        { label: 'Dưới 1K pageviews', v: b1, p: p1, color: 'var(--warn)' }
+        { label: 'Trên 100K pageviews', v: b100, p: p100, color: 'url(#dg-good)', css: GRAD.good },
+        { label: 'Từ 1K đến 100K', v: mid, p: pMid, color: 'url(#dg-primary)', css: GRAD.primary },
+        { label: 'Dưới 1K pageviews', v: b1, p: p1, color: 'url(#dg-warn)', css: GRAD.warn }
       ]
       const pctOf = (n, t) => t ? nf1.format(n / t * 100) + '%' : '—'
       const tier = S.ui.rpTier === 'b1k' ? 'b1k' : 'b100k'
-      const tierColor = tier === 'b100k' ? 'var(--good)' : 'var(--warn)'
+      const tierColor = tier === 'b100k' ? GRAD.good : GRAD.warn
       const catRows = mainUnits().map(u => ({ u, v: catOf(D(), u.id, tier, m, m), t: catOf(D(), u.id, 'bai', m, m), p: Cd ? catOf(Cd, u.id, tier, m, m) : null }))
         .filter(x => x.v != null).sort((a, b) => b.v - a.v || (b.t || 0) - (a.t || 0))
       const nzAll = catRows.filter(x => x.v > 0), zero = catRows.length - nzAll.length
-      const nz = nzAll.slice(0, 6), rest = nzAll.slice(6)
+      const nz = nzAll, rest = []
       const maxC = Math.max(1, ...nz.map(x => x.v))
       const tierSeg = '<div class="seg rp-tier-seg" role="group" aria-label="Mức pageviews"><button class="seg__btn' + (tier === 'b100k' ? ' is-active' : '') + '" data-act="rp-tier" data-v="b100k">Trên 100K</button><button class="seg__btn' + (tier === 'b1k' ? ' is-active' : '') + '" data-act="rp-tier" data-v="b1k">Dưới 1K</button></div>'
       const catBlock = !catRows.length ? '' : '<div class="rp-cat"><div class="rp-cat__head"><span class="rp-cat__ttl">Theo chuyên mục</span>' + tierSeg + '</div>' +
@@ -1037,7 +1039,7 @@
         '<div class="note rp-note rp-note--foot">Số theo Báo cáo tháng, chỉ có chuyên mục (không tách văn phòng).</div></div>'
       quality = '<section class="card span-5"><div class="card__head"><div class="card__title">' + icon('file') + '<div class="card__ttl"><span class="card__name">Tỷ lệ tin bài theo mức pageviews</span><span class="card__when">' + full(bai) + ' bài trong ' + esc(mo.label) + '</span></div></div></div>' +
         '<div class="card__body rp-quality">' + donut(parts, full(bai), 'tin bài') +
-        '<div class="rp-legend">' + parts.map((x, i) => '<div class="rp-q" data-arc="' + i + '"><span class="rp-q__sw" style="background:' + x.color + '"></span><span class="rp-q__label">' + x.label + '<small>' + (x.p != null ? esc(prevLbl) + ': ' + full(x.p) + ' bài (' + pctOf(x.p, pb) + ')' : '&nbsp;') + '</small></span>' +
+        '<div class="rp-legend">' + parts.map((x, i) => '<div class="rp-q" data-arc="' + i + '"><span class="rp-q__sw" style="background:' + (x.css || x.color) + '"></span><span class="rp-q__label">' + x.label + '<small>' + (x.p != null ? esc(prevLbl) + ': ' + full(x.p) + ' bài (' + pctOf(x.p, pb) + ')' : '&nbsp;') + '</small></span>' +
           '<span class="rp-q__val num">' + pctOf(x.v, bai) + '<small class="u">' + full(x.v) + ' bài</small></span></div>').join('') + '</div>' + catBlock + '</div></section>'
     }
 
@@ -1197,14 +1199,33 @@
     }
     const cu = cmpUnit(u.id)
     const cLbl = i => (C() && C().period && C().period.months && C().period.months[i] ? C().period.months[i].label : 'Cùng kỳ')
-    const baiCum = baiOf(D(), u.id, 0, m), pBaiCum = C() ? baiOf(C(), u.id, 0, m) : null
+    const uBai = (data, from, to) => { const v = catOf(data, u.id, 'bai', from, to); return v != null ? v : baiOf(data, u.id, from, to) }
+    const baiCum = uBai(D(), 0, m), pBaiCum = C() ? uBai(C(), 0, m) : null
+    const tierCur = ['bai', 'b100k', 'b1k'].map(k => catOf(D(), u.id, k, 0, m)), tierPrev = C() ? ['bai', 'b100k', 'b1k'].map(k => catOf(C(), u.id, k, 0, m)) : [null, null, null]
+    const tierBlock = (() => {
+      const [t, a, c] = tierCur
+      if (t == null || a == null || c == null || !t) return ''
+      const [pt, pa, pc] = tierPrev
+      const hasP = pt != null && pa != null && pc != null
+      const segs = [
+        { l: 'Trên 100K', v: a, p: hasP ? pa : null, g: GRAD.good, up: true },
+        { l: '1K – 100K', v: Math.max(0, t - a - c), p: hasP ? Math.max(0, pt - pa - pc) : null, g: GRAD.primary, up: true },
+        { l: 'Dưới 1K', v: c, p: hasP ? pc : null, g: GRAD.warn, up: false }
+      ]
+      return '<div class="ut-line"><div class="ut-line__head"><span class="ut-line__lbl">Tin bài theo mức pageviews</span><span class="ut-line__src">theo Báo cáo tháng</span></div>' +
+        '<div class="ut-stack">' + segs.map(x => x.v ? '<span style="width:' + (x.v / t * 100).toFixed(2) + '%;background:' + x.g + '" title="' + x.l + ': ' + full(x.v) + ' bài"></span>' : '').join('') + '</div>' +
+        '<div class="ut-tiers">' + segs.map(x => {
+          const d = x.p != null ? x.v - x.p : null
+          return '<div class="ut-tier"><span class="ut-tier__lbl"><i style="background:' + x.g + '"></i>' + x.l + '</span><b class="num">' + full(x.v) + ' bài</b><small class="num">' + nf1.format(x.v / t * 100) + '%' + (x.p != null ? ' · cùng kỳ ' + full(x.p) + (d ? ' <em class="' + ((d > 0) === x.up ? 'good' : 'bad') + '">' + (d > 0 ? '▲' : '▼') + full(Math.abs(d)) + '</em>' : '') : '') + '</small></div>'
+        }).join('') + '</div></div>'
+    })()
     const pvPrevCum = cu ? sumTo(cu.monthly, m) : null
     const cmpLine = (label, v, p, unitTxt, maxV) => '<div class="ut-line"><div class="ut-line__head"><span class="ut-line__lbl">' + label + '</span>' + (p ? (d => '<span class="rp-badge rp-badge--' + (d >= 0 ? 'up' : 'down') + ' num">' + (d >= 0 ? '▲ ' : '▼ ') + nf1.format(Math.abs(d)) + '%</span>')(pctChg(v, p)) : '') + '</div>' +
       '<div class="ut-line__row"><span class="ut-line__bars"><span class="ut-line__bar"><span style="width:' + (v / maxV * 100).toFixed(2) + '%"></span></span>' + (p != null ? '<span class="ut-line__bar ut-line__bar--prev"><span style="width:' + (p / maxV * 100).toFixed(2) + '%"></span></span>' : '') + '</span>' +
       '<span class="ut-line__num num"><b>' + full(v) + '</b>' + (p != null ? '<small>' + full(p) + '</small>' : '') + '</span></div></div>'
     const utTab = S.ui.utTab === 'bai' && u.type !== 'media' ? 'bai' : 'pv'
-    const baiArr = months().map((_, i) => i <= m ? baiOf(D(), u.id, i, i) : null)
-    const pBaiArr = C() ? months().map((_, i) => baiOf(C(), u.id, i, i)) : null
+    const baiArr = months().map((_, i) => i <= m ? uBai(D(), i, i) : null)
+    const pBaiArr = C() ? months().map((_, i) => uBai(C(), i, i)) : null
     const s = unitStats(u, m)
     const isMedia = u.type === 'media'
     const unitLabel = isMedia ? 'playtime' : 'lượt xem'
@@ -1219,7 +1240,7 @@
       if (!v || i > m) return ''
       const d = v - s.kpiM
       const pv = cu ? cu.monthly[i] : null
-      const b = baiOf(D(), u.id, i, i), pb = C() ? baiOf(C(), u.id, i, i) : null
+      const b = uBai(D(), i, i), pb = C() ? uBai(C(), i, i) : null
       return '<tr><td>' + mo.label + '</td><td class="r num"><b>' + full(v) + '</b>' + (cu ? '<small class="ut-prev">' + esc(cLbl(i)) + ': ' + (pv ? full(pv) : '—') + '</small>' : '') + '</td>' +
         (cu ? '<td class="r">' + chgTxt(pctChg(v, pv)) + '</td>' : '') +
         (isMedia ? '' : '<td class="r num">' + (b != null ? full(b) : '—') + (C() ? '<small class="ut-prev">' + (pb != null ? full(pb) : '—') + '</small>' : '') + '</td>') +
@@ -1237,6 +1258,7 @@
       '<div class="ut-cmp__ttl">So với cùng kỳ' + (C() ? ' KPI ' + S.cmpYear : '') + '<span class="ut-cmp__leg"><i class="ut-sw"></i>Lũy kế kỳ này' + (C() ? '<i class="ut-sw ut-sw--prev"></i>Cùng kỳ' : '') + '</span></div>' +
       cmpLine(isMedia ? 'Playtime' : 'Pageviews', s.cum, pvPrevCum, '', Math.max(1, s.cum, pvPrevCum || 0)) +
       (isMedia || baiCum == null ? '' : cmpLine('Tin bài', baiCum, pBaiCum, 'bài', Math.max(1, baiCum, pBaiCum || 0))) +
+      (isMedia ? '' : tierBlock) +
       (isMedia ? '' : '<div class="ut-line"><div class="ut-line__head"><span class="ut-line__lbl">Đóng góp từ phóng viên</span><span class="num ut-line__pc">' + pctTxt(share) + '</span></div><div class="ut-line__row"><span class="ut-line__bars"><span class="ut-line__bar ut-line__bar--share"><span style="width:' + Math.min(100, share).toFixed(2) + '%"></span></span></span><span class="ut-line__num num"><b>' + full(pvCum) + '</b><small>pageviews</small></span></div></div>') +
       '</div></section>' +
       '<section class="card span-7"><div class="card__head card__head--rank rp-head-wrap"><div class="card__title">' + icon('up') + 'Theo tháng</div>' +

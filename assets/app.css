@@ -1205,3 +1205,23 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
 .rp-cat__row { grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 128px; }
 .rp-cat__val small { white-space: nowrap; }
 .rp-tabs .seg__btn { white-space: nowrap; } @media (max-width: 640px) { .rp-tabs .seg__btn { font-size: 12.5px; padding-left: 6px; padding-right: 6px; } }
+
+/* Round 9 */
+.rp-tabrow { padding: 2px 16px 14px; border-bottom: 1px solid var(--line-2); }
+.rp-author__bar { background: none; }
+.rp-author__bar span { background: linear-gradient(90deg, #5cc4e8, var(--primary)); }
+@media (min-width: 641px) {
+  .rp-cat__rows { max-height: 292px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+}
+.ut-line__src { font-size: 11px; color: var(--text-3); }
+.ut-stack { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; }
+.ut-stack > span { display: block; height: 100%; }
+.ut-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.ut-tier { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.ut-tier__lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-2); white-space: nowrap; }
+.ut-tier__lbl i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.ut-tier b { font-size: 13.5px; }
+.ut-tier small { font-size: 11px; color: var(--text-3); }
+.ut-tier em { font-style: normal; font-weight: 700; }
+.ut-tier em.good { color: var(--good); }
+.ut-tier em.bad { color: var(--bad); }
