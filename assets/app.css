@@ -971,3 +971,59 @@ body.has-modal { overflow: hidden; }
 .num .u, .stat__value .u, .row__value .u, .podium__value .u, .hero__value .u, .hero__vs-value .u { display: block; font-size: 10.5px; font-weight: 500; letter-spacing: .01em; line-height: 1.25; opacity: .6; margin-top: 1px; white-space: nowrap; }
 .hero__value .u, .hero__vs-value .u { font-size: 12px; opacity: .8; margin-top: 2px; }
 .podium__value { display: block; }
+
+/* ===== Báo cáo tháng ===== */
+.rp-cta { flex: none; gap: 6px; }
+.rp-cmp { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.rp-cmp .select { height: 34px; width: auto; }
+.rp-facts { list-style: none; padding: 4px 16px 16px; display: grid; gap: 10px; }
+.rp-facts li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; }
+.rp-facts li > .ic { flex: none; margin-top: 3px; color: var(--primary); }
+.rp-quick .card__head .seg { margin-left: auto; }
+
+.rp-bars, .rp-divs { display: grid; gap: 4px; }
+.rp-bar { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 104px; align-items: center; gap: 12px; padding: 5px 6px; border-radius: 8px; }
+.rp-bar:hover { background: var(--line-2); }
+.rp-bar__name, .rp-div__name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-bar__track { position: relative; height: 14px; background: var(--line-2); border-radius: 7px; }
+.rp-bar__fill { position: absolute; inset: 0 auto 0 0; border-radius: 7px; background: linear-gradient(90deg, #5cc4e8, var(--primary)); }
+.rp-bar__prev { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--text); border-radius: 1px; opacity: .7; }
+.rp-bar__val { text-align: right; font-weight: 700; font-size: 13.5px; }
+.rp-leg-prev { display: inline-block; width: 2px; height: 12px; background: var(--text); opacity: .7; margin-right: 6px; vertical-align: -2px; }
+
+.rp-div { display: grid; grid-template-columns: minmax(0, 130px) minmax(0, 1fr) 64px; align-items: center; gap: 10px; padding: 5px 0; }
+.rp-div__track { position: relative; height: 14px; }
+.rp-div__track::before { content: ''; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--line); }
+.rp-div__fill { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.rp-div__fill--up { background: var(--good); border-radius: 0 4px 4px 0; }
+.rp-div__fill--down { background: var(--bad); border-radius: 4px 0 0 4px; }
+.rp-div__val { text-align: right; }
+
+.rp-stack { display: flex; height: 16px; border-radius: 8px; overflow: hidden; gap: 2px; margin: 4px 0 14px; }
+.rp-stack__seg--hot { background: var(--good); }
+.rp-stack__seg--mid { background: #9fd8ee; }
+.rp-stack__seg--low { background: var(--bad); }
+.rp-q { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line-2); }
+.rp-q:first-of-type { border-top: 0; }
+.rp-q__sw { width: 12px; height: 12px; border-radius: 4px; }
+.rp-q__label { font-size: 13.5px; font-weight: 600; }
+.rp-q__val { text-align: right; font-weight: 800; font-size: 16px; }
+
+.rp-author .row__main { min-width: 0; }
+.rp-author__bar { display: block; height: 4px; border-radius: 2px; background: var(--line-2); margin-top: 6px; overflow: hidden; }
+.rp-author__bar span { display: block; height: 100%; background: var(--primary); border-radius: 2px; }
+.rp-table td, .rp-table th { white-space: nowrap; }
+.rp-table td a { font-weight: 600; color: var(--primary-700); }
+.rp-total td { font-weight: 700; background: #fbfcfd; border-top: 2px solid var(--line); }
+
+@media (max-width: 640px) {
+  .rp-cta { width: 100%; justify-content: center; }
+  .rp-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'n v' 't t'; row-gap: 4px; }
+  .rp-bar__name { grid-area: n; }
+  .rp-bar__val { grid-area: v; }
+  .rp-bar__track { grid-area: t; }
+  .rp-div { grid-template-columns: minmax(0, 96px) minmax(0, 1fr) 60px; gap: 8px; }
+  .rp-head-wrap { flex-wrap: wrap; row-gap: 10px; }
+  .rp-head-wrap .seg { margin-left: 0; width: 100%; }
+  .rp-head-wrap .seg__btn { flex: 1; }
+}
