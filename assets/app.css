@@ -1089,3 +1089,18 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
   .podium__medal { position: static; width: 24px; height: 24px; font-size: 12px; border: 0; }
   .podium__col--1 .podium__medal { width: 28px; height: 28px; font-size: 13px; }
 }
+
+/* Mobile: danh sách xếp hạng không mất thông tin chính */
+.lbl-l, .lbl-s { font-style: normal; }
+.lbl-s { display: none; }
+@media (max-width: 640px) {
+  .lbl-l { display: none; }
+  .lbl-s { display: inline; }
+  .row { gap: 8px; }
+  .row__rank, .list--top .row__rank { width: 14px; font-size: 13px; }
+  .row__main { overflow: hidden; }
+  .row__sub--dots { flex-wrap: wrap; white-space: normal; overflow: visible; row-gap: 2px; column-gap: 5px; }
+  .row__sub--dots > * { white-space: nowrap; }
+  .row__end { min-width: 78px; padding-left: 4px; }
+  .rp-author__bar { max-width: 100%; }
+}

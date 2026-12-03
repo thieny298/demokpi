@@ -495,7 +495,7 @@
     return '<a class="row" href="' + href('pv/' + x.r.id) + '" title="' + esc(x.r.name) + '"><span class="row__rank row__rank--' + (i + 1) + '">' + (i + 1) + '</span>' +
       '<div class="sidebar__avatar">' + esc(initials(x.r.name)) + '</div>' +
       '<div class="row__main"><div class="row__title"><span class="t">' + esc(x.r.name) + '</span>' + (x.r.type === 'ctv' ? '<span class="tag">CTV</span>' : '') + '</div>' +
-      '<div class="row__sub row__sub--dots"><span>' + esc(u ? uName(u) : '') + '</span><span class="num">' + full(x.bai) + ' bài</span>' + (x.read != null ? '<span class="num">readability ' + nf0.format(x.read) + '%</span>' : '') + '</div>' +
+      '<div class="row__sub row__sub--dots"><span>' + esc(u ? uName(u) : '') + '</span><span class="num">' + full(x.bai) + ' bài</span>' + (x.read != null ? '<span class="num"><i class="lbl-l">readability</i><i class="lbl-s">đọc</i> ' + nf0.format(x.read) + '%</span>' : '') + '</div>' +
       (opts.noBar ? '' : '<span class="rp-author__bar"><span style="width:' + (x.time / top * 100).toFixed(1) + '%"></span></span>') + '</div>' +
       '<div class="row__end"><div class="row__value num">' + withU(nf1.format(x.time), 'giây / lượt đọc') + '</div></div></a>'
   }
@@ -1018,7 +1018,7 @@
     const tabBtn = (k, l) => '<button class="seg__btn' + (tab === k ? ' is-active' : '') + '" data-act="rp-tab" data-v="' + k + '">' + l + '</button>'
     const authorRows = list.map((x, i) => {
       const u = unit(x.r.unit)
-      const meta = [u ? esc(uName(u)) : '', full(x.v.bai) + ' bài', x.v.read != null ? 'readability ' + nf0.format(x.v.read) + '%' : ''].filter(Boolean).map(s => '<span>' + s + '</span>').join('')
+      const meta = [u ? esc(uName(u)) : '', full(x.v.bai) + ' bài', x.v.read != null ? '<i class="lbl-l">readability</i><i class="lbl-s">đọc</i> ' + nf0.format(x.v.read) + '%' : ''].filter(Boolean).map(s => '<span>' + s + '</span>').join('')
       return '<a class="row rp-author" href="' + href('pv/' + x.r.id) + '" title="' + esc(x.r.name) + '"><span class="row__rank row__rank--' + (i + 1) + '">' + (i + 1) + '</span>' +
         '<div class="sidebar__avatar">' + esc(initials(x.r.name)) + '</div>' +
         '<div class="row__main"><div class="row__title"><span class="t">' + esc(x.r.name) + '</span>' + (x.r.type === 'ctv' ? '<span class="tag">CTV</span>' : '') + '</div><div class="row__sub row__sub--dots">' + meta + '</div>' +
@@ -1058,7 +1058,7 @@
   function readCard(m) {
     const list = readRank(m, isMonth(), 10)
     const top = list.length ? list[0].time : 1
-    const pod = podium(list.slice(0, 3).map(x => { const u = unit(x.r.unit); return { name: x.r.name, href: href('pv/' + x.r.id), ava: esc(initials(x.r.name)), value: withU(nf1.format(x.time), 'giây / lượt đọc'), sub: esc(u ? uName(u) : ''), delta: full(x.bai) + ' bài' + (x.read != null ? ' · readability ' + nf0.format(x.read) + '%' : ''), st: 'none' } }))
+    const pod = podium(list.slice(0, 3).map(x => { const u = unit(x.r.unit); return { name: x.r.name, href: href('pv/' + x.r.id), ava: esc(initials(x.r.name)), value: withU(nf1.format(x.time), 'giây / lượt đọc'), sub: esc(u ? uName(u) : ''), delta: full(x.bai) + ' bài' + (x.read != null ? ' · đọc ' + nf0.format(x.read) + '%' : ''), st: 'none' } }))
     return '<section class="card span-6">' + rankHead('clock', 'Thời gian đọc cao nhất', m) +
       (list.length ? pod + '<div class="list list--top">' + list.slice(3).map((x, i) => readRow(x, i + 3, { top, noBar: true })).join('') + '</div>' : '<div class="empty">' + icon('clock') + '<div>Chưa có dữ liệu thời gian đọc</div></div>') +
       '<div class="note rp-note rp-note--foot">Thời gian đọc trung bình mỗi lượt xem · chỉ tính tác giả có từ ' + READ_MIN_BAI + ' bài/tháng.</div></section>'
