@@ -977,11 +977,11 @@
       const rows = list.map(x => {
         const v = o.cur(x), p = o.prev(x), d = Cd ? pctChg(v, p) : null
         return '<a class="rp-bar rp-bar--cmp" href="' + href('don-vi/' + x.u.id) + '" title="' + esc(uName(x.u)) + ' · ' + curLbl + ': ' + full(v) + (p != null ? ' · ' + cmpLbl + ': ' + full(p) : '') + '">' +
-          '<span class="rp-bar__name"><span class="t">' + esc(uName(x.u)) + '</span></span>' +
+          '<span class="rp-bar__name"><span class="t">' + esc(uName(x.u)) + '</span>' + (o.extra ? o.extra(x) : '') + '</span>' +
           '<span class="rp-bar__tracks"><span class="rp-bar__track"><span class="rp-bar__fill" style="width:' + (v / maxV * 100).toFixed(2) + '%"></span></span>' +
           (Cd ? '<span class="rp-bar__track rp-bar__track--prev"><span class="rp-bar__fill rp-bar__fill--prev" style="width:' + ((p || 0) / maxV * 100).toFixed(2) + '%"></span></span>' : '') + '</span>' +
           '<span class="rp-bar__val num"><span class="rp-bar__top">' + badge(d) + '<b>' + full(v) + (o.unit ? ' <i class="rp-bar__unit">' + o.unit + '</i>' : '') + '</b></span>' +
-          (Cd ? '<small class="rp-bar__pv">' + cmpLblShort + ': ' + (p != null ? full(p) : '—') + '</small>' : '') + (o.extra ? o.extra(x) : '') + '</span></a>'
+          (Cd ? '<small class="rp-bar__pv">' + (p != null ? full(p) + (o.unit ? ' ' + o.unit : '') : '—') + '</small>' : '') + '</span></a>'
       }).join('')
       const legend = '<div class="legend"><span class="legend__item"><span class="legend__sw"></span>' + curLbl + '</span>' + (Cd ? '<span class="legend__item"><span class="legend__sw rp-leg-prev"></span>' + cmpLbl + '</span>' : '') + '</div>'
       return '<section class="card span-6 rp-share"><div class="card__head card__head--rank rp-head-wrap"><div class="card__title">' + icon(o.icon) + '<div class="card__ttl"><span class="card__name">' + o.title + '</span><span class="card__when">' + modeLbl + (Cd ? ' · so với ' + cmpLblS : '') + '</span></div></div>' + (o.seg || '') + '</div>' +
