@@ -1225,3 +1225,11 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
 .ut-tier em { font-style: normal; font-weight: 700; }
 .ut-tier em.good { color: var(--good); }
 .ut-tier em.bad { color: var(--bad); }
+
+/* Thanh cuộn mảnh, nhạt (giống sidebar) cho các vùng cuộn trong card */
+.rp-cat__rows, .table-wrap { scrollbar-width: thin; scrollbar-color: #e3e9ef transparent; }
+.rp-cat__rows::-webkit-scrollbar, .table-wrap::-webkit-scrollbar { width: 4px; height: 4px; }
+.rp-cat__rows::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track { background: transparent; }
+.rp-cat__rows::-webkit-scrollbar-thumb, .table-wrap::-webkit-scrollbar-thumb { background: #e3e9ef; border-radius: 4px; }
+.rp-cat__rows::-webkit-scrollbar-thumb:hover, .table-wrap::-webkit-scrollbar-thumb:hover { background: #cfd8e1; }
+.rp-cat__rows::-webkit-scrollbar-button, .table-wrap::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
