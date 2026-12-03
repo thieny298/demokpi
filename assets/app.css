@@ -1106,3 +1106,28 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
 @media (max-width: 640px) {
   .row__sub, .row__sub--dots, .row__sub--dots > * { font-size: 11px; }
 }
+
+/* Báo cáo tháng: 2 thanh (kỳ này / cùng kỳ), card tăng giảm ngang hàng */
+.rp-bar__tracks { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rp-bar--cmp .rp-bar__track { height: 10px; border-radius: 5px; }
+.rp-bar--cmp .rp-bar__fill { border-radius: 5px; }
+.rp-bar--cmp .rp-bar__track--prev { height: 7px; }
+.rp-bar__fill--prev { background: linear-gradient(90deg, #dbeef6, #a9d6e8); }
+.legend__sw.rp-leg-prev { width: 14px; height: 8px; border-radius: 4px; opacity: 1; margin-right: 6px; background: linear-gradient(90deg, #dbeef6, #a9d6e8); vertical-align: 0; }
+.rp-bar__pb, .rp-bar__pv { display: block; font-size: 11px; font-weight: 500; color: var(--text-3); line-height: 1.3; }
+.rp-bar__val .rp-bar__pv { font-weight: 600; }
+.rp-bar--cmp { min-height: 62px; box-sizing: border-box; }
+.rp-chg .rp-div { min-height: 62px; box-sizing: border-box; padding: 5px 0; }
+.rp-chg .card__head, .rp-share .card__head { min-height: 64px; box-sizing: border-box; }
+
+/* Tổng quan: số năm ngoái đậm hơn */
+.yoy__prev { color: var(--text-2); font-weight: 600; }
+
+/* Chi tiết chuyên mục: dòng cùng kỳ */
+.ut-prev { display: block; font-size: 11px; font-weight: 500; color: var(--text-3); white-space: nowrap; }
+.ut-table td { vertical-align: top; }
+.ut-cmp { row-gap: 14px; }
+@media (max-width: 640px) {
+  .rp-bar--cmp { min-height: 0; }
+  .rp-bar__tracks { grid-area: t; }
+}
