@@ -963,3 +963,6 @@ body.has-modal { overflow: hidden; }
   .site__cells { grid-template-columns: 1fr; }
   .site__cell:first-child { grid-column: auto; }
 }
+
+/* Hero "Lượt xem toàn báo" (chưa giao KPI): dòng đơn vị dưới số cùng kỳ */
+.hero__unit { font-size: 11.5px; opacity: .75; margin-top: 2px; }
