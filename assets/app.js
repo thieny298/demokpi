@@ -965,31 +965,39 @@
       '<div class="card stat"><div class="stat__label">' + icon('news') + 'Đơn vị tăng so với cùng kỳ</div><div class="stat__value num">' + (withCmp.length ? upN + '<span class="faint" style="font-size:14px;font-weight:600"> / ' + units.length + '</span>' : '—') + '<small class="u">chuyên mục &amp; văn phòng</small></div><div class="stat__sub">' + (withCmp.length ? 'riêng ' + esc(mo.label) + ' so với ' + esc(prevLbl) : 'đang tải số cùng kỳ…') + '</div></div>' +
       '</div>'
 
-    // --- Biểu đồ 1: pageviews theo chuyên mục (số bài dưới tên, vạch đen = cùng kỳ)
-    const byVal = units.slice().sort((a, b) => val(b) - val(a))
-    const maxV = Math.max(1, ...units.map(x => Math.max(val(x), pval(x) || 0)))
-    const barRows = byVal.map(x => {
-      const p = pval(x), b = bval(x), pb = pbval(x)
-      return '<a class="rp-bar' + (Cd ? ' rp-bar--cmp' : '') + '" href="' + href('don-vi/' + x.u.id) + '" title="' + esc(uName(x.u)) + (p ? ' · ' + pLbl + ': ' + full(p) + ' pageviews' : '') + '">' +
-        '<span class="rp-bar__name"><span class="t">' + esc(uName(x.u)) + '</span>' + (b != null ? '<small class="num">' + full(b) + ' bài</small>' : '') + (Cd ? '<small class="num rp-bar__pb">' + pLbl + ': ' + (pb != null ? full(pb) + ' bài' : '—') + '</small>' : '') + '</span>' +
-        '<span class="rp-bar__tracks"><span class="rp-bar__track"><span class="rp-bar__fill" style="width:' + (val(x) / maxV * 100).toFixed(2) + '%"></span></span>' +
-        (Cd ? '<span class="rp-bar__track rp-bar__track--prev"><span class="rp-bar__fill rp-bar__fill--prev" style="width:' + ((p || 0) / maxV * 100).toFixed(2) + '%"></span></span>' : '') + '</span>' +
-        '<span class="rp-bar__val num">' + full(val(x)) + (Cd ? '<small class="rp-bar__pv">' + (p ? full(p) : '—') + '</small>' : '') + '<small class="u">' + nf1.format(tot ? val(x) / tot * 100 : 0) + '%/toàn trang</small></span></a>'
-    }).join('')
-    const chartShare = '<section class="card span-7 rp-share"><div class="card__head card__head--rank rp-head-wrap"><div class="card__title">' + icon('layers') + '<div class="card__ttl"><span class="card__name">Pageviews theo chuyên mục</span><span class="card__when">' + modeLbl + '</span></div></div>' + modeSeg() + '</div>' +
-      '<div class="card__body"><div class="rp-bars">' + barRows + '</div><div class="legend"><span class="legend__item"><span class="legend__sw"></span>' + (mode === 'cum' ? 'Lũy kế ' + esc(D().period.label) : esc(mo.label)) + '</span>' + (Cd ? '<span class="legend__item"><span class="legend__sw rp-leg-prev"></span>Cùng kỳ ' + (mode === 'cum' ? 'lũy kế KPI ' + esc(cy) : esc(prevLbl)) + '</span>' : '') + '</div></div></section>'
-
-    // --- Biểu đồ 2: tăng / giảm so với cùng kỳ (theo cùng nút Tháng / Lũy kế)
-    const byD = units.filter(x => dval(x) != null)
-    const maxD = Math.max(10, ...byD.map(x => Math.abs(dval(x))))
-    const divRows = byVal.map(x => {
-      const d = dval(x), w = d == null ? 0 : Math.min(50, Math.abs(d) / maxD * 50)
-      return '<div class="rp-div" title="' + esc(uName(x.u)) + ': ' + full(val(x)) + ' so với ' + full(pval(x)) + '"><span class="rp-div__name">' + esc(uName(x.u)) + '</span>' +
-        '<span class="rp-div__track"><span class="rp-div__fill rp-div__fill--' + (d == null || d >= 0 ? 'up' : 'down') + '" style="' + (d >= 0 ? 'left:50%' : 'right:50%') + ';width:' + w.toFixed(2) + '%"></span></span>' +
-        '<span class="rp-div__val">' + chgTxt(d) + '</span></div>'
-    }).join('')
-    const chartChg = '<section class="card span-5 rp-chg"><div class="card__head card__head--rank rp-head-wrap"><div class="card__title">' + icon('up') + '<div class="card__ttl"><span class="card__name">Tăng / giảm so với cùng kỳ</span><span class="card__when">' + modeLbl + ' so với ' + (mode === 'cum' ? 'cùng kỳ KPI ' + esc(cy) : esc(prevLbl)) + '</span></div></div></div>' +
-      '<div class="card__body">' + (byD.length ? '<div class="rp-divs">' + divRows + '</div>' : '<div class="empty">' + icon('calendar') + '<div>Đang tải số cùng kỳ…</div></div>') + '</div></section>'
+    // --- So sánh cùng kỳ: mỗi chỉ số một cặp card (2 thanh kỳ này / cùng kỳ  +  tăng giảm ngang hàng)
+    const curLbl = mode === 'cum' ? 'Lũy kế ' + esc(D().period.label) : esc(mo.label)
+    const cmpLbl = mode === 'cum' ? 'Lũy kế KPI ' + esc(cy) : esc(prevLbl)
+    const cmpLblS = mode === 'cum' ? 'lũy kế KPI ' + esc(cy) : esc(prevLbl)
+    function cmpPair(o) {
+      const list = units.filter(x => o.cur(x) != null).sort((a, b) => o.cur(b) - o.cur(a))
+      const maxV = Math.max(1, ...list.map(x => Math.max(o.cur(x), o.prev(x) || 0)))
+      const rows = list.map(x => {
+        const v = o.cur(x), p = o.prev(x)
+        return '<a class="rp-bar rp-bar--cmp" href="' + href('don-vi/' + x.u.id) + '" title="' + esc(uName(x.u)) + ' · ' + curLbl + ': ' + full(v) + (p != null ? ' · ' + cmpLbl + ': ' + full(p) : '') + '">' +
+          '<span class="rp-bar__name"><span class="t">' + esc(uName(x.u)) + '</span></span>' +
+          '<span class="rp-bar__tracks"><span class="rp-bar__track"><span class="rp-bar__fill" style="width:' + (v / maxV * 100).toFixed(2) + '%"></span></span>' +
+          (Cd ? '<span class="rp-bar__track rp-bar__track--prev"><span class="rp-bar__fill rp-bar__fill--prev" style="width:' + ((p || 0) / maxV * 100).toFixed(2) + '%"></span></span>' : '') + '</span>' +
+          '<span class="rp-bar__val num">' + full(v) + (Cd ? '<small class="rp-bar__pv">' + (p != null ? full(p) : '—') + '</small>' : '') + (o.extra ? o.extra(x) : '') + '</span></a>'
+      }).join('')
+      const legend = '<div class="legend"><span class="legend__item"><span class="legend__sw"></span>' + curLbl + '</span>' + (Cd ? '<span class="legend__item"><span class="legend__sw rp-leg-prev"></span>' + cmpLbl + '</span>' : '') + '</div>'
+      const left = '<section class="card ' + (Cd ? 'span-7' : 'span-12') + ' rp-share"><div class="card__head card__head--rank rp-head-wrap"><div class="card__title">' + icon(o.icon) + '<div class="card__ttl"><span class="card__name">' + o.title + '</span><span class="card__when">' + modeLbl + (Cd ? ' · so với ' + cmpLblS : '') + '</span></div></div>' + (o.seg || '') + '</div>' +
+        '<div class="card__body"><div class="rp-bars">' + (rows || '<div class="empty">Chưa có dữ liệu</div>') + '</div>' + legend + '</div></section>'
+      const withD = list.filter(x => pctChg(o.cur(x), o.prev(x)) != null)
+      const maxD = Math.max(10, ...withD.map(x => Math.abs(pctChg(o.cur(x), o.prev(x)))))
+      const divRows = list.map(x => {
+        const d = pctChg(o.cur(x), o.prev(x)), w = d == null ? 0 : Math.min(50, Math.abs(d) / maxD * 50)
+        return '<div class="rp-div"><span class="rp-div__name">' + esc(uName(x.u)) + '</span>' +
+          '<span class="rp-div__track"><span class="rp-div__fill rp-div__fill--' + (d == null || d >= 0 ? 'up' : 'down') + '" style="' + (d == null || d >= 0 ? 'left:50%' : 'right:50%') + ';width:' + w.toFixed(2) + '%"></span></span>' +
+          '<span class="rp-div__val">' + chgTxt(d) + '</span></div>'
+      }).join('')
+      const right = '<section class="card span-5 rp-chg"><div class="card__head card__head--rank rp-head-wrap"><div class="card__title">' + icon('up') + '<div class="card__ttl"><span class="card__name">' + o.chgTitle + '</span><span class="card__when">' + modeLbl + ' so với ' + cmpLblS + '</span></div></div></div>' +
+        '<div class="card__body">' + (withD.length ? '<div class="rp-divs">' + divRows + '</div>' : '<div class="empty">' + icon('calendar') + '<div>Đang tải số cùng kỳ…</div></div>') + '</div></section>'
+      return left + (Cd ? right : '')
+    }
+    const pvPair = cmpPair({ title: 'Pageviews so với cùng kỳ', chgTitle: 'Tăng / giảm pageviews', icon: 'layers', seg: modeSeg(), cur: val, prev: pval,
+      extra: x => '<small class="u">' + nf1.format(tot ? val(x) / tot * 100 : 0) + '%/toàn trang</small>' })
+    const baiPair = cmpPair({ title: 'Tin bài so với cùng kỳ', chgTitle: 'Tăng / giảm tin bài', icon: 'file', cur: bval, prev: pbval })
 
     // --- Tỷ lệ tin bài theo mức pageviews (donut, màu hệ thống)
     let quality = ''
@@ -1059,7 +1067,7 @@
     return monthChips() +
       '<div class="head head--actions"><div><h1 class="head__title">Báo cáo tháng ' + esc(monthWord(mo.label).replace('tháng ', '')) + '</h1><div class="head__sub">Toàn trang Thanh Niên · ' + mainUnits().length + ' chuyên mục &amp; văn phòng · cập nhật ' + esc(dateTxt(D().updatedAt)) + '</div></div>' +
       (cmpYears().length ? '<label class="rp-cmp">So sánh với ' + cmpSel + '</label>' : '') + '</div>' +
-      '<div class="grid grid--dash">' + strip + chartShare + chartChg + quality + authorsCard + table + '</div>'
+      '<div class="grid grid--dash">' + strip + pvPair + baiPair + quality + authorsCard + table + '</div>'
   }
   function modeSeg() {
     const cum = S.ui.rpMode === 'cum'

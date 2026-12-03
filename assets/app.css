@@ -1131,3 +1131,11 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
   .rp-bar--cmp { min-height: 0; }
   .rp-bar__tracks { grid-area: t; }
 }
+
+/* Báo cáo tháng: tách Pageviews / Tin bài so với cùng kỳ, bỏ nền xám sau thanh */
+.rp-bar__track, .rp-bar--cmp .rp-bar__track { background: none; }
+.rp-bar--cmp .rp-bar__track { height: 12px; }
+.rp-bar--cmp .rp-bar__track--prev { height: 8px; }
+.rp-bar--cmp, .rp-chg .rp-div { min-height: 56px; }
+.rp-bar--cmp .rp-bar__val .u { display: block; }
+.rp-bar--cmp, .rp-chg .rp-div { min-height: 60px; }
