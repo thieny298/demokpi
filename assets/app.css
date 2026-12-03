@@ -966,3 +966,8 @@ body.has-modal { overflow: hidden; }
 
 /* Hero "Lượt xem toàn báo" (chưa giao KPI): dòng đơn vị dưới số cùng kỳ */
 .hero__unit { font-size: 11.5px; opacity: .75; margin-top: 2px; }
+
+/* Đơn vị (pageviews, bài…) nằm nhỏ ngay dưới con số, căn theo số; không làm rớt dòng trên mobile */
+.num .u, .stat__value .u, .row__value .u, .podium__value .u, .hero__value .u, .hero__vs-value .u { display: block; font-size: 10.5px; font-weight: 500; letter-spacing: .01em; line-height: 1.25; opacity: .6; margin-top: 1px; white-space: nowrap; }
+.hero__value .u, .hero__vs-value .u { font-size: 12px; opacity: .8; margin-top: 2px; }
+.podium__value { display: block; }
