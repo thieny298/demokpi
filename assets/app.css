@@ -1044,14 +1044,32 @@ body.has-modal { overflow: hidden; }
 .rp-cmp--sm { font-size: 12.5px; }
 .rp-cmp--sm .select { height: 30px; font-size: 12.5px; }
 button.card__more { width: 100%; border: 0; background: none; font: inherit; cursor: pointer; }
-.chart__bar--cur { fill: var(--primary); }
-.chart__bar--cur.is-sel { fill: var(--primary-700); }
-.chart__bar--cmp { fill: var(--primary-100); }
-.legend__sw--cur { background: var(--primary); }
-.legend__sw--pair { background: var(--primary-100); }
+.chart__bar--cur { fill: url(#pg-cur); }
+.chart__bar--cur.is-sel { fill: url(#pg-sel); }
+.chart__bar--cmp { fill: url(#pg-cmp); }
+.legend__sw--cur { background: linear-gradient(180deg, #5aa8f8, #1f5fd6); }
+.legend__sw--pair { background: linear-gradient(180deg, #dcebfd, #bcd6f8); }
 @media (max-width: 640px) {
   .rp-quality { grid-template-columns: 1fr; gap: 12px; }
   .rp-donut { max-width: 180px; }
 }
 .card__head .rp-cmp { margin-left: auto; }
 @media (max-width: 640px) { .card__head .rp-cmp { margin-left: 0; } }
+
+/* --- vòng 3: donut tooltip, donut + top 5 cùng hàng --- */
+.rp-quality { grid-template-columns: 1fr; gap: 14px; }
+.rp-donut-wrap { position: relative; max-width: 220px; margin: 0 auto; width: 100%; }
+.rp-donut__arc { cursor: pointer; transition: stroke-width .15s, opacity .15s; }
+.rp-donut__arc.is-on { stroke-width: 24; }
+.rp-quality:has(.rp-donut__arc.is-on) .rp-donut__arc:not(.is-on) { opacity: .45; }
+.rp-tip { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; min-width: 112px; padding: 8px 10px; border-radius: 10px; background: var(--card); box-shadow: var(--shadow-lg); text-align: center; pointer-events: none; display: flex; flex-direction: column; gap: 1px; }
+.rp-tip[hidden] { display: none; }
+.rp-tip span { font-size: 11.5px; font-weight: 600; color: var(--text-2); }
+.rp-tip strong { font-size: 20px; font-weight: 800; }
+.rp-tip small { font-size: 12px; color: var(--text-2); }
+.rp-q[data-arc] { cursor: default; border-radius: 8px; }
+.rp-q.is-on { background: var(--line-2); }
+.rp-q { padding: 8px 6px; }
+.rp-q__val { font-size: 17px; }
+.rp-head-stack { flex-wrap: wrap; row-gap: 10px; }
+.rp-note--foot { padding: 10px 16px 14px; border-top: 1px solid var(--line-2); }

@@ -474,7 +474,10 @@
     const kpi = opts.kpiM ? '<line class="chart__kpi" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(opts.kpiM).toFixed(1) + '" y2="' + y(opts.kpiM).toFixed(1) + '"/>' : ''
     CHARTS[id] = { values, kpiM: opts.kpiM || 0, cmp, cmpLabel: opts.cmpLabel, unitLabel: opts.unitLabel || 'pageviews' }
     return '<div class="chart"><div class="chart__readout" id="' + id + '-ro">' + readout(id, m) + '</div>' +
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ cột 12 tháng">' + g + bars + kpi + '</svg>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ cột 12 tháng"><defs>' +
+      '<linearGradient id="pg-cur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa8f8"/><stop offset="1" stop-color="#1f5fd6"/></linearGradient>' +
+      '<linearGradient id="pg-sel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8ff2"/><stop offset="1" stop-color="#1747b8"/></linearGradient>' +
+      '<linearGradient id="pg-cmp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebfd"/><stop offset="1" stop-color="#bcd6f8"/></linearGradient></defs>' + g + bars + kpi + '</svg>' +
       '<div class="legend"><span class="legend__item"><span class="legend__sw legend__sw--cur"></span>' + esc(opts.curLabel || D().period.label) + '</span>' + (cmp ? '<span class="legend__item"><span class="legend__sw legend__sw--pair"></span>' + esc(opts.cmpLabel) + '</span>' : '') + (opts.kpiM ? '<span class="legend__item"><span class="legend__sw legend__sw--kpi"></span>KPI tháng</span>' : '') + '</div></div>'
   }
 
@@ -495,7 +498,7 @@
       '<div class="sidebar__avatar">' + esc(initials(x.r.name)) + '</div>' +
       '<div class="row__main"><div class="row__title"><span class="t">' + esc(x.r.name) + '</span>' + (x.r.type === 'ctv' ? '<span class="tag">CTV</span>' : '') + '</div>' +
       '<div class="row__sub row__sub--dots"><span>' + esc(u ? uName(u) : '') + '</span><span class="num">' + full(x.bai) + ' bài</span>' + (x.read != null ? '<span class="num">readability ' + nf0.format(x.read) + '%</span>' : '') + '</div>' +
-      '<span class="rp-author__bar"><span style="width:' + (x.time / top * 100).toFixed(1) + '%"></span></span></div>' +
+      (opts.noBar ? '' : '<span class="rp-author__bar"><span style="width:' + (x.time / top * 100).toFixed(1) + '%"></span></span>') + '</div>' +
       '<div class="row__end"><div class="row__value num">' + withU(nf1.format(x.time), 'giây / lượt đọc') + '</div></div></a>'
   }
 
@@ -895,12 +898,13 @@
     const arcs = parts.map(x => {
       const len = x.v / total * C
       const gap = x.v && len > 4 ? 2 : 0
-      const a = '<circle r="' + R + '" cx="70" cy="70" fill="none" stroke="' + x.color + '" stroke-width="20" stroke-dasharray="' + Math.max(0, len - gap).toFixed(2) + ' ' + (C - Math.max(0, len - gap)).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"><title>' + esc(x.label) + ': ' + full(x.v) + '</title></circle>'
+      const tip = esc(x.label) + '|' + nf1.format(x.v / total * 100) + '%|' + full(x.v) + ' bài'
+      const a = '<circle class="rp-donut__arc" data-tip="' + tip + '" r="' + R + '" cx="70" cy="70" fill="none" stroke="' + x.color + '" stroke-width="20" stroke-dasharray="' + Math.max(x.v ? 1.5 : 0, len - gap).toFixed(2) + ' ' + (C - Math.max(x.v ? 1.5 : 0, len - gap)).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"/>'
       off += len
       return a
     }).join('')
-    return '<svg class="rp-donut" viewBox="0 0 140 140" role="img" aria-label="Biểu đồ tròn"><circle r="' + R + '" cx="70" cy="70" fill="none" stroke="var(--line-2)" stroke-width="20"/>' + arcs +
-      '<text x="70" y="68" text-anchor="middle" class="rp-donut__num">' + center + '</text><text x="70" y="86" text-anchor="middle" class="rp-donut__sub">' + sub + '</text></svg>'
+    return '<div class="rp-donut-wrap"><div class="rp-tip" hidden></div><svg class="rp-donut" viewBox="0 0 140 140" role="img" aria-label="Biểu đồ tròn"><circle r="' + R + '" cx="70" cy="70" fill="none" stroke="var(--line-2)" stroke-width="20"/>' + arcs +
+      '<text x="70" y="68" text-anchor="middle" class="rp-donut__num">' + center + '</text><text x="70" y="86" text-anchor="middle" class="rp-donut__sub">' + sub + '</text></svg></div>'
   }
 
   function viewReport() {
@@ -989,9 +993,9 @@
         { label: 'Dưới 1K pageviews', v: b1, p: p1, color: 'var(--warn)' }
       ]
       const pctOf = (n, t) => t ? nf1.format(n / t * 100) + '%' : '—'
-      quality = '<section class="card span-12"><div class="card__head"><div class="card__title">' + icon('file') + '<div class="card__ttl"><span class="card__name">Tỷ lệ tin bài theo mức pageviews</span><span class="card__when">' + full(bai) + ' bài trong ' + esc(mo.label) + '</span></div></div></div>' +
+      quality = '<section class="card span-5"><div class="card__head"><div class="card__title">' + icon('file') + '<div class="card__ttl"><span class="card__name">Tỷ lệ tin bài theo mức pageviews</span><span class="card__when">' + full(bai) + ' bài trong ' + esc(mo.label) + '</span></div></div></div>' +
         '<div class="card__body rp-quality">' + donut(parts, full(bai), 'tin bài') +
-        '<div class="rp-legend">' + parts.map(x => '<div class="rp-q"><span class="rp-q__sw" style="background:' + x.color + '"></span><span class="rp-q__label">' + x.label + '<small>' + (x.p != null ? esc(prevLbl) + ': ' + full(x.p) + ' bài (' + pctOf(x.p, pb) + ')' : '&nbsp;') + '</small></span>' +
+        '<div class="rp-legend">' + parts.map((x, i) => '<div class="rp-q" data-arc="' + i + '"><span class="rp-q__sw" style="background:' + x.color + '"></span><span class="rp-q__label">' + x.label + '<small>' + (x.p != null ? esc(prevLbl) + ': ' + full(x.p) + ' bài (' + pctOf(x.p, pb) + ')' : '&nbsp;') + '</small></span>' +
           '<span class="rp-q__val num">' + pctOf(x.v, bai) + '<small class="u">' + full(x.v) + ' bài</small></span></div>').join('') + '</div></div></section>'
     }
 
@@ -1022,7 +1026,7 @@
         '<span class="rp-author__bar"><span style="width:' + (num0(x) / topV * 100).toFixed(1) + '%"></span></span></div>' +
         '<div class="row__end"><div class="row__value num">' + withU(valTxt(x), unitTxt) + '</div></div></a>'
     }).join('')
-    const authorsCard = '<section class="card span-12"><div class="card__head card__head--rank rp-head-wrap"><div class="card__title">' + icon('trophy') + '<div class="card__ttl"><span class="card__name">Top 5 tác giả ' + esc(mo.label) + '</span><span class="card__when">' + note + '</span></div></div>' +
+    const authorsCard = '<section class="card ' + (quality ? 'span-7' : 'span-12') + '"><div class="card__head card__head--rank rp-head-wrap rp-head-stack"><div class="card__title">' + icon('trophy') + '<div class="card__ttl"><span class="card__name">Top 5 tác giả ' + esc(mo.label) + '</span><span class="card__when">' + note + '</span></div></div>' +
       '<div class="seg" role="group" aria-label="Xếp hạng theo">' + tabBtn('total', 'Tổng') + tabBtn('time', 'Thời gian đọc') + tabBtn('avg', 'PV / bài') + '</div></div>' +
       '<div class="list rp-authors">' + (authorRows || '<div class="empty">' + icon('users') + '<div>Chưa có dữ liệu tác giả cho ' + esc(mo.label) + '</div></div>') + '</div>' +
       '<button class="card__more" data-act="reps-month" title="Xem tất cả phóng viên theo tháng">Xem tất cả phóng viên ' + icon('chevRight', 'ic--sm') + '</button></section>'
@@ -1055,9 +1059,10 @@
   function readCard(m) {
     const list = readRank(m, isMonth(), 10)
     const top = list.length ? list[0].time : 1
+    const pod = podium(list.slice(0, 3).map(x => { const u = unit(x.r.unit); return { name: x.r.name, href: href('pv/' + x.r.id), ava: esc(initials(x.r.name)), value: withU(nf1.format(x.time), 'giây / lượt đọc'), sub: esc(u ? uName(u) : ''), delta: full(x.bai) + ' bài' + (x.read != null ? ' · readability ' + nf0.format(x.read) + '%' : ''), st: 'none' } }))
     return '<section class="card span-6">' + rankHead('clock', 'Thời gian đọc cao nhất', m) +
-      '<div class="note rp-note">Thời gian đọc trung bình mỗi lượt xem, tác giả có từ ' + READ_MIN_BAI + ' bài/tháng.</div>' +
-      '<div class="list list--top">' + (list.length ? list.map((x, i) => readRow(x, i, { top })).join('') : '<div class="empty">' + icon('clock') + '<div>Chưa có dữ liệu thời gian đọc</div></div>') + '</div></section>'
+      (list.length ? pod + '<div class="list list--top">' + list.slice(3).map((x, i) => readRow(x, i + 3, { top, noBar: true })).join('') + '</div>' : '<div class="empty">' + icon('clock') + '<div>Chưa có dữ liệu thời gian đọc</div></div>') +
+      '<div class="note rp-note rp-note--foot">Thời gian đọc trung bình mỗi lượt xem · chỉ tính tác giả có từ ' + READ_MIN_BAI + ' bài/tháng.</div></section>'
   }
   function viewRepsHome() {
     const m = S.m
@@ -1885,6 +1890,24 @@
     t.ownerSVGElement.querySelectorAll('.chart__hit').forEach(h => h.classList.toggle('is-on', h === t))
   }
   document.addEventListener('pointerover', e => { const t = e.target.closest('.chart__hit'); if (t) showTip(t) })
+  // Tooltip biểu đồ tròn: rê vào lát cắt hoặc dòng chú thích
+  function donutTip(e) {
+    const row = e.target.closest('.rp-q[data-arc]')
+    const card = e.target.closest('.rp-quality')
+    if (!card) return
+    const arcs = card.querySelectorAll('.rp-donut__arc[data-tip]')
+    const arc = e.target.closest('.rp-donut__arc[data-tip]') || (row ? arcs[Number(row.dataset.arc)] : null)
+    const tip = card.querySelector('.rp-tip')
+    arcs.forEach(a => a.classList.toggle('is-on', a === arc))
+    card.querySelectorAll('.rp-q[data-arc]').forEach((r, i) => r.classList.toggle('is-on', arc && arcs[i] === arc))
+    if (!tip) return
+    if (!arc) { tip.hidden = true; return }
+    const [label, pc, n] = arc.dataset.tip.split('|')
+    tip.innerHTML = '<span>' + label + '</span><strong>' + pc + '</strong><small>' + n + '</small>'
+    tip.hidden = false
+  }
+  document.addEventListener('pointerover', donutTip)
+  document.addEventListener('pointerdown', donutTip)
   document.addEventListener('pointerdown', e => { const t = e.target.closest('.chart__hit'); if (t) showTip(t) })
 
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#app').classList.remove('is-drawer'); if (S.modal) closeModal() } })
