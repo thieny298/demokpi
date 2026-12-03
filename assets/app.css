@@ -1017,7 +1017,9 @@ body.has-modal { overflow: hidden; }
 .rp-total td { font-weight: 700; background: #fbfcfd; border-top: 2px solid var(--line); }
 
 @media (max-width: 640px) {
-  .rp-cta { width: 100%; justify-content: center; }
+  .rp-cta--desk { display: none; }
+  .rp-cta-row { display: block; }
+  .rp-cta--mob { width: 100%; }
   .rp-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'n v' 't t'; row-gap: 4px; }
   .rp-bar__name { grid-area: n; }
   .rp-bar__val { grid-area: v; }
@@ -1073,3 +1075,9 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
 .rp-q__val { font-size: 17px; }
 .rp-head-stack { flex-wrap: wrap; row-gap: 10px; }
 .rp-note--foot { padding: 10px 16px 14px; border-top: 1px solid var(--line-2); }
+
+/* Nút "Xem báo cáo": kiểu viền (outline), không tô nền; mobile đặt dưới các stat card */
+.rp-cta { color: var(--primary-700); border: 1.5px solid var(--primary); background: var(--card); font-weight: 700; }
+.rp-cta:hover { background: var(--primary-50); }
+.rp-cta-row { display: none; }
+@media (max-width: 640px) { .rp-cta-row { display: block; } .rp-cta--desk { display: none; } }

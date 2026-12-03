@@ -664,10 +664,10 @@
     const n = alertCount()
     const it = (path, label, ic, on, badge) => '<a class="bottomnav__item' + (on ? ' is-active' : '') + '" href="' + href(path) + '" title="' + esc(label) + '">' + icon(ic) + '<span>' + esc(label) + '</span>' + (badge ? '<span class="bottomnav__badge">' + badge + '</span>' : '') + '</a>'
     $('#bottomnav').innerHTML =
-      it('', 'Tổng quan', 'grid', r === 'home' || r === 'repsHome' || r === 'report') +
+      it('', 'Tổng quan', 'grid', r === 'home' || r === 'repsHome') +
+      it('bao-cao-thang', 'Báo cáo tháng', 'sheet', r === 'report') +
       it('chuyen-muc', 'Chuyên mục', 'news', r === 'cms' || r === 'vps' || r === 'unit') +
       it('pv', 'Phóng viên', 'users', r === 'reps' || r === 'rep') +
-      it('canh-bao', 'Cảnh báo', 'bell', r === 'alerts', n) +
       '<button class="bottomnav__item" data-act="drawer-open" title="Thêm">' + icon('more') + '<span>Thêm</span></button>'
   }
 
@@ -877,10 +877,11 @@
         : icon('check', 'ic--sm') + '<span class="good">Tất cả đơn vị đang đúng tiến độ</span>') +
       '</div></section>'
 
+    const ctaMob = '<div class="span-12 rp-cta-row"><a class="btn rp-cta rp-cta--mob" href="' + href('bao-cao-thang') + '" title="Xem báo cáo tháng">' + icon('sheet', 'ic--sm') + 'Xem báo cáo ' + esc(lm.label) + icon('chevRight', 'ic--sm') + '</a></div>'
     return monthChips() +
       '<div class="head head--actions"><div><h1 class="head__title">Tất cả chuyên mục</h1><div class="head__sub">' + cms().length + ' chuyên mục · ' + vps().length + ' văn phòng · cập nhật ' + esc(dateTxt(D().updatedAt)) + '</div></div>' +
-      '<a class="btn btn--primary rp-cta" href="' + href('bao-cao-thang') + '" title="Xem báo cáo tháng">' + icon('sheet', 'ic--sm') + 'Xem báo cáo ' + esc(lm.label) + icon('chevRight', 'ic--sm') + '</a></div>' +
-      '<div class="grid grid--dash">' + hero + (siteMode ? nkSideStats(m, all, cc, withData) + rankCard + pvCard + trend : stats + rankCard + pvCard + trend + siteCard(m)) + alertSec + '</div>'
+      '<a class="btn rp-cta rp-cta--desk" href="' + href('bao-cao-thang') + '" title="Xem báo cáo tháng">' + icon('sheet', 'ic--sm') + 'Xem báo cáo ' + esc(lm.label) + icon('chevRight', 'ic--sm') + '</a></div>' +
+      '<div class="grid grid--dash">' + hero + (siteMode ? nkSideStats(m, all, cc, withData) + ctaMob + rankCard + pvCard + trend : stats + ctaMob + rankCard + pvCard + trend + siteCard(m)) + alertSec + '</div>'
   }
 
   // ===== Báo cáo tháng =====
