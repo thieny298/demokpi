@@ -80,7 +80,7 @@
   const pctTxt = p => nf0.format(Math.round(p)) + '%'
   const initials = name => String(name).trim().split(/\s+/).slice(-2).map(w => w[0]).join('').toUpperCase()
 
-  const SAVE_UI_SKIP = ['rolePop', 'periodPop']
+  const SAVE_UI_SKIP = ['rolePop', 'periodPop', 'cmp']
   const S = {
     data: null,
     base: null,
@@ -100,6 +100,7 @@
   }
 
   try { Object.assign(S.ui, JSON.parse(localStorage.getItem(UI_KEY) || '{}')) } catch (e) {}
+  delete S.ui.cmp // so sánh không nhớ giữa các lần mở link: mặc định "Không so sánh"
   S.ui.open = S.ui.open || {}
 
   const ROLES = [
@@ -175,7 +176,7 @@
     const d = (cur / prev - 1) * 100
     return '<span class="yoy yoy--' + (d >= 0 ? 'up' : 'down') + ' num">' + (d >= 0 ? '▲' : '▼') + ' ' + nf1.format(Math.abs(d)) + '%</span>'
   }
-  function prevTxt(pc) { return pc ? '<span class="yoy__prev num" title="Cùng kỳ ' + S.cmpYear + '">' + S.cmpYear + ': ' + fmt(pc) + '</span>' : '' }
+  function prevTxt(pc) { return pc ? '<span class="yoy__prev num" title="Cùng kỳ ' + S.cmpYear + '"><span class="yoy__yr">' + S.cmpYear + ':</span> ' + fmt(pc) + '</span>' : '' }
   function isMonth() { return S.ui.rankMode === 'month' }
   function unitVal(u, m) {
     if (!isMonth()) { const s = unitStats(u, m); return { cur: s.cum, kpi: s.kpi, p: s.p, st: s.st, prev: cmpCum(u, m) } }
@@ -926,11 +927,7 @@
     const m = S.m
     const mo = months()[m]
     // Luôn so sánh: nếu đang "Không so sánh" thì tự chọn năm liền trước
-    if (!C() && cmpYears().length && !S.rpCmpLoading) {
-      S.rpCmpLoading = true
-      const y = cmpYears().includes(S.year - 1) ? S.year - 1 : cmpYears()[0]
-      setTimeout(() => setCmp(y).finally(() => { S.rpCmpLoading = false }), 0)
-    }
+    autoCmp()
     const cy = S.cmpYear
     const Cd = C()
     const cmo = Cd && Cd.period && Cd.period.months ? Cd.period.months[m] : null
@@ -1193,11 +1190,7 @@
     const u = unit(id)
     if (!u) return notFound()
     const m = S.m
-    if (!C() && cmpYears().length && !S.rpCmpLoading) {
-      S.rpCmpLoading = true
-      const y = cmpYears().includes(S.year - 1) ? S.year - 1 : cmpYears()[0]
-      setTimeout(() => setCmp(y).finally(() => { S.rpCmpLoading = false }), 0)
-    }
+    autoCmp()
     const cu = cmpUnit(u.id)
     const cLbl = i => (C() && C().period && C().period.months && C().period.months[i] ? C().period.months[i].label : 'Cùng kỳ')
     const uBai = (data, from, to) => { const v = catOf(data, u.id, 'bai', from, to); return v != null ? v : baiOf(data, u.id, from, to) }
@@ -1661,6 +1654,8 @@
 
   function render(scrollTop) {
     S.route = parseRoute()
+    // Rời trang tự so sánh thì trả về "Không so sánh" như lựa chọn của người dùng
+    if (S.cmpAuto && !['report', 'unit'].includes(S.route.name)) { S.cmpAuto = false; S.cmpYear = null; S.cmpData = null }
     chartSeq = 0
     for (const k in CHARTS) delete CHARTS[k]
     const r = S.route
@@ -2078,13 +2073,22 @@
 
   async function loadCmp() {
     const opts = cmpYears()
-    let y = S.ui.cmp === 'none' ? null : Number(S.ui.cmp)
-    if (!opts.includes(y)) y = S.ui.cmp === 'none' ? null : (opts.includes(S.year - 1) ? S.year - 1 : null)
+    // Mặc định khi mới vào: không so sánh (chỉ so sánh khi người dùng tự chọn)
+    let y = S.ui.cmp == null || S.ui.cmp === 'none' ? null : Number(S.ui.cmp)
+    if (!opts.includes(y)) y = null
+    S.cmpAuto = false
     S.cmpYear = y
     S.cmpData = null
     if (y) { try { S.cmpData = await loadYear(y) } catch (e) { S.cmpYear = null } }
   }
 
+  // Trang luôn cần so sánh: tự nạp năm liền trước, không ghi đè lựa chọn "Không so sánh" của các trang khác
+  function autoCmp() {
+    if (C() || !cmpYears().length || S.rpCmpLoading) return
+    S.rpCmpLoading = true
+    const y = cmpYears().includes(S.year - 1) ? S.year - 1 : cmpYears()[0]
+    loadYear(y).then(d => { S.cmpYear = y; S.cmpData = d; S.cmpAuto = true; render() }).catch(() => {}).finally(() => { S.rpCmpLoading = false })
+  }
   async function setCmp(v) {
     S.ui.cmp = v === 'none' ? 'none' : Number(v)
     saveUI()
