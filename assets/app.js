@@ -61,12 +61,14 @@
   const nf2 = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
   const nf0 = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 })
 
-  function fmt(n) {
+  // Hiển thị số đầy đủ (vd 46.081.688) ở mọi nơi; chỉ trục biểu đồ dùng dạng rút gọn (axisFmt)
+  function fmt(n) { return (n == null || isNaN(n)) ? '—' : nf0.format(Math.round(n)) }
+  function axisFmt(n) {
     if (n == null || isNaN(n)) return '—'
     const a = Math.abs(n)
-    if (a >= 1e9) return nf2.format(n / 1e9) + ' tỷ'
-    if (a >= 1e6) return nf1.format(n / 1e6) + ' tr'
-    if (a >= 1e4) return nf0.format(n / 1e3) + ' nghìn'
+    if (a >= 1e9) return nf2.format(n / 1e9) + 'tỷ'
+    if (a >= 1e6) return nf1.format(n / 1e6) + 'tr'
+    if (a >= 1e4) return nf0.format(n / 1e3) + 'k'
     return nf0.format(n)
   }
   const full = n => (n == null || isNaN(n)) ? '—' : nf0.format(n)
@@ -383,7 +385,7 @@
     for (let k = 0; k <= 4; k++) {
       const v = max * k / 4
       g += '<line class="chart__grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '"/>' +
-        '<text class="chart__axis" x="' + (L - 8) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end">' + fmt(v).replace(' ', '') + '</text>'
+        '<text class="chart__axis" x="' + (L - 8) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end">' + axisFmt(v) + '</text>'
     }
     const labels = months().map((mo, i) => '<text class="chart__axis" x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + mo.short + '</text>').join('')
     const kpi = kpiM ? '<line class="chart__kpi" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(kpiM).toFixed(1) + '" y2="' + y(kpiM).toFixed(1) + '"/>' : ''
@@ -412,7 +414,7 @@
     for (let k = 0; k <= 4; k++) {
       const v = max * k / 4
       g += '<line class="chart__grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '"/>' +
-        '<text class="chart__axis" x="' + (L - 8) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end">' + fmt(v).replace(' ', '') + '</text>'
+        '<text class="chart__axis" x="' + (L - 8) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end">' + axisFmt(v) + '</text>'
     }
     let bars = ''
     values.forEach((v, i) => {
@@ -713,6 +715,22 @@
     if (monthly) monthly[m] = sc.month
     return { all: Object.assign({}, all, { cum: ss.cum, month: ss.month, src: 'site' }), cc: cc ? Object.assign({}, cc, { cum: sc.cum, monthly }) : cc }
   }
+  // Cột phải khi chưa giao KPI và đã có Báo cáo tháng: gộp các ô của khung "Toàn trang" vào đây để không lặp số với thẻ lớn
+  function nkSideStats(m, all, cc, withData) {
+    const st = D().site, cs = C() && C().site
+    const v = k => (st[k] || [])[m]
+    const c = k => cs ? (cs[k] || [])[m] : null
+    const lm = months()[m]
+    const cmpLine = (k, cur) => cur != null && c(k) ? 'Cùng tháng ' + S.cmpYear + ': ' + full(c(k)) + ' ' + yoy(cur, c(k)) : '&nbsp;'
+    const card = (ic, label, val, sub) => '<div class="card stat"><div class="stat__label">' + icon(ic) + label + '</div><div class="stat__value num">' + (val == null ? '—' : full(val)) + '</div><div class="stat__sub">' + sub + '</div></div>'
+    const hot = v('b100k') != null ? '<span class="num">' + full(v('b100k')) + '</span> bài &gt;100K · <span class="num">' + full(v('b1k')) + '</span> bài &lt;1K' : cmpLine('bai', v('bai'))
+    return '<div class="stats stats--3 stats--side span-4">' +
+      (m > 0 ? card('eye', 'Pageviews riêng ' + esc(lm.label), all.month, cc ? 'Cùng tháng ' + S.cmpYear + ': ' + full(cc.monthly[m]) + ' ' + yoy(all.month, cc.monthly[m]) : '&nbsp;') : '') +
+      card('users', 'User ' + esc(lm.label), v('user'), cmpLine('user', v('user'))) +
+      card('file', 'Tổng tin bài ' + esc(lm.label), v('bai'), hot) +
+      (m > 0 ? '' : '<div class="card stat"><div class="stat__label">' + icon('news') + 'Đơn vị có số liệu</div><div class="stat__value num">' + withData + '<span class="faint" style="font-size:14px;font-weight:600"> / ' + mainUnits().length + '</span></div><div class="stat__sub">chuyên mục &amp; văn phòng</div></div>') +
+      '</div>'
+  }
   function heroNoKpi(m, all, cc) {
     const cy = S.cmpYear
     const useSite = all.src === 'site'
@@ -780,7 +798,10 @@
     const pvCard = '<section class="card span-6">' + rankHead('users', 'Top phóng viên', m) + '' + repPodium(topPV, m) + '<div class="list list--top list--compact">' +
       topPV.slice(3).map((r, i) => repRow(r, m, i + 4, { showUnit: true, noBar: true, ranked: true })).join('') + '</div><a class="card__more" href="' + href('tong-quan-pv') + '" title="Tất cả phóng viên">Tất cả phóng viên ' + icon('chevRight', 'ic--sm') + '</a></section>'
 
-    const trend = '<section class="card span-12"><div class="card__head"><div class="card__title">' + icon('up') + 'Diễn biến 12 tháng</div><div class="card__meta">Tổng chuyên mục &amp; văn phòng</div></div><div class="card__body">' + areaChart(trendAll, all.kpiM, m, { wide: true, cmp: trendCmp, cmpLabel: 'KPI ' + cy }) + '</div></section>'
+    const siteMode = nk && all.src === 'site'
+    const tSite = siteMode ? (D().site.pv || []).map(x => x == null ? null : x) : null
+    const tCmp = siteMode ? (C() && C().site ? C().site.pv : null) : trendCmp
+    const trend = '<section class="card span-12"><div class="card__head"><div class="card__title">' + icon('up') + 'Diễn biến 12 tháng</div><div class="card__meta">' + (siteMode ? 'Pageviews toàn trang · theo Báo cáo tháng' : 'Tổng chuyên mục &amp; văn phòng') + '</div></div><div class="card__body">' + areaChart(siteMode ? tSite : trendAll, all.kpiM, m, { wide: true, cmp: cc ? tCmp : null, cmpLabel: 'KPI ' + cy }) + '</div></section>'
 
     const alertList = alerts(m)
     const alertSec = !alertList.length ? '' : '<section class="span-12"><div class="alert-summary card">' +
@@ -794,7 +815,7 @@
 
     return monthChips() +
       '<div class="head"><h1 class="head__title">Tất cả chuyên mục</h1><div class="head__sub">' + cms().length + ' chuyên mục · ' + vps().length + ' văn phòng · cập nhật ' + esc(dateTxt(D().updatedAt)) + '</div></div>' +
-      '<div class="grid grid--dash">' + hero + stats + siteCard(m) + rankCard + pvCard + trend + alertSec + '</div>'
+      '<div class="grid grid--dash">' + hero + (siteMode ? nkSideStats(m, all, cc, withData) + rankCard + pvCard + trend : stats + rankCard + pvCard + trend + siteCard(m)) + alertSec + '</div>'
   }
 
   function viewRepsHome() {
