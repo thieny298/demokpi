@@ -1091,11 +1091,10 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
 }
 
 /* Mobile: danh sách xếp hạng không mất thông tin chính */
-.lbl-l, .lbl-s { font-style: normal; }
-.lbl-s { display: none; }
+.podium__rd { display: block; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 640px) {
-  .lbl-l { display: none; }
-  .lbl-s { display: inline; }
+  .row__sub--dots > .rd { flex-basis: 100%; }
+  .row__sub--dots > .rd::before { content: none; }
   .row { gap: 8px; }
   .row__rank, .list--top .row__rank { width: 14px; font-size: 13px; }
   .row__main { overflow: hidden; }
