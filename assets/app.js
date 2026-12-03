@@ -1183,7 +1183,8 @@
       (rank ? '<span class="row__rank row__rank--' + rank + '">' + rank + '</span>' : '') +
       '<div class="sidebar__avatar">' + esc(initials(r.name)) + '</div>' +
       '<div class="row__main"><div class="row__title"><span class="t">' + esc(r.name) + '</span>' + (r.type === 'ctv' ? '<span class="tag">CTV</span>' : '') + (g ? '<span class="tag tag--primary">Nhóm · ' + g + '</span>' : '') + '</div>' + (r.movedTo || r.movedFrom ? '<div class="row__sub">' + moveTags(r) + '</div>' : '') +
-      '<div class="row__sub row__sub--dots">' + (opts.showUnit ? '<span>' + esc(u ? uName(u) : '') + '</span>' : '') + (opts.byBai ? '<span class="num">' + fmt(c.total) + ' pageview</span>' : '<span class="num">' + full(c.bai) + ' bài</span>') + '</div>' +
+      '<div class="row__sub row__sub--dots">' + (opts.showUnit ? '<span>' + esc(u ? uName(u) : '') + '</span>' : '') + (opts.byBai ? '<span class="num">' + fmt(c.total) + ' pageview</span>' : '<span class="num">' + full(c.bai) + ' bài</span>') +
+      (opts.read ? (rd => rd != null ? '<span class="num rd">Readability ' + nf0.format(rd) + '%</span>' : '')((opts.ranked ? rm(r, m) : repRead(r, m)).read) : '') + '</div>' +
       (k != null && !opts.noBar ? bar(k, exp, status(k, exp)) : '') + '</div>' +
       (opts.byBai ? '<div class="row__end"><div class="row__value num">' +  full(val(r, m, false).bai) + '</div><div class="faint" style="font-size:11.5px">bài</div></div></a>' : '<div class="row__end"><div class="row__value num">' + pvN(c.total) + '</div></div></a>')
   }
@@ -1270,8 +1271,8 @@
           : pairChart(u.monthly, m, { kpiM: s.kpiM || 0, cmp: cu ? cu.monthly : null, cmpLabel: 'Cùng kỳ KPI ' + S.cmpYear, unitLabel })) + '</div></section>' +
       (isMedia ? '' : tierCard ? '<div class="span-5 col-stack">' + tierCard + monthTable + '</div>' : '') +
       (isMedia ? '' : '<section class="card ' + (tierCard ? 'span-7' : 'span-5') + '"><div class="card__head"><div class="card__title">' + icon('users') + 'Phóng viên</div><div class="card__meta">' + reps.length + ' PV' + (ctvFree.length ? ' · ' + ctvFree.length + ' CTV' : '') + '</div></div><div class="list" style="margin-top:6px">' +
-        (reps.length ? reps.map((r, i) => repRow(r, m, i + 1)).join('') : '<div class="empty">Chưa có phóng viên</div>') +
-        ctvFree.map(r => repRow(r, m)).join('') + '</div></section>') +
+        (reps.length ? reps.map((r, i) => repRow(r, m, i + 1, { read: true })).join('') : '<div class="empty">Chưa có phóng viên</div>') +
+        ctvFree.map(r => repRow(r, m, null, { read: true })).join('') + '</div></section>') +
       (tierCard ? '' : monthTable) +
       '</div>'
   }
