@@ -1143,12 +1143,58 @@
       '</div></section></div>'
   }
 
+  const AL_GROUPS = [
+    { k: 'risk', label: 'Nguy cơ cao', note: 'Dưới 50% mức phải đạt' },
+    { k: 'slow', label: 'Chậm', note: '50–70% mức phải đạt' },
+    { k: 'lag', label: 'Hơi chậm', note: '70–90% mức phải đạt' },
+    { k: 'ok', label: 'Đúng tiến độ', note: 'Chỉ thiếu KPI tháng liên tiếp' }
+  ]
+  function alGroup(s) {
+    const r = s.exp ? Math.round(s.p) / s.exp : 1
+    if (r < 0.5) return 'risk'
+    if (r < 0.7) return 'slow'
+    if (r < 0.9) return 'lag'
+    return 'ok'
+  }
+  function streakTxt(st) { return 'Thiếu KPI tháng ' + st.map(i => months()[i].short).join(', ') }
+  function alRow(a, showStreak) {
+    const s = a.s
+    const u = a.u
+    const g = Math.max(0, -s.gap)
+    return '<a class="alrow" href="' + href('don-vi/' + u.id) + '" title="' + esc(uName(u)) + '">' +
+      '<div class="alrow__name"><strong>' + esc(uName(u)) + '</strong><small>' + (u.type === 'vp' ? 'Văn phòng' : 'Chuyên mục') + '</small></div>' +
+      '<div class="alrow__prog">' + bar(s.p, s.exp, 'alrow__pct') + '</div>' +
+      '<div class="alrow__nums num"><span>' + fmt(s.cum) + '</span><small> / ' + fmt(s.kpi) + ' <em>pageviews</em></small></div>' +
+      '<div class="alrow__gap num" title="Thiếu so với mức phải đạt">' + (g ? '−' + fmt(g) : '—') + (g ? '<small>pageviews</small>' : '') + '</div>' +
+      (showStreak && a.streak.length ? '<div class="alrow__streak">' + icon('alert', 'ic--sm') + streakTxt(a.streak) + '</div>' : '') +
+      '</a>'
+  }
   function viewAlerts() {
     const m = S.m
     const list = alerts(m)
+    if (!list.length) return monthChips() + '<div class="head"><h1 class="head__title">Cảnh báo</h1></div><section class="card"><div class="empty">' + icon('check') + '<div>Không có cảnh báo cho ' + esc(months()[m].label) + '</div></div></section>'
+    const by = {}
+    AL_GROUPS.forEach(g => { by[g.k] = [] })
+    list.forEach(a => by[alGroup(a.s)].push(a))
+    const f = S.ui.alFilter && by[S.ui.alFilter] && by[S.ui.alFilter].length ? S.ui.alFilter : ''
+    const tiles = '<div class="altiles">' + AL_GROUPS.map(g => {
+      const n = by[g.k].length
+      return '<button class="altile altile--' + g.k + (f === g.k ? ' is-active' : '') + '" data-act="al-filter" data-v="' + g.k + '"' + (n ? '' : ' disabled') + ' aria-pressed="' + (f === g.k) + '"><span class="altile__label"><i></i>' + g.label + '</span><span class="altile__n num">' + n + '</span><span class="altile__note">' + g.note + '</span></button>'
+    }).join('') + '</div>'
+    const groups = AL_GROUPS.filter(g => by[g.k].length && (!f || f === g.k)).map(g => {
+      const rows = by[g.k]
+      const keys = rows.map(a => a.streak.join(','))
+      const shared = keys[0] && keys.every(k => k === keys[0])
+      const open = g.k !== 'ok' || f === 'ok' || S.ui.alOpenOk
+      return '<section class="algroup algroup--' + g.k + (open ? '' : ' is-collapsed') + '">' +
+        '<button class="algroup__head" data-act="al-toggle" data-v="' + g.k + '" aria-expanded="' + !!open + '"><span class="algroup__title"><i></i>' + g.label + '<span class="algroup__count num">' + rows.length + '</span></span>' +
+        (shared ? '<span class="algroup__streak">' + streakTxt(rows[0].streak) + '</span>' : '') + (g.k === 'ok' ? icon('chevDown', 'ic--sm algroup__chev') : '') + '</button>' +
+        (open ? '<div class="algroup__cols"><span>Đơn vị</span><span>Tiến độ (vạch = phải đạt ' + pctTxt(expected(m)) + ')</span><span>Lũy kế / KPI</span><span>Thiếu</span></div><div class="algroup__list">' + rows.map(a => alRow(a, !shared)).join('') + '</div>' : '') +
+        '</section>'
+    }).join('')
     return monthChips() +
-      '<div class="head"><h1 class="head__title">Cảnh báo</h1><div class="head__sub">' + list.length + ' đơn vị có % lũy kế thấp hơn % phải đạt (' + pctTxt(expected(m)) + ') hoặc thiếu KPI tháng 2 tháng liên tiếp</div></div>' +
-      (list.length ? '<div class="cards">' + list.map(a => unitCard(a.u, m, { alert: true, streak: a.streak })).join('') + '</div>' : '<section class="card"><div class="empty">' + icon('check') + '<div>Không có cảnh báo cho ' + esc(months()[m].label) + '</div></div></section>')
+      '<div class="head"><h1 class="head__title">Cảnh báo</h1><div class="head__sub">' + list.length + ' đơn vị cần chú ý · ' + esc(months()[m].label) + ' · phải đạt ' + pctTxt(expected(m)) + ' KPI năm</div></div>' +
+      tiles + (f ? '<div class="alfilter">Đang lọc: <strong>' + AL_GROUPS.find(g => g.k === f).label + '</strong><button class="alfilter__x" data-act="al-filter" data-v="' + f + '">Bỏ lọc ' + icon('x', 'ic--sm') + '</button></div>' : '') + groups
   }
 
   function viewUnitsList(kind) {
@@ -1895,6 +1941,8 @@
     else if (act === 'rp-tab') { S.ui.rpTab = t.dataset.v; saveUI(); render() }
     else if (act === 'ut-tab') { S.ui.utTab = t.dataset.v; saveUI(); render() }
     else if (act === 'rp-tier') { S.ui.rpTier = t.dataset.v; saveUI(); render() }
+    else if (act === 'al-filter') { S.ui.alFilter = S.ui.alFilter === t.dataset.v ? '' : t.dataset.v; render() }
+    else if (act === 'al-toggle') { if (t.dataset.v === 'ok') { S.ui.alOpenOk = !S.ui.alOpenOk; render() } }
     else if (act === 'reps-month') { S.ui.rankMode = 'month'; saveUI(); location.hash = href('tong-quan-pv') }
     else if (act === 'rep-add') openModal('add')
     else if (act === 'rep-edit') openModal('edit', t.dataset.id)
