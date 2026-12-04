@@ -1269,12 +1269,15 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
 .altile--slow, .algroup--slow { --c: var(--warn); --b: var(--warn-50); }
 .altile--lag, .algroup--lag { --c: #64748b; --b: #f1f5f9; }
 .altile--ok, .algroup--ok { --c: var(--good); --b: var(--good-50); }
+.altile--none, .algroup--none { --c: var(--text-3); --b: #f6f8fa; }
+.alrow--up .alrow__gap, .algroup--ok .alrow--up .alrow__gap { color: var(--good); }
+.alrow__none { font-size: 12.5px; color: var(--text-3); }
 .alfilter { display: flex; align-items: center; gap: 8px; margin: -4px 0 12px; font-size: 13px; color: var(--text-2); }
 .alfilter__x { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 0; border-radius: 6px; background: var(--bg); color: var(--text-2); font: inherit; font-size: 12.5px; cursor: pointer; }
 .alfilter__x:hover { color: var(--text); }
 .algroup { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
 .algroup__head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; width: 100%; padding: 12px 16px; border: 0; background: var(--b); font: inherit; text-align: left; cursor: default; color: var(--text); }
-.algroup--ok .algroup__head { cursor: pointer; }
+.algroup--fold .algroup__head { cursor: pointer; }
 .algroup__title { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; }
 .algroup__count { min-width: 22px; height: 20px; padding: 0 7px; border-radius: 10px; background: var(--card); color: var(--c); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .algroup__streak { font-size: 12.5px; color: var(--text-2); }
@@ -1302,6 +1305,7 @@ button.card__more { width: 100%; border: 0; background: none; font: inherit; cur
 .algroup .bar__pct { color: var(--c); }
 @media (min-width: 640px) {
   .altiles { grid-template-columns: repeat(4, 1fr); }
+  .altiles--5 { grid-template-columns: repeat(5, 1fr); }
 }
 @media (min-width: 1024px) {
   .algroup__cols { display: grid; grid-template-columns: minmax(170px, 1.2fr) minmax(200px, 2fr) 190px 120px; gap: 16px; padding: 8px 16px; border-bottom: 1px solid var(--line); font-size: 11.5px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .02em; }
